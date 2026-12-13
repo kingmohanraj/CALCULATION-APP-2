@@ -47,7 +47,6 @@
     margin: 0 auto;
   }
 
-  /* Top Header Bar matching Subheading Blue (#0f4c81) */
   .app-header {
     background: var(--header-bg);
     color: var(--header-text);
@@ -90,7 +89,6 @@
     flex-shrink: 0;
   }
 
-  /* Centered Action Bar matching Subheading Blue (#0f4c81) */
   .top-toolbar {
     display: flex;
     justify-content: center;
@@ -139,7 +137,6 @@
     background: #15803d;
   }
 
-  /* Two-Column Main Layout */
   .main-columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -255,7 +252,6 @@
     color: #94a3b8;
   }
 
-  /* Order Bar */
   .order-bar {
     display: flex;
     align-items: center;
@@ -290,7 +286,6 @@
     font-weight: 700;
   }
 
-  /* Bottom Summary Strip (FABRIC GLM, FABRIC GSM, After Desize Fabric Wt) */
   .bottom-summary-card {
     background: #ffffff;
     border: 1px solid var(--border-subtle);
@@ -341,14 +336,12 @@
     font-weight: 800 !important;
   }
 
-  /* Bottom Print Action */
   .bottom-print-bar {
     display: flex;
     justify-content: center;
     padding-bottom: 12px;
   }
 
-  /* Formula Guide View */
   #formula-guide-page {
     display: none;
     background: #ffffff;
@@ -396,7 +389,6 @@
     color: #ffffff;
   }
 
-  /* Responsive & Mobile View */
   @media (max-width: 980px) {
     .main-columns {
       grid-template-columns: 1fr;
@@ -460,7 +452,6 @@
     }
   }
 
-  /* Print Styles - Single Page Portrait & Landscape */
   .print-only-header {
     display: none;
   }
@@ -617,7 +608,6 @@
 <body>
 
 <div class="container">
-  <!-- Print Only Header -->
   <div class="print-only-header">
     <div style="display:flex;align-items:center;gap:10px;">
       <img src="https://sowtex.com/assets/images/logos/172417860065182.png" alt="GMP Weaving Mills Logo" class="brand-logo" onerror="this.style.display='none'">
@@ -626,7 +616,6 @@
     <span id="print-date"></span>
   </div>
 
-  <!-- App Header -->
   <header class="app-header no-print">
     <img src="https://sowtex.com/assets/images/logos/172417860065182.png" alt="GMP Weaving Mills Logo" class="brand-logo" onerror="this.style.display='none'">
     <div class="app-title">
@@ -635,7 +624,6 @@
     <div class="header-spacer"></div>
   </header>
 
-  <!-- Centered Action Toolbar -->
   <div class="top-toolbar no-print">
     <div class="toolbar-box">
       <button type="button" id="btn-clear">Clear Inputs</button>
@@ -645,10 +633,8 @@
     </div>
   </div>
 
-  <!-- Main Calculator View -->
   <div id="calculator-view">
     <div class="main-columns">
-      <!-- LEFT COLUMN: Combined Warp, Loom, Crimp/Pickup/Elongation & Warp Weight Table -->
       <div class="card">
         <div class="card-header">WARP & LOOM SPECIFICATIONS</div>
         <table>
@@ -761,9 +747,7 @@
         </table>
       </div>
 
-      <!-- RIGHT COLUMN: Top Weft Box + Bottom Order Yarn Requirement Box -->
       <div class="right-stack">
-        <!-- Weft & Fabric Weight -->
         <div class="card">
           <div class="card-header">WEFT & FABRIC WEIGHT (GLM / GSM)</div>
           <table>
@@ -804,7 +788,6 @@
           </table>
         </div>
 
-        <!-- Order Yarn Requirement -->
         <div class="card">
           <div class="card-header">ORDER YARN REQUIREMENT</div>
           <div class="order-bar">
@@ -864,7 +847,6 @@
       </div>
     </div>
 
-    <!-- Bottom Summary Box (FABRIC GLM, FABRIC GSM, After Desize Fabric Wt) -->
     <div class="bottom-summary-card">
       <div class="summary-item">
         <label>FABRIC GLM</label>
@@ -882,13 +864,11 @@
       </div>
     </div>
 
-    <!-- Bottom Print Button -->
     <div class="bottom-print-bar no-print">
       <button type="button" class="primary" id="btn-print">Print / Save PDF</button>
     </div>
   </div>
 
-  <!-- Separate Printable Formula Guide Page -->
   <div id="formula-guide-page">
     <div class="guide-header">
       <div class="guide-header-brand">
@@ -960,7 +940,6 @@
 </div>
 
 <script>
-  // Dynamic Web App Manifest & Service Worker Registration for Chrome App Install (PC & Mobile)
   (function setupPWA() {
     try {
       const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
@@ -973,7 +952,7 @@
 
       const startUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
         ? window.location.href
-        : './GMP_Weaving_Mills_GSM_GLM_Calculator_PWA.html';
+        : './index.html';
 
       const manifestObj = {
         name: "GMP WEAVING MILLS - Fabric GSM, GLM & Yarn Calculator",
@@ -995,20 +974,12 @@
       if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
 
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-        const swCode = `
-          const CACHE_NAME = 'gmp-weaving-calc-v3';
-          self.addEventListener('install', (event) => {
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', (event) => {
-            event.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('fetch', (event) => {
-            event.respondWith(
-              fetch(event.request).catch(() => caches.match(event.request))
-            );
-          });
-        `;
+        const swCode = [
+          "const CACHE_NAME = 'gmp-weaving-calc-v4';",
+          "self.addEventListener('install', (event) => { self.skipWaiting(); });",
+          "self.addEventListener('activate', (event) => { event.waitUntil(self.clients.claim()); });",
+          "self.addEventListener('fetch', (event) => { event.respondWith(fetch(event.request).catch(() => caches.match(event.request))); });"
+        ].join("\n");
         const swBlob = new Blob([swCode], { type: 'application/javascript' });
         const swUrl = URL.createObjectURL(swBlob);
         navigator.serviceWorker.register(swUrl).catch(() => {});
@@ -1060,20 +1031,16 @@
     const j3 = val('j3');
     const j11 = val('j11');
 
-    // Total Ends
     const e3 = b3 + c3;
     setOut('e3', Math.round(e3).toString());
 
-    // Selvedge Ends
     const b8 = roundUpZero((((((b4 / 2) / 2.54) * 2) / 10) * b7));
     setOut('b8', b8.toString());
 
-    // Reed Space (R/S)
     const rsDenom = (b4 / 2) * b5;
     const b9 = rsDenom > 0 ? ((b3 + c3) - b8) / rsDenom : 0;
     setOut('b9', b9.toFixed(2));
 
-    // Warp Weight & Sizing Breakdown
     const b13 = b2 > 0 ? (b3 * 0.591 / b2 / 1000) : 0;
     const c13 = c2 > 0 ? (c3 * 0.591 / c2 / 1000) : 0;
     const e13 = b13 + c13;
@@ -1130,7 +1097,6 @@
     setOut('c19', c19.toFixed(3));
     setOut('e19', e19.toFixed(3));
 
-    // Weft Weight
     const l3 = i3 + j3;
     setOut('l3', l3.toString());
 
@@ -1150,7 +1116,6 @@
     setOut('j5', j5.toFixed(3));
     setOut('l5', l5.toFixed(3));
 
-    // Summary Box: FABRIC GLM, FABRIC GSM (3 decimals), After Desize Fabric Wt
     const fabricGlm = e19 + l4;
     const fabricGsm = b6 > 0 ? (fabricGlm / b6 * 39.37) : 0;
     const afterDesizeWt = fabricGlm - e17;
@@ -1159,7 +1124,6 @@
     setOut('l8', fabricGsm.toFixed(3));
     setOut('l9', afterDesizeWt.toFixed(3));
 
-    // Order Yarn Requirement
     setOut('i13', b2 + 's');
     setOut('i14', c2 + 's');
     const j13 = roundUpZero(j11 * (b15 + b16));
@@ -1234,8 +1198,7 @@
       `Fabric GLM: ${document.getElementById('l7').textContent} | Fabric GSM: ${document.getElementById('l8').textContent} | After Desize Wt: ${document.getElementById('l9').textContent}`,
       `Order Qty: ${val('j11')} Mtr | Total Warp Req: ${document.getElementById('j15').textContent} kg | Total Weft Req: ${document.getElementById('j19').textContent} kg | Total Yarn Need: ${document.getElementById('j20').textContent} kg`
     ];
-    navigator.clipboard.writeText(lines.join('
-')).then(() => {
+    navigator.clipboard.writeText(lines.join('\n')).then(() => {
       alert('Calculation summary copied to clipboard.');
     });
   });
@@ -1269,8 +1232,7 @@
       ['WEFT-2 Req (kg)', document.getElementById('i18').textContent, document.getElementById('j18').textContent, document.getElementById('j19').textContent],
       ['TOTAL YARN NEED (kg)', '', '', document.getElementById('j20').textContent]
     ];
-    const csvContent = rows.map(r => r.join(',')).join('
-');
+    const csvContent = rows.map(r => r.join(',')).join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
