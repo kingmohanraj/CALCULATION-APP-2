@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f4c81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GMP Calculator">
+<link rel="icon" type="image/png" href="https://sowtex.com/assets/images/logos/172417860065182.png">
+<link rel="apple-touch-icon" href="https://sowtex.com/assets/images/logos/172417860065182.png">
+<link id="dynamic-manifest" rel="manifest">
+<title>GMP WEAVING MILLS - Fabric GSM, GLM & Yarn Calculator</title>
+<style>
+  :root {
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --border-subtle: #cbd5e1;
+    --border-input: #94a3b8;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --header-bg: #0f4c81;
+    --header-text: #ffffff;
+    --subhead-bg: #0f4c81;
+    --subhead-text: #ffffff;
+    --highlight-bg: #dcfce7;
+    --highlight-border: #16a34a;
+    --highlight-text: #14532d;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    padding: 18px;
+    line-height: 1.4;
+  }
+
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+  }
+
+  /* Top Header Bar matching Subheading Blue (#0f4c81) */
+  .app-header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    border: 1px solid #0c3b66;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 2px 6px rgba(15, 76, 129, 0.16);
+  }
+
+  .brand-logo {
+    height: 44px;
+    width: auto;
+    max-width: 130px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .app-title {
+    flex: 1;
+    text-align: center;
+  }
+
+  .app-title h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+  }
+
+  .header-spacer {
+    width: 110px;
+    flex-shrink: 0;
+  }
+
+  /* Centered Action Bar matching Subheading Blue (#0f4c81) */
+  .top-toolbar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .toolbar-box {
+    background: var(--subhead-bg);
+    border: 1px solid #0c3b66;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 2px 5px rgba(15, 76, 129, 0.14);
+  }
+
+  button {
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 6px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  button.primary {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #15803d;
+    font-size: 0.92rem;
+    padding: 10px 26px;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+  }
+
+  button.primary:hover {
+    background: #15803d;
+  }
+
+  /* Two-Column Main Layout */
+  .main-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+    margin-bottom: 18px;
+  }
+
+  .right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+
+  .card-header {
+    background: var(--subhead-bg);
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--subhead-text);
+    border-bottom: 1px solid #0c3b66;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.88rem;
+    vertical-align: middle;
+  }
+
+  th {
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  th:first-child, td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+  }
+
+  input[type="number"]:focus {
+    border-color: #0f4c81;
+    box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.14);
+  }
+
+  .out-box {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: right;
+    min-height: 33px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .inline-sub-label {
+    font-weight: 700;
+    color: #0f172a;
+    text-align: right !important;
+    font-size: 0.84rem;
+    padding-right: 8px;
+  }
+
+  .section-divider td {
+    border-top: 2px solid #cbd5e1;
+  }
+
+  .dash-cell {
+    text-align: center;
+    color: #94a3b8;
+  }
+
+  /* Order Bar */
+  .order-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .order-bar label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #0f172a;
+  }
+
+  .order-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 210px;
+  }
+
+  .order-input-wrap span {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .total-yarn-row td {
+    border-top: 2px solid #94a3b8;
+    font-weight: 700;
+  }
+
+  /* Bottom Summary Strip (FABRIC GLM, FABRIC GSM, After Desize Fabric Wt) */
+  .bottom-summary-card {
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .summary-item label {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  .summary-box {
+    width: 145px;
+    padding: 8px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: right;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .summary-box.highlight-green {
+    background: var(--highlight-bg) !important;
+    border: 2px solid var(--highlight-border) !important;
+    color: var(--highlight-text) !important;
+    font-weight: 800 !important;
+  }
+
+  /* Bottom Print Action */
+  .bottom-print-bar {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 12px;
+  }
+
+  /* Formula Guide View */
+  #formula-guide-page {
+    display: none;
+    background: #ffffff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  #formula-guide-page.active {
+    display: block;
+  }
+
+  .guide-header {
+    background: var(--header-bg);
+    color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .guide-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .guide-header h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .guide-table th, .guide-table td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  .guide-table th {
+    background: var(--subhead-bg);
+    color: #ffffff;
+  }
+
+  /* Responsive & Mobile View */
+  @media (max-width: 980px) {
+    .main-columns {
+      grid-template-columns: 1fr;
+    }
+
+    .bottom-summary-card {
+      grid-template-columns: 1fr;
+    }
+
+    .header-spacer {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 10px;
+    }
+
+    .app-header {
+      flex-direction: column;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .app-title h1 {
+      font-size: 1.02rem;
+    }
+
+    .toolbar-box {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    th, td {
+      padding: 6px 6px;
+      font-size: 0.8rem;
+    }
+
+    input[type="number"], .out-box {
+      padding: 5px 6px;
+      font-size: 0.84rem;
+    }
+
+    .order-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .order-input-wrap {
+      width: 100%;
+    }
+
+    .summary-item {
+      width: 100%;
+    }
+
+    .summary-box {
+      width: 130px;
+    }
+  }
+
+  /* Print Styles - Single Page Portrait & Landscape */
+  .print-only-header {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      margin: 6mm;
+    }
+
+    body {
+      background: #ffffff;
+      padding: 0;
+      margin: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .container {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+
+    .print-only-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f4c81 !important;
+      color: #ffffff !important;
+      padding: 7px 14px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .print-only-header .brand-logo {
+      height: 30px;
+      padding: 2px 6px;
+    }
+
+    .print-only-header h1 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #ffffff !important;
+    }
+
+    .print-only-header span {
+      font-size: 8pt;
+      color: #e2e8f0 !important;
+    }
+
+    body.print-guide-mode #calculator-view {
+      display: none !important;
+    }
+
+    body.print-guide-mode #formula-guide-page {
+      display: block !important;
+      border: none;
+      padding: 0;
+    }
+
+    .main-columns {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+      margin-bottom: 8px !important;
+    }
+
+    .right-stack {
+      gap: 8px !important;
+    }
+
+    .card {
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      box-shadow: none;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-header {
+      background: #0f4c81 !important;
+      color: #ffffff !important;
+      padding: 4px 10px !important;
+      font-size: 8pt !important;
+    }
+
+    th {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+      padding: 3.5px 6px !important;
+      font-size: 7.2pt !important;
+    }
+
+    td {
+      padding: 3px 6px !important;
+      font-size: 7.8pt !important;
+    }
+
+    input[type="number"], .out-box {
+      border: 1px solid #cbd5e1;
+      padding: 2px 5px !important;
+      min-height: 19px !important;
+      font-size: 7.8pt !important;
+      border-radius: 3px;
+    }
+
+    .order-bar {
+      padding: 5px 10px !important;
+    }
+
+    .order-bar label {
+      font-size: 7.8pt !important;
+    }
+
+    .order-input-wrap {
+      width: 145px !important;
+    }
+
+    .bottom-summary-card {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr 1fr !important;
+      gap: 10px !important;
+      padding: 8px 12px !important;
+      margin-bottom: 0 !important;
+      border: 1px solid #94a3b8;
+      box-shadow: none;
+      break-inside: avoid;
+    }
+
+    .summary-item label {
+      font-size: 8pt !important;
+    }
+
+    .summary-box {
+      width: 95px !important;
+      padding: 3px 6px !important;
+      min-height: 22px !important;
+      font-size: 8.5pt !important;
+      border-radius: 4px;
+    }
+
+    .summary-box.highlight-green {
+      background: #dcfce7 !important;
+      border: 1.5px solid #16a34a !important;
+      color: #14532d !important;
+      font-weight: 800 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Print Only Header -->
+  <div class="print-only-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="https://sowtex.com/assets/images/logos/172417860065182.png" alt="GMP Weaving Mills Logo" class="brand-logo" onerror="this.style.display='none'">
+      <h1>GMP WEAVING MILLS Fabric GSM, GLM & Yarn Calculator</h1>
+    </div>
+    <span id="print-date"></span>
+  </div>
+
+  <!-- App Header -->
+  <header class="app-header no-print">
+    <img src="https://sowtex.com/assets/images/logos/172417860065182.png" alt="GMP Weaving Mills Logo" class="brand-logo" onerror="this.style.display='none'">
+    <div class="app-title">
+      <h1>GMP WEAVING MILLS Fabric GSM, GLM & Yarn Calculator</h1>
+    </div>
+    <div class="header-spacer"></div>
+  </header>
+
+  <!-- Centered Action Toolbar -->
+  <div class="top-toolbar no-print">
+    <div class="toolbar-box">
+      <button type="button" id="btn-clear">Clear Inputs</button>
+      <button type="button" id="btn-copy">Copy Summary</button>
+      <button type="button" id="btn-csv">Export CSV</button>
+      <button type="button" id="btn-toggle-guide">Formula Explanation Page</button>
+    </div>
+  </div>
+
+  <!-- Main Calculator View -->
+  <div id="calculator-view">
+    <div class="main-columns">
+      <!-- LEFT COLUMN: Combined Warp, Loom, Crimp/Pickup/Elongation & Warp Weight Table -->
+      <div class="card">
+        <div class="card-header">WARP & LOOM SPECIFICATIONS</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">PARAMETER</th>
+              <th style="width: 22%;">BOT</th>
+              <th style="width: 22%;">TOP</th>
+              <th style="width: 22%;">TOTAL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Warp Count</td>
+              <td><input type="number" id="b2" value="0" min="0" step="any"></td>
+              <td><input type="number" id="c2" value="0" min="0" step="any"></td>
+              <td class="dash-cell">-</td>
+            </tr>
+            <tr>
+              <td>Ends</td>
+              <td><input type="number" id="b3" value="0" min="0" step="1"></td>
+              <td><input type="number" id="c3" value="0" min="0" step="1"></td>
+              <td><div class="out-box" id="e3">0</div></td>
+            </tr>
+            <tr>
+              <td>REED</td>
+              <td><input type="number" id="b4" value="0" min="0" step="any"></td>
+              <td class="dash-cell">-</td>
+              <td class="dash-cell">-</td>
+            </tr>
+            <tr>
+              <td>Ends / DENT</td>
+              <td><input type="number" id="b5" value="0" min="0" step="any"></td>
+              <td class="dash-cell">-</td>
+              <td class="dash-cell">-</td>
+            </tr>
+            <tr>
+              <td>Width</td>
+              <td><input type="number" id="b6" value="0" min="0" step="any"></td>
+              <td class="inline-sub-label">R/S (Reed Space)</td>
+              <td><div class="out-box" id="b9">0.00</div></td>
+            </tr>
+            <tr>
+              <td>SELVEDGE SIZE (IN MM)</td>
+              <td><input type="number" id="b7" value="0" min="0" step="any"></td>
+              <td class="inline-sub-label">SELVEDGE ENDS</td>
+              <td><div class="out-box" id="b8">0</div></td>
+            </tr>
+            <tr class="section-divider">
+              <td>CRIMP (%)</td>
+              <td><input type="number" id="b10" value="0" min="0" step="any"></td>
+              <td><input type="number" id="c10" value="0" min="0" step="any"></td>
+              <td class="dash-cell">-</td>
+            </tr>
+            <tr>
+              <td>Pick up (%)</td>
+              <td><input type="number" id="b11" value="0" min="0" step="any"></td>
+              <td><input type="number" id="c11" value="0" min="0" step="any"></td>
+              <td class="dash-cell">-</td>
+            </tr>
+            <tr>
+              <td>ELONGATION (%)</td>
+              <td><input type="number" id="b12" value="0" min="0" step="any"></td>
+              <td><input type="number" id="c12" value="0" min="0" step="any"></td>
+              <td class="dash-cell">-</td>
+            </tr>
+            <tr class="section-divider">
+              <td>Yarn wt</td>
+              <td><div class="out-box" id="b13">0.000</div></td>
+              <td><div class="out-box" id="c13">0.000</div></td>
+              <td><div class="out-box" id="e13">0.000</div></td>
+            </tr>
+            <tr>
+              <td>CRIMP WT</td>
+              <td><div class="out-box" id="b14">0.000</div></td>
+              <td><div class="out-box" id="c14">0.000</div></td>
+              <td><div class="out-box" id="e14">0.000</div></td>
+            </tr>
+            <tr>
+              <td>WARP YARN WT</td>
+              <td><div class="out-box" id="b15">0.000</div></td>
+              <td><div class="out-box" id="c15">0.000</div></td>
+              <td><div class="out-box" id="e15">0.000</div></td>
+            </tr>
+            <tr>
+              <td>WASTE 1.5%</td>
+              <td><div class="out-box" id="b16">0.000</div></td>
+              <td><div class="out-box" id="c16">0.000</div></td>
+              <td><div class="out-box" id="e16">0.000</div></td>
+            </tr>
+            <tr>
+              <td>Add Pickup Weight</td>
+              <td><div class="out-box" id="b17">0.000</div></td>
+              <td><div class="out-box" id="c17">0.000</div></td>
+              <td><div class="out-box" id="e17">0.000</div></td>
+            </tr>
+            <tr>
+              <td>Less Elongation</td>
+              <td><div class="out-box" id="b18">0.000</div></td>
+              <td><div class="out-box" id="c18">0.000</div></td>
+              <td><div class="out-box" id="e18">0.000</div></td>
+            </tr>
+            <tr>
+              <td>Sized Warp Yarn Wt</td>
+              <td><div class="out-box" id="b19">0.000</div></td>
+              <td><div class="out-box" id="c19">0.000</div></td>
+              <td><div class="out-box" id="e19">0.000</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- RIGHT COLUMN: Top Weft Box + Bottom Order Yarn Requirement Box -->
+      <div class="right-stack">
+        <!-- Weft & Fabric Weight -->
+        <div class="card">
+          <div class="card-header">WEFT & FABRIC WEIGHT (GLM / GSM)</div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">PARAMETER</th>
+                <th style="width: 22%;">COUNT-1</th>
+                <th style="width: 22%;">COUNT-2</th>
+                <th style="width: 22%;">TOTAL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Weft Count</td>
+                <td><input type="number" id="i2" value="0" min="0" step="any"></td>
+                <td><input type="number" id="j2" value="0" min="0" step="any"></td>
+                <td class="dash-cell">-</td>
+              </tr>
+              <tr>
+                <td>Pick (PPI)</td>
+                <td><input type="number" id="i3" value="0" min="0" step="any"></td>
+                <td><input type="number" id="j3" value="0" min="0" step="any"></td>
+                <td><div class="out-box" id="l3">0</div></td>
+              </tr>
+              <tr>
+                <td>Weft Wt</td>
+                <td><div class="out-box" id="i4">0.000</div></td>
+                <td><div class="out-box" id="j4">0.000</div></td>
+                <td><div class="out-box" id="l4">0.000</div></td>
+              </tr>
+              <tr>
+                <td>Selvedge Waste 40mm</td>
+                <td><div class="out-box" id="i5">0.000</div></td>
+                <td><div class="out-box" id="j5">0.000</div></td>
+                <td><div class="out-box" id="l5">0.000</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Order Yarn Requirement -->
+        <div class="card">
+          <div class="card-header">ORDER YARN REQUIREMENT</div>
+          <div class="order-bar">
+            <label for="j11">YARN REQUIREMENT FOR</label>
+            <div class="order-input-wrap">
+              <input type="number" id="j11" value="0" min="0" step="any">
+              <span>Mtr</span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">YARN GROUP</th>
+                <th style="width: 30%;">COUNT</th>
+                <th style="width: 36%;">REQUIRED WT (KG)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>WARP-1</td>
+                <td><div class="out-box" id="i13">0s</div></td>
+                <td><div class="out-box" id="j13">0</div></td>
+              </tr>
+              <tr>
+                <td>WARP-2</td>
+                <td><div class="out-box" id="i14">0s</div></td>
+                <td><div class="out-box" id="j14">0</div></td>
+              </tr>
+              <tr>
+                <td>TOTAL WARP</td>
+                <td class="dash-cell">-</td>
+                <td><div class="out-box" id="j15">0</div></td>
+              </tr>
+              <tr>
+                <td>WEFT-1</td>
+                <td><div class="out-box" id="i17">0s</div></td>
+                <td><div class="out-box" id="j17">0</div></td>
+              </tr>
+              <tr>
+                <td>WEFT-2</td>
+                <td><div class="out-box" id="i18">0s</div></td>
+                <td><div class="out-box" id="j18">0</div></td>
+              </tr>
+              <tr>
+                <td>TOTAL WEFT</td>
+                <td class="dash-cell">-</td>
+                <td><div class="out-box" id="j19">0</div></td>
+              </tr>
+              <tr class="total-yarn-row">
+                <td>TOTAL YARN NEED</td>
+                <td class="dash-cell">-</td>
+                <td><div class="out-box" id="j20">0</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Summary Box (FABRIC GLM, FABRIC GSM, After Desize Fabric Wt) -->
+    <div class="bottom-summary-card">
+      <div class="summary-item">
+        <label>FABRIC GLM</label>
+        <div class="summary-box highlight-green" id="l7">0.000</div>
+      </div>
+
+      <div class="summary-item">
+        <label>FABRIC GSM</label>
+        <div class="summary-box highlight-green" id="l8">0.000</div>
+      </div>
+
+      <div class="summary-item">
+        <label>After Desize Fabric Wt</label>
+        <div class="summary-box highlight-green" id="l9">0.000</div>
+      </div>
+    </div>
+
+    <!-- Bottom Print Button -->
+    <div class="bottom-print-bar no-print">
+      <button type="button" class="primary" id="btn-print">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <!-- Separate Printable Formula Guide Page -->
+  <div id="formula-guide-page">
+    <div class="guide-header">
+      <div class="guide-header-brand">
+        <img src="https://sowtex.com/assets/images/logos/172417860065182.png" alt="GMP Weaving Mills Logo" class="brand-logo" onerror="this.style.display='none'">
+        <h2>GMP WEAVING MILLS - Calculation Formula Reference</h2>
+      </div>
+      <div style="display:flex;gap:8px;" class="no-print">
+        <button type="button" id="btn-back-calc">Back to Calculator</button>
+        <button type="button" class="primary" id="btn-print-guide-inner" style="padding:7px 14px;font-size:0.82rem;">Print / Save Formula PDF</button>
+      </div>
+    </div>
+    <table class="guide-table">
+      <thead>
+        <tr>
+          <th style="width: 24%;">Parameter</th>
+          <th style="width: 44%;">Formula & Textile Rule</th>
+          <th style="width: 32%;">Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Total Ends</strong></td>
+          <td><code>BOT Ends + TOP Ends</code></td>
+          <td>Sum of ground (bottom) warp ends and extra/selvedge (top) warp ends.</td>
+        </tr>
+        <tr>
+          <td><strong>Selvedge Ends</strong></td>
+          <td><code>ROUNDUP((((((REED / 2) / 2.54) * 2) / 10) * Selvedge_mm), 0)</code></td>
+          <td>Converts reed count to ends/cm, doubles for 2-ply/double ends across both selvedges (mm/10), rounded up.</td>
+        </tr>
+        <tr>
+          <td><strong>Reed Space (R/S)</strong></td>
+          <td><code>((Total Ends - Selvedge Ends) / (REED / 2 * Ends/Dent))</code></td>
+          <td>Calculates loom reed width in inches from total warp ends minus selvedge ends.</td>
+        </tr>
+        <tr>
+          <td><strong>Percentage Inputs</strong></td>
+          <td><code>Crimp = Input / 100</code>, <code>Pickup = Input / 100</code>, <code>Elongation = Input / 100</code></td>
+          <td>Enter whole percentage numbers (e.g., <code>8</code> for 8%), automatically divided by 100 in calculations.</td>
+        </tr>
+        <tr>
+          <td><strong>Sized Warp Yarn Wt</strong></td>
+          <td><code>Base Wt = Ends * 0.591 / Count / 1000</code><br><code>Sized Warp Wt = Base Wt + Crimp Wt + Waste(1.5%) + Pickup Wt - Elongation Wt</code></td>
+          <td>Calculates sized warp weight in kg/m including crimp, 1.5% waste, size pick-up, minus elongation.</td>
+        </tr>
+        <tr>
+          <td><strong>Weft Wt & Selvedge Waste</strong></td>
+          <td><code>Weft Wt = R/S * PPI * 0.591 / Weft Count / 1000</code><br><code>Selvedge Waste = (4 / 2.54) * PPI * 0.591 / Weft Count / 1000</code></td>
+          <td>Calculates weft consumption across full reed space plus 40 mm (4 cm) fringe/selvedge waste.</td>
+        </tr>
+        <tr>
+          <td><strong>Fabric GLM & Fabric GSM</strong></td>
+          <td><code>Fabric GLM = Total Sized Warp Yarn Wt + Total Weft Wt</code><br><code>Fabric GSM = (Fabric GLM / Width) * 39.37</code></td>
+          <td>Total linear meter weight and square meter weight using width in inches.</td>
+        </tr>
+        <tr>
+          <td><strong>After Desize Fabric Wt</strong></td>
+          <td><code>Fabric GLM - Total Add Pickup Weight</code></td>
+          <td>Net fabric weight per linear meter after removing sizing agent weight.</td>
+        </tr>
+        <tr>
+          <td><strong>Order Yarn Requirement</strong></td>
+          <td><code>Warp Req = ROUNDUP(Meters * (Warp Yarn Wt + Waste 1.5%), 0)</code><br><code>Weft Req = ROUNDUP(Meters * (Weft Wt + Selvedge Waste), 0)</code><br><code>Total Yarn Need = TOTAL WARP + TOTAL WEFT</code></td>
+          <td>Total yarn required in whole kilograms for the entered order length in meters.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  // Dynamic Web App Manifest & Service Worker Registration for Chrome App Install (PC & Mobile)
+  (function setupPWA() {
+    try {
+      const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+        '<rect width="512" height="512" rx="96" fill="#0f4c81"/>' +
+        '<text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="140">GMP</text>' +
+        '<text x="50%" y="70%" dominant-baseline="middle" text-anchor="middle" fill="#dcfce7" font-family="Arial,sans-serif" font-weight="bold" font-size="64">GSM / GLM</text>' +
+        '</svg>'
+      );
+
+      const startUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        ? window.location.href
+        : './GMP_Weaving_Mills_GSM_GLM_Calculator_PWA.html';
+
+      const manifestObj = {
+        name: "GMP WEAVING MILLS - Fabric GSM, GLM & Yarn Calculator",
+        short_name: "GMP Calculator",
+        description: "Textile Fabric GSM, GLM & Yarn Requirement Calculator for GMP Weaving Mills",
+        start_url: startUrl,
+        display: "standalone",
+        background_color: "#f1f5f9",
+        theme_color: "#0f4c81",
+        icons: [
+          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.getElementById('dynamic-manifest');
+      if (manifestLink) manifestLink.setAttribute('href', manifestUrl);
+
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        const swCode = `
+          const CACHE_NAME = 'gmp-weaving-calc-v3';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            event.respondWith(
+              fetch(event.request).catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    } catch (e) {}
+  })();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+  });
+
+  function val(id) {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const n = parseFloat(el.value);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function setOut(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function roundUpZero(num) {
+    if (!isFinite(num) || num <= 0) return 0;
+    return Math.ceil(num - 1e-12);
+  }
+
+  function calculateAll() {
+    const b2 = val('b2');
+    const c2 = val('c2');
+    const b3 = val('b3');
+    const c3 = val('c3');
+    const b4 = val('b4');
+    const b5 = val('b5');
+    const b6 = val('b6');
+    const b7 = val('b7');
+
+    const b10 = val('b10') / 100;
+    const c10 = val('c10') / 100;
+    const b11 = val('b11') / 100;
+    const c11 = val('c11') / 100;
+    const b12 = val('b12') / 100;
+    const c12 = val('c12') / 100;
+
+    const i2 = val('i2');
+    const j2 = val('j2');
+    const i3 = val('i3');
+    const j3 = val('j3');
+    const j11 = val('j11');
+
+    // Total Ends
+    const e3 = b3 + c3;
+    setOut('e3', Math.round(e3).toString());
+
+    // Selvedge Ends
+    const b8 = roundUpZero((((((b4 / 2) / 2.54) * 2) / 10) * b7));
+    setOut('b8', b8.toString());
+
+    // Reed Space (R/S)
+    const rsDenom = (b4 / 2) * b5;
+    const b9 = rsDenom > 0 ? ((b3 + c3) - b8) / rsDenom : 0;
+    setOut('b9', b9.toFixed(2));
+
+    // Warp Weight & Sizing Breakdown
+    const b13 = b2 > 0 ? (b3 * 0.591 / b2 / 1000) : 0;
+    const c13 = c2 > 0 ? (c3 * 0.591 / c2 / 1000) : 0;
+    const e13 = b13 + c13;
+
+    const b14 = b13 * b10;
+    const c14 = c13 * c10;
+    const e14 = b14 + c14;
+
+    const b15 = b13 + b14;
+    const c15 = c13 + c14;
+    const e15 = b15 + c15;
+
+    const b16 = b15 * 0.015;
+    const c16 = c15 * 0.015;
+    const e16 = b16 + c16;
+
+    const b17 = (b13 + b14) * b11;
+    const c17 = (c13 + c14) * c11;
+    const e17 = b17 + c17;
+
+    const b18 = (b13 + b14) * b12;
+    const c18 = (c13 + c14) * c12;
+    const e18 = b18 + c18;
+
+    const b19 = (b15 + b16 + b17) - b18;
+    const c19 = (c15 + c16 + c17) - c18;
+    const e19 = b19 + c19;
+
+    setOut('b13', b13.toFixed(3));
+    setOut('c13', c13.toFixed(3));
+    setOut('e13', e13.toFixed(3));
+
+    setOut('b14', b14.toFixed(3));
+    setOut('c14', c14.toFixed(3));
+    setOut('e14', e14.toFixed(3));
+
+    setOut('b15', b15.toFixed(3));
+    setOut('c15', c15.toFixed(3));
+    setOut('e15', e15.toFixed(3));
+
+    setOut('b16', b16.toFixed(3));
+    setOut('c16', c16.toFixed(3));
+    setOut('e16', e16.toFixed(3));
+
+    setOut('b17', b17.toFixed(3));
+    setOut('c17', c17.toFixed(3));
+    setOut('e17', e17.toFixed(3));
+
+    setOut('b18', b18.toFixed(3));
+    setOut('c18', c18.toFixed(3));
+    setOut('e18', e18.toFixed(3));
+
+    setOut('b19', b19.toFixed(3));
+    setOut('c19', c19.toFixed(3));
+    setOut('e19', e19.toFixed(3));
+
+    // Weft Weight
+    const l3 = i3 + j3;
+    setOut('l3', l3.toString());
+
+    const i4 = i2 > 0 ? (b9 * i3 * 0.591 / i2 / 1000) : 0;
+    const j4 = j2 > 0 ? (b9 * j3 * 0.591 / j2 / 1000) : 0;
+    const l4 = i4 + j4;
+
+    const i5 = i2 > 0 ? ((4 / 2.54) * i3 * 0.591 / i2 / 1000) : 0;
+    const j5 = j2 > 0 ? ((4 / 2.54) * j3 * 0.591 / j2 / 1000) : 0;
+    const l5 = i5 + j5;
+
+    setOut('i4', i4.toFixed(3));
+    setOut('j4', j4.toFixed(3));
+    setOut('l4', l4.toFixed(3));
+
+    setOut('i5', i5.toFixed(3));
+    setOut('j5', j5.toFixed(3));
+    setOut('l5', l5.toFixed(3));
+
+    // Summary Box: FABRIC GLM, FABRIC GSM (3 decimals), After Desize Fabric Wt
+    const fabricGlm = e19 + l4;
+    const fabricGsm = b6 > 0 ? (fabricGlm / b6 * 39.37) : 0;
+    const afterDesizeWt = fabricGlm - e17;
+
+    setOut('l7', fabricGlm.toFixed(3));
+    setOut('l8', fabricGsm.toFixed(3));
+    setOut('l9', afterDesizeWt.toFixed(3));
+
+    // Order Yarn Requirement
+    setOut('i13', b2 + 's');
+    setOut('i14', c2 + 's');
+    const j13 = roundUpZero(j11 * (b15 + b16));
+    const j14 = roundUpZero(j11 * (c15 + c16));
+    const j15 = j13 + j14;
+
+    setOut('j13', j13.toString());
+    setOut('j14', j14.toString());
+    setOut('j15', j15.toString());
+
+    setOut('i17', i2 + 's');
+    setOut('i18', j2 + 's');
+    const j17 = roundUpZero(j11 * (i4 + i5));
+    const j18 = roundUpZero(j11 * (j4 + j5));
+    const j19 = j17 + j18;
+
+    setOut('j17', j17.toString());
+    setOut('j18', j18.toString());
+    setOut('j19', j19.toString());
+
+    const j20 = j15 + j19;
+    setOut('j20', j20.toString());
+  }
+
+  document.querySelectorAll('input[type="number"]').forEach(inp => {
+    ['input', 'change', 'keyup'].forEach(evt => {
+      inp.addEventListener(evt, calculateAll);
+    });
+  });
+
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    document.querySelectorAll('input[type="number"]').forEach(inp => {
+      inp.value = '0';
+    });
+    calculateAll();
+  });
+
+  document.getElementById('btn-print').addEventListener('click', () => {
+    document.body.classList.remove('print-guide-mode');
+    document.getElementById('print-date').textContent = 'Printed: ' + new Date().toLocaleDateString();
+    window.print();
+  });
+
+  const calcView = document.getElementById('calculator-view');
+  const guideView = document.getElementById('formula-guide-page');
+
+  document.getElementById('btn-toggle-guide').addEventListener('click', () => {
+    const showingGuide = guideView.classList.toggle('active');
+    calcView.style.display = showingGuide ? 'none' : 'block';
+  });
+
+  document.getElementById('btn-back-calc').addEventListener('click', () => {
+    guideView.classList.remove('active');
+    calcView.style.display = 'block';
+  });
+
+  document.getElementById('btn-print-guide-inner').addEventListener('click', () => {
+    document.body.classList.add('print-guide-mode');
+    document.getElementById('print-date').textContent = 'Formula Reference | ' + new Date().toLocaleDateString();
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove('print-guide-mode');
+    }, 300);
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', () => {
+    const lines = [
+      'GMP WEAVING MILLS - Fabric GSM, GLM & Yarn Summary',
+      `Warp Count: ${val('b2')}s / ${val('c2')}s | Ends: ${val('b3')} + ${val('c3')} = ${document.getElementById('e3').textContent}`,
+      `Reed: ${val('b4')} / ${val('b5')} | Width: ${val('b6')}" | R/S: ${document.getElementById('b9').textContent}"`,
+      `Weft Count: ${val('i2')}s / ${val('j2')}s | Pick: ${val('i3')} + ${val('j3')} = ${document.getElementById('l3').textContent}`,
+      `Fabric GLM: ${document.getElementById('l7').textContent} | Fabric GSM: ${document.getElementById('l8').textContent} | After Desize Wt: ${document.getElementById('l9').textContent}`,
+      `Order Qty: ${val('j11')} Mtr | Total Warp Req: ${document.getElementById('j15').textContent} kg | Total Weft Req: ${document.getElementById('j19').textContent} kg | Total Yarn Need: ${document.getElementById('j20').textContent} kg`
+    ];
+    navigator.clipboard.writeText(lines.join('
+')).then(() => {
+      alert('Calculation summary copied to clipboard.');
+    });
+  });
+
+  document.getElementById('btn-csv').addEventListener('click', () => {
+    const rows = [
+      ['Parameter', 'Col-1 (BOT / Count-1)', 'Col-2 (TOP / Count-2)', 'TOTAL'],
+      ['Warp Count', val('b2'), val('c2'), ''],
+      ['Ends', val('b3'), val('c3'), document.getElementById('e3').textContent],
+      ['REED', val('b4'), '', ''],
+      ['Ends / DENT', val('b5'), '', ''],
+      ['Width', val('b6'), '', ''],
+      ['SELVEDGE SIZE (MM)', val('b7'), '', ''],
+      ['SELVEDGE ENDS', document.getElementById('b8').textContent, '', ''],
+      ['R/S', document.getElementById('b9').textContent, '', ''],
+      ['CRIMP (%)', val('b10'), val('c10'), ''],
+      ['Pick up (%)', val('b11'), val('c11'), ''],
+      ['ELONGATION (%)', val('b12'), val('c12'), ''],
+      ['Sized Warp Yarn Wt', document.getElementById('b19').textContent, document.getElementById('c19').textContent, document.getElementById('e19').textContent],
+      ['Weft Count', val('i2'), val('j2'), ''],
+      ['Pick', val('i3'), val('j3'), document.getElementById('l3').textContent],
+      ['Weft Wt', document.getElementById('i4').textContent, document.getElementById('j4').textContent, document.getElementById('l4').textContent],
+      ['Selvedge Waste 40mm', document.getElementById('i5').textContent, document.getElementById('j5').textContent, document.getElementById('l5').textContent],
+      ['FABRIC GLM', '', '', document.getElementById('l7').textContent],
+      ['FABRIC GSM', '', '', document.getElementById('l8').textContent],
+      ['After Desize Fabric Wt', '', '', document.getElementById('l9').textContent],
+      ['Order Length (Mtr)', val('j11'), '', ''],
+      ['WARP-1 Req (kg)', document.getElementById('i13').textContent, document.getElementById('j13').textContent, ''],
+      ['WARP-2 Req (kg)', document.getElementById('i14').textContent, document.getElementById('j14').textContent, document.getElementById('j15').textContent],
+      ['WEFT-1 Req (kg)', document.getElementById('i17').textContent, document.getElementById('j17').textContent, ''],
+      ['WEFT-2 Req (kg)', document.getElementById('i18').textContent, document.getElementById('j18').textContent, document.getElementById('j19').textContent],
+      ['TOTAL YARN NEED (kg)', '', '', document.getElementById('j20').textContent]
+    ];
+    const csvContent = rows.map(r => r.join(',')).join('
+');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'GMP_Weaving_Mills_GSM_GLM_Calculator.csv';
+    link.click();
+  });
+
+  calculateAll();
+</script>
+</body>
+</html>
