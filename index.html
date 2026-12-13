@@ -975,7 +975,7 @@
 
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
         const swCode = [
-          "const CACHE_NAME = 'gmp-weaving-calc-v4';",
+          "const CACHE_NAME = 'gmp-weaving-calc-v5';",
           "self.addEventListener('install', (event) => { self.skipWaiting(); });",
           "self.addEventListener('activate', (event) => { event.waitUntil(self.clients.claim()); });",
           "self.addEventListener('fetch', (event) => { event.respondWith(fetch(event.request).catch(() => caches.match(event.request))); });"
@@ -990,6 +990,10 @@
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
   });
+
+  function isMobileView() {
+    return window.innerWidth <= 600 || (window.matchMedia && window.matchMedia('(max-width: 600px)').matches);
+  }
 
   function val(id) {
     const el = document.getElementById(id);
@@ -1148,9 +1152,23 @@
     setOut('j20', j20.toString());
   }
 
+  // Mobile-only clear on click/focus and restore to "0" if left empty on blur
   document.querySelectorAll('input[type="number"]').forEach(inp => {
     ['input', 'change', 'keyup'].forEach(evt => {
       inp.addEventListener(evt, calculateAll);
+    });
+
+    inp.addEventListener('focus', () => {
+      if (isMobileView() && (inp.value === '0' || parseFloat(inp.value) === 0)) {
+        inp.value = '';
+      }
+    });
+
+    inp.addEventListener('blur', () => {
+      if (isMobileView() && inp.value.trim() === '') {
+        inp.value = '0';
+        calculateAll();
+      }
     });
   });
 
