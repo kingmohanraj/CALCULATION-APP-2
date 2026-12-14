@@ -7,10 +7,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Weaving App">
-    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1hyRaALt6VPuIogLk307BPi6Im_7fDuiY">
+    <link rel="apple-touch-icon" href="./app-logo.png">
     <title>WEAVING DRAFTING, PEG PLAN & FABRIC VIEW - CREATED BY MOHAN RAJ </title>
-    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1hyRaALt6VPuIogLk307BPi6Im_7fDuiY">
-    <link rel="shortcut icon" type="image/png" href="https://lh3.googleusercontent.com/d/1hyRaALt6VPuIogLk307BPi6Im_7fDuiY">
+    <link rel="icon" type="image/png" href="./app-logo.png">
+    <link rel="shortcut icon" type="image/png" href="./app-logo.png">
     <!-- Core Spreadsheet and Dynamic Data Export Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <style>
@@ -1371,7 +1371,7 @@
     <!-- Customized Header with Clean Logo -->
     <div class="branding-header">
         <div class="logo-box">
-            <img id="headerBrandLogo" src="https://drive.google.com/thumbnail?id=1sqvwkjltHVMuTg_7sRzmb5776Ct1hPsz&sz=w1000" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1sqvwkjltHVMuTg_7sRzmb5776Ct1hPsz';" alt="Logo">
+            <img id="headerBrandLogo" src="./gmp-logo.png" alt="Logo">
         </div>
         <div class="branding-title">
             <h1 id="mainAppHeaderTitle">WEAVING DRAFTING, PEG PLAN & FABRIC VIEW</h1>
@@ -1764,7 +1764,7 @@
       <div class="container">
         <div class="print-only-header">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img id="gsmPrintBrandLogo" src="https://sowtex.com/assets/images/logos/172417860065182.png" alt="Logo" class="brand-logo" style="background:transparent;">
+            <img id="gsmPrintBrandLogo" src="./gmp-logo.png" alt="Logo" class="brand-logo" style="background:transparent;">
             <div>
               <h1>FABRIC GSM, GLM &amp; YARN CALCULATION</h1>
             </div>
@@ -2028,7 +2028,7 @@
   <div id="formula-guide-page">
     <div class="guide-header">
       <div class="guide-header-brand">
-        <img id="gsmGuideBrandLogo" src="https://sowtex.com/assets/images/logos/172417860065182.png" alt="Logo" class="brand-logo" style="background:transparent;">
+        <img id="gsmGuideBrandLogo" src="./gmp-logo.png" alt="Logo" class="brand-logo" style="background:transparent;">
         <h2>GMP WEAVING MILLS - Calculation Formula Reference</h2>
       </div>
       <div style="display:flex;gap:8px;" class="no-print">
@@ -2128,8 +2128,8 @@
         let dragMoved = false;
 
 
-        const DEFAULT_LOGO_URL = "https://drive.google.com/thumbnail?id=1sqvwkjltHVMuTg_7sRzmb5776Ct1hPsz&sz=w1000";
-        const GMP_LOGO_URL = "https://sowtex.com/assets/images/logos/172417860065182.png";
+        const DEFAULT_LOGO_URL = "./mohanraj-logo.png";
+        const GMP_LOGO_URL = "./gmp-logo.png";
         const GMP_WHITE_SHADOW = "drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 6px #ffffff) drop-shadow(0 2px 8px rgba(255, 255, 255, 0.95))";
         const DEFAULT_WHITE_SHADOW = "drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)) drop-shadow(0 2px 6px rgba(255, 255, 255, 0.85))";
         let currentLoggedInUser = "";
@@ -2259,9 +2259,9 @@
                 const custom = localStorage.getItem("weaving_logo_" + norm);
                 if (custom && custom.trim() !== "") return normalizeDriveImageUrl(custom.trim());
             } catch (e) {}
-            if (norm === "GMP WEAVING") return GMP_LOGO_URL;
-            if (norm === "MOHANRAJ S") return DEFAULT_LOGO_URL;
-            return DEFAULT_LOGO_URL;
+            if (norm === "GMP WEAVING") return "./gmp-logo.png";
+            if (norm === "MOHANRAJ S") return "./mohanraj-logo.png";
+            return "./app-logo.png";
         }
 
         function setUserLogoUrl(userId, url) {
@@ -4995,12 +4995,12 @@
                     theme_color: "#1a365d",
                     icons: [
                         {
-                            src: "https://lh3.googleusercontent.com/d/1hyRaALt6VPuIogLk307BPi6Im_7fDuiY",
+                            src: "./app-logo.png",
                             sizes: "192x192",
                             type: "image/png"
                         },
                         {
-                            src: "https://lh3.googleusercontent.com/d/1hyRaALt6VPuIogLk307BPi6Im_7fDuiY",
+                            src: "./app-logo.png",
                             sizes: "512x512",
                             type: "image/png"
                         }
