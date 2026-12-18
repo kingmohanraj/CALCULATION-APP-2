@@ -1250,6 +1250,159 @@
     }
 
     </style>
+
+<style id="globalCapsAndCardStyle">
+  body, button, input, select, textarea, label, th, td, h1, h2, h3, h4, p, span, div {
+    text-transform: uppercase;
+  }
+  input[type="password"] {
+    text-transform: none;
+  }
+  #gsmCalcModuleWrap .card-header,
+  #gsmCalcModuleWrap .toolbar-box,
+  #gsmCalcModuleWrap .guide-header {
+    background: #1a365d !important;
+    border-color: #1a365d !important;
+  }
+  #gsmCalcModuleWrap .summary-box,
+  #gsmCalcModuleWrap .summary-box.highlight-green {
+    background-color: #dcfce7 !important;
+    border: 1.5px solid #16a34a !important;
+    color: #14532d !important;
+    font-weight: 800 !important;
+  }
+  @media print {
+    body.printing-gsm-calc * {
+      text-transform: uppercase !important;
+    }
+  }
+</style>
+
+
+<style id="subHeadingAndUserLinkStyle">
+  #gsmCalcModuleWrap .card-header,
+  #gsmCalcModuleWrap .card-header * {
+    color: #ffffff !important;
+  }
+  #gsmCalcModuleWrap .summary-box,
+  #gsmCalcModuleWrap .summary-box.highlight-green,
+  #gsmCalcModuleWrap #e15,
+  #gsmCalcModuleWrap #l4 {
+    background-color: #dcfce7 !important;
+    border: 1.5px solid #16a34a !important;
+    color: #14532d !important;
+    font-weight: 800 !important;
+  }
+</style>
+
+
+<style id="gsmPrintFitSinglePageFix">
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 6mm !important;
+    }
+    html, body {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      background: #ffffff !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      zoom: 0.78 !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .container {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .print-only-header {
+      width: 100% !important;
+      box-sizing: border-box !important;
+      padding: 6px 10px !important;
+      margin-bottom: 6px !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .main-columns {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      gap: 6px !important;
+      margin-bottom: 6px !important;
+      width: 100% !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .card {
+      width: 100% !important;
+      min-width: 0 !important;
+      margin-bottom: 6px !important;
+      overflow: visible !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap table {
+      width: 100% !important;
+      table-layout: fixed !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap th,
+    body.printing-gsm-calc #gsmCalcModuleWrap td {
+      padding: 2.5px 4px !important;
+      font-size: 7.4pt !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap input[type="number"],
+    body.printing-gsm-calc #gsmCalcModuleWrap .out-box {
+      width: 100% !important;
+      min-width: 0 !important;
+      padding: 1.5px 3px !important;
+      min-height: 18px !important;
+      font-size: 7.4pt !important;
+      box-sizing: border-box !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .order-bar {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      padding: 5px 8px !important;
+      font-size: 7.5pt !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .order-input-wrap {
+      width: 120px !important;
+      flex-shrink: 0 !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .bottom-summary-card {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      padding: 6px 8px !important;
+      width: 100% !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-item {
+      min-width: 0 !important;
+      gap: 4px !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-item label {
+      font-size: 7.2pt !important;
+      white-space: normal !important;
+      line-height: 1.15 !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-box {
+      width: 82px !important;
+      min-width: 0 !important;
+      flex-shrink: 0 !important;
+      padding: 3px 5px !important;
+      min-height: 24px !important;
+      font-size: 7.8pt !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 
@@ -1343,6 +1496,7 @@
                         <label class="perm-item"><input type="checkbox" id="perm_peg_plan_view" checked><span>PEG PLAN VIEW</span></label>
                         <label class="perm-item"><input type="checkbox" id="perm_draft_plan_view" checked><span>DRAFT PLAN VIEW</span></label>
                         <label class="perm-item"><input type="checkbox" id="perm_fabric_view" checked><span>FABIC VIEW</span></label>
+                        <label class="perm-item"><input type="checkbox" id="perm_gsm_glm_page" checked><span>GLM / GSM PAGE</span></label>
                     </div>
                 </div>
 
@@ -1387,7 +1541,7 @@
             <span id="appModuleSwitchLabel" style="font-size:8px; font-weight:700; letter-spacing:0.4px; line-height:1; text-transform:uppercase; color:#ffffff;">GSM / GLM</span>
         </button>
         <div class="top-icon-actions" style="display:inline-flex; align-items:center; gap:14px; flex-shrink:0;">
-            <button type="button" id="adminUsersIconBtn" class="icon-only-btn" onclick="openAdminUserModal()" title="User & Access Settings" aria-label="User & Access Settings" style="display:none; background:transparent !important; border:none !important; box-shadow:none !important; padding:2px 6px; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#ffffff; cursor:pointer;">
+            <button type="button" id="adminUsersIconBtn" class="icon-only-btn" onclick="if(currentLoggedInUser === ADMIN_USER_ID) { window.location.href = './user_management.html'; } else { openAdminUserModal(); }" title="User & Access Settings" aria-label="User & Access Settings" style="display:none; background:transparent !important; border:none !important; box-shadow:none !important; padding:2px 6px; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#ffffff; cursor:pointer;">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; display:block;">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
                     <circle cx="9" cy="7" r="4"></circle>
@@ -1496,16 +1650,16 @@
             <div class="calc-inputs-grid" id="calcRow2Grid" style="flex-wrap: nowrap; justify-content: center; gap: 9px; overflow-x: auto; padding-bottom: 4px;">
                 <div class="config-container" style="padding: 7px 10px; flex-shrink: 0;">
                     <span class="config-text" style="font-size:13px;">EPI:</span>
-                    <button type="button" class="btn-config" style="padding:5px 11px; font-size:14px;" onclick="btnSpecChange('epi', -5)">-</button>
+                    
                     <input type="text" id="epiVal" class="number-input" style="width:76px; padding:6px 4px; font-size:13px;" value="" placeholder="0 or 0+0" autocomplete="off" onchange="updateFabricAndCalcs()" oninput="updateFabricAndCalcs()">
-                    <button type="button" class="btn-config" style="padding:5px 11px; font-size:14px;" onclick="btnSpecChange('epi', 5)">+</button>
+                    
                 </div>
 
                 <div class="config-container" style="padding: 7px 10px; flex-shrink: 0;">
                     <span class="config-text" style="font-size:13px;">PPI:</span>
-                    <button type="button" class="btn-config" style="padding:5px 11px; font-size:14px;" onclick="btnSpecChange('ppi', -5)">-</button>
+                    
                     <input type="text" id="ppiVal" class="number-input" style="width:76px; padding:6px 4px; font-size:13px;" value="" placeholder="0 or 0+0" autocomplete="off" onchange="updateFabricAndCalcs()" oninput="updateFabricAndCalcs()">
-                    <button type="button" class="btn-config" style="padding:5px 11px; font-size:14px;" onclick="btnSpecChange('ppi', 5)">+</button>
+                    
                 </div>
 
                 <div class="config-container" style="padding: 7px 10px; flex-shrink: 0;">
@@ -1764,336 +1918,303 @@
       <div class="container">
         <div class="print-only-header">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img id="gsmPrintBrandLogo" src="./gmp-logo.png" alt="Logo" class="brand-logo" style="background:transparent;">
+            <img id="gsmPrintBrandLogo" src="./gmp-logo.png" alt="LOGO" class="brand-logo" style="background:transparent;">
             <div>
               <h1>FABRIC GSM, GLM &amp; YARN CALCULATION</h1>
             </div>
           </div>
           <span id="print-date"></span>
         </div>
-        <!-- Centered Action Toolbar -->
-  <div class="top-toolbar no-print">
-    <div class="toolbar-box">
-      <button type="button" id="btn-clear">Clear Inputs</button>
-      <button type="button" id="btn-copy">Copy Summary</button>
-      <button type="button" id="btn-csv">Export CSV</button>
-      <button type="button" id="btn-toggle-guide">Formula Explanation Page</button>
-    </div>
-  </div>
 
-  <!-- Main Calculator View -->
-  <div id="calculator-view">
-    <div class="main-columns">
-      <!-- LEFT COLUMN: Combined Warp, Loom, Crimp/Pickup/Elongation & Warp Weight Table -->
-      <div class="card">
-        <div class="card-header">WARP & LOOM SPECIFICATIONS</div>
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 34%;">PARAMETER</th>
-              <th style="width: 22%;">BOT</th>
-              <th style="width: 22%;">TOP</th>
-              <th style="width: 22%;">TOTAL</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Warp Count</td>
-              <td><input type="number" id="b2" value="0" min="0" step="any"></td>
-              <td><input type="number" id="c2" value="0" min="0" step="any"></td>
-              <td class="dash-cell">-</td>
-            </tr>
-            <tr>
-              <td>Ends</td>
-              <td><input type="number" id="b3" value="0" min="0" step="1"></td>
-              <td><input type="number" id="c3" value="0" min="0" step="1"></td>
-              <td><div class="out-box" id="e3">0</div></td>
-            </tr>
-            <tr>
-              <td>REED</td>
-              <td><input type="number" id="b4" value="0" min="0" step="any"></td>
-              <td class="dash-cell">-</td>
-              <td class="dash-cell">-</td>
-            </tr>
-            <tr>
-              <td>Ends / DENT</td>
-              <td><input type="number" id="b5" value="0" min="0" step="any"></td>
-              <td class="dash-cell">-</td>
-              <td class="dash-cell">-</td>
-            </tr>
-            <tr>
-              <td>Width</td>
-              <td><input type="number" id="b6" value="0" min="0" step="any"></td>
-              <td class="inline-sub-label">R/S (Reed Space)</td>
-              <td><div class="out-box" id="b9">0.00</div></td>
-            </tr>
-            <tr>
-              <td>SELVEDGE SIZE (IN MM)</td>
-              <td><input type="number" id="b7" value="0" min="0" step="any"></td>
-              <td class="inline-sub-label">SELVEDGE ENDS</td>
-              <td><div class="out-box" id="b8">0</div></td>
-            </tr>
-            <tr class="section-divider">
-              <td>CRIMP (%)</td>
-              <td><input type="number" id="b10" value="0" min="0" step="any"></td>
-              <td><input type="number" id="c10" value="0" min="0" step="any"></td>
-              <td class="dash-cell">-</td>
-            </tr>
-            <tr>
-              <td>Pick up (%)</td>
-              <td><input type="number" id="b11" value="0" min="0" step="any"></td>
-              <td><input type="number" id="c11" value="0" min="0" step="any"></td>
-              <td class="dash-cell">-</td>
-            </tr>
-            <tr>
-              <td>ELONGATION (%)</td>
-              <td><input type="number" id="b12" value="0" min="0" step="any"></td>
-              <td><input type="number" id="c12" value="0" min="0" step="any"></td>
-              <td class="dash-cell">-</td>
-            </tr>
-            <tr class="section-divider">
-              <td>Yarn wt</td>
-              <td><div class="out-box" id="b13">0.000</div></td>
-              <td><div class="out-box" id="c13">0.000</div></td>
-              <td><div class="out-box" id="e13">0.000</div></td>
-            </tr>
-            <tr>
-              <td>CRIMP WT</td>
-              <td><div class="out-box" id="b14">0.000</div></td>
-              <td><div class="out-box" id="c14">0.000</div></td>
-              <td><div class="out-box" id="e14">0.000</div></td>
-            </tr>
-            <tr>
-              <td>WARP YARN WT</td>
-              <td><div class="out-box" id="b15">0.000</div></td>
-              <td><div class="out-box" id="c15">0.000</div></td>
-              <td><div class="out-box" id="e15">0.000</div></td>
-            </tr>
-            <tr>
-              <td>WASTE 1.5%</td>
-              <td><div class="out-box" id="b16">0.000</div></td>
-              <td><div class="out-box" id="c16">0.000</div></td>
-              <td><div class="out-box" id="e16">0.000</div></td>
-            </tr>
-            <tr>
-              <td>Add Pickup Weight</td>
-              <td><div class="out-box" id="b17">0.000</div></td>
-              <td><div class="out-box" id="c17">0.000</div></td>
-              <td><div class="out-box" id="e17">0.000</div></td>
-            </tr>
-            <tr>
-              <td>Less Elongation</td>
-              <td><div class="out-box" id="b18">0.000</div></td>
-              <td><div class="out-box" id="c18">0.000</div></td>
-              <td><div class="out-box" id="e18">0.000</div></td>
-            </tr>
-            <tr>
-              <td>Sized Warp Yarn Wt</td>
-              <td><div class="out-box" id="b19">0.000</div></td>
-              <td><div class="out-box" id="c19">0.000</div></td>
-              <td><div class="out-box" id="e19">0.000</div></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- RIGHT COLUMN: Top Weft Box + Bottom Order Yarn Requirement Box -->
-      <div class="right-stack">
-        <!-- Weft & Fabric Weight -->
-        <div class="card">
-          <div class="card-header">WEFT & FABRIC WEIGHT (GLM / GSM)</div>
-          <table>
-            <thead>
-              <tr>
-                <th style="width: 34%;">PARAMETER</th>
-                <th style="width: 22%;">COUNT-1</th>
-                <th style="width: 22%;">COUNT-2</th>
-                <th style="width: 22%;">TOTAL</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Weft Count</td>
-                <td><input type="number" id="i2" value="0" min="0" step="any"></td>
-                <td><input type="number" id="j2" value="0" min="0" step="any"></td>
-                <td class="dash-cell">-</td>
-              </tr>
-              <tr>
-                <td>Pick (PPI)</td>
-                <td><input type="number" id="i3" value="0" min="0" step="any"></td>
-                <td><input type="number" id="j3" value="0" min="0" step="any"></td>
-                <td><div class="out-box" id="l3">0</div></td>
-              </tr>
-              <tr>
-                <td>Weft Wt</td>
-                <td><div class="out-box" id="i4">0.000</div></td>
-                <td><div class="out-box" id="j4">0.000</div></td>
-                <td><div class="out-box" id="l4">0.000</div></td>
-              </tr>
-              <tr>
-                <td>Selvedge Waste 40mm</td>
-                <td><div class="out-box" id="i5">0.000</div></td>
-                <td><div class="out-box" id="j5">0.000</div></td>
-                <td><div class="out-box" id="l5">0.000</div></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="top-toolbar no-print">
+          <div class="toolbar-box">
+            <button type="button" id="btn-clear">CLEAR INPUTS</button>
+            <button type="button" id="btn-copy">COPY SUMMARY</button>
+            <button type="button" id="btn-csv">EXPORT CSV</button>
+            <button type="button" id="btn-toggle-guide">FORMULA EXPLANATION PAGE</button>
+          </div>
         </div>
 
-        <!-- Order Yarn Requirement -->
-        <div class="card">
-          <div class="card-header">ORDER YARN REQUIREMENT</div>
-          <div class="order-bar">
-            <label for="j11">YARN REQUIREMENT FOR</label>
-            <div class="order-input-wrap">
-              <input type="number" id="j11" value="0" min="0" step="any">
-              <span>Mtr</span>
+        <div id="calculator-view">
+          <div class="main-columns">
+            <div class="card">
+              <div class="card-header">WARP &amp; WEFT SPECIFICATIONS</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 34%;">PARAMETER</th>
+                    <th style="width: 22%;">BOTTOM (COUNT 1)</th>
+                    <th style="width: 22%;">TOP (COUNT 2)</th>
+                    <th style="width: 22%;">TOTAL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>WARP COUNT</td>
+                    <td><input type="number" id="b2" value="0" min="0" step="any"></td>
+                    <td><input type="number" id="c2" value="0" min="0" step="any"></td>
+                    <td class="dash-cell">-</td>
+                  </tr>
+                  <tr>
+                    <td>WEFT COUNT</td>
+                    <td><input type="number" id="i2" value="0" min="0" step="any"></td>
+                    <td><input type="number" id="j2" value="0" min="0" step="any"></td>
+                    <td class="dash-cell">-</td>
+                  </tr>
+                  <tr>
+                    <td>PICK (PPI)</td>
+                    <td><input type="number" id="i3" value="0" min="0" step="any"></td>
+                    <td><input type="number" id="j3" value="0" min="0" step="any"></td>
+                    <td><div class="out-box" id="l3">0</div></td>
+                  </tr>
+                  <tr>
+                    <td>ENDS</td>
+                    <td><input type="number" id="b3" value="0" min="0" step="1"></td>
+                    <td><input type="number" id="c3" value="0" min="0" step="1"></td>
+                    <td><div class="out-box" id="e3">0</div></td>
+                  </tr>
+                  <tr>
+                    <td>REED</td>
+                    <td><input type="number" id="b4" value="0" min="0" step="any"></td>
+                    <td class="dash-cell">-</td>
+                    <td class="dash-cell">-</td>
+                  </tr>
+                  <tr>
+                    <td>ENDS / DENT</td>
+                    <td><input type="number" id="b5" value="0" min="0" step="any"></td>
+                    <td class="dash-cell">-</td>
+                    <td class="dash-cell">-</td>
+                  </tr>
+                  <tr>
+                    <td>WIDTH</td>
+                    <td><input type="number" id="b6" value="0" min="0" step="any"></td>
+                    <td class="inline-sub-label">R/S (REED SPACE)</td>
+                    <td><div class="out-box" id="b9">0.00</div></td>
+                  </tr>
+                  <tr>
+                    <td>SELVEDGE SIZE (IN MM)</td>
+                    <td><input type="number" id="b7" value="0" min="0" step="any"></td>
+                    <td class="inline-sub-label">SELVEDGE ENDS</td>
+                    <td><div class="out-box" id="b8">0</div></td>
+                  </tr>
+                  <tr class="section-divider">
+                    <td>CRIMP (%)</td>
+                    <td><input type="number" id="b10" value="0" min="0" step="any"></td>
+                    <td><input type="number" id="c10" value="0" min="0" step="any"></td>
+                    <td class="dash-cell">-</td>
+                  </tr>
+                  <tr>
+                    <td>PICK UP (%)</td>
+                    <td><input type="number" id="b11" value="0" min="0" step="any"></td>
+                    <td><input type="number" id="c11" value="0" min="0" step="any"></td>
+                    <td class="dash-cell">-</td>
+                  </tr>
+                  <tr>
+                    <td>ELONGATION (%)</td>
+                    <td><input type="number" id="b12" value="0" min="0" step="any"></td>
+                    <td><input type="number" id="c12" value="0" min="0" step="any"></td>
+                    <td class="dash-cell">-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <div class="card-header">WARP &amp; WEFT WEIGHT</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 34%;">PARAMETER</th>
+                    <th style="width: 22%;">BOT / C1</th>
+                    <th style="width: 22%;">TOP / C2</th>
+                    <th style="width: 22%;">TOTAL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>YARN WT</td>
+                    <td><div class="out-box" id="b13">0.000</div></td>
+                    <td><div class="out-box" id="c13">0.000</div></td>
+                    <td><div class="out-box" id="e13">0.000</div></td>
+                  </tr>
+                  <tr>
+                    <td>CRIMP WT</td>
+                    <td><div class="out-box" id="b14">0.000</div></td>
+                    <td><div class="out-box" id="c14">0.000</div></td>
+                    <td><div class="out-box" id="e14">0.000</div></td>
+                  </tr>
+                  <tr>
+                    <td>WARP YARN WT</td>
+                    <td><div class="out-box" id="b15">0.000</div></td>
+                    <td><div class="out-box" id="c15">0.000</div></td>
+                    <td><div class="out-box" id="e15" style="background-color:#dcfce7 !important; border:1.5px solid #16a34a !important; color:#14532d !important; font-weight:800 !important;">0.000</div></td>
+                  </tr>
+                  <tr>
+                    <td>WEFT YARN WT</td>
+                    <td><div class="out-box" id="i4">0.000</div></td>
+                    <td><div class="out-box" id="j4">0.000</div></td>
+                    <td><div class="out-box" id="l4" style="background-color:#dcfce7 !important; border:1.5px solid #16a34a !important; color:#14532d !important; font-weight:800 !important;">0.000</div></td>
+                  </tr>
+                  <tr>
+                    <td>WASTE 1.5%</td>
+                    <td><div class="out-box" id="b16">0.000</div></td>
+                    <td><div class="out-box" id="c16">0.000</div></td>
+                    <td><div class="out-box" id="e16">0.000</div></td>
+                  </tr>
+                  <tr>
+                    <td>ADD PICKUP WEIGHT</td>
+                    <td><div class="out-box" id="b17">0.000</div></td>
+                    <td><div class="out-box" id="c17">0.000</div></td>
+                    <td><div class="out-box" id="e17">0.000</div></td>
+                  </tr>
+                  <tr>
+                    <td>LESS ELONGATION</td>
+                    <td><div class="out-box" id="b18">0.000</div></td>
+                    <td><div class="out-box" id="c18">0.000</div></td>
+                    <td><div class="out-box" id="e18">0.000</div></td>
+                  </tr>
+                  <tr>
+                    <td>SIZED WARP YARN WT</td>
+                    <td><div class="out-box" id="b19">0.000</div></td>
+                    <td><div class="out-box" id="c19">0.000</div></td>
+                    <td><div class="out-box" id="e19">0.000</div></td>
+                  </tr>
+                  <tr>
+                    <td>SELVEDGE WASTE 40MM</td>
+                    <td><div class="out-box" id="i5">0.000</div></td>
+                    <td><div class="out-box" id="j5">0.000</div></td>
+                    <td><div class="out-box" id="l5">0.000</div></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
-          <table>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">ORDER YARN REQUIREMENT</div>
+            <div class="order-bar" style="flex-wrap:wrap;">
+              <label for="j11">YARN REQUIREMENT FOR</label>
+              <div class="order-input-wrap">
+                <input type="number" id="j11" value="0" min="0" step="any">
+                <span>MTR</span>
+              </div>
+              <div style="margin-left:auto; display:flex; align-items:center; gap:10px;">
+                <label>TOTAL YARN NEED</label>
+                <div class="out-box" id="j20" style="width:130px; font-weight:800;">0</div>
+              </div>
+            </div>
+            <div class="main-columns" style="margin-bottom:0; gap:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 34%;">YARN GROUP</th>
+                    <th style="width: 30%;">COUNT</th>
+                    <th style="width: 36%;">REQUIRED WT (KG)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>WARP-1</td>
+                    <td><div class="out-box" id="i13">0S</div></td>
+                    <td><div class="out-box" id="j13">0</div></td>
+                  </tr>
+                  <tr>
+                    <td>WARP-2</td>
+                    <td><div class="out-box" id="i14">0S</div></td>
+                    <td><div class="out-box" id="j14">0</div></td>
+                  </tr>
+                  <tr class="total-yarn-row">
+                    <td>TOTAL WARP</td>
+                    <td class="dash-cell">-</td>
+                    <td><div class="out-box" id="j15">0</div></td>
+                  </tr>
+                </tbody>
+              </table>
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 34%;">YARN GROUP</th>
+                    <th style="width: 30%;">COUNT</th>
+                    <th style="width: 36%;">REQUIRED WT (KG)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>WEFT-1</td>
+                    <td><div class="out-box" id="i17">0S</div></td>
+                    <td><div class="out-box" id="j17">0</div></td>
+                  </tr>
+                  <tr>
+                    <td>WEFT-2</td>
+                    <td><div class="out-box" id="i18">0S</div></td>
+                    <td><div class="out-box" id="j18">0</div></td>
+                  </tr>
+                  <tr class="total-yarn-row">
+                    <td>TOTAL WEFT</td>
+                    <td class="dash-cell">-</td>
+                    <td><div class="out-box" id="j19">0</div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">WARP &amp; WEFT SPECIFICATIONS</div>
+            <div class="bottom-summary-card" style="margin-bottom:0; border:none; box-shadow:none;">
+              <div class="summary-item">
+                <label>FABRIC GLM</label>
+                <div class="summary-box highlight-green" id="l7">0.000</div>
+              </div>
+              <div class="summary-item">
+                <label>FABRIC GSM</label>
+                <div class="summary-box highlight-green" id="l8">0.000</div>
+              </div>
+              <div class="summary-item">
+                <label>AFTER DESIZE FABRIC WT</label>
+                <div class="summary-box highlight-green" id="l9">0.000</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-print-bar no-print">
+            <button type="button" class="primary" id="btn-print">PRINT / SAVE PDF</button>
+          </div>
+        </div>
+
+        <div id="formula-guide-page">
+          <div class="guide-header">
+            <div class="guide-header-brand">
+              <img id="gsmGuideBrandLogo" src="./gmp-logo.png" alt="LOGO" class="brand-logo" style="background:transparent;">
+              <h2>GMP WEAVING MILLS - CALCULATION FORMULA REFERENCE</h2>
+            </div>
+            <div style="display:flex;gap:8px;" class="no-print">
+              <button type="button" id="btn-back-calc">BACK TO CALCULATOR</button>
+              <button type="button" class="primary" id="btn-print-guide-inner" style="padding:7px 14px;font-size:0.82rem;">PRINT / SAVE FORMULA PDF</button>
+            </div>
+          </div>
+          <table class="guide-table">
             <thead>
               <tr>
-                <th style="width: 34%;">YARN GROUP</th>
-                <th style="width: 30%;">COUNT</th>
-                <th style="width: 36%;">REQUIRED WT (KG)</th>
+                <th style="width: 24%;">PARAMETER</th>
+                <th style="width: 44%;">FORMULA &amp; TEXTILE RULE</th>
+                <th style="width: 32%;">EXPLANATION</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>WARP-1</td>
-                <td><div class="out-box" id="i13">0s</div></td>
-                <td><div class="out-box" id="j13">0</div></td>
+                <td><strong>TOTAL ENDS</strong></td>
+                <td><code>BOT ENDS + TOP ENDS</code></td>
+                <td>SUM OF GROUND AND EXTRA WARP ENDS.</td>
               </tr>
               <tr>
-                <td>WARP-2</td>
-                <td><div class="out-box" id="i14">0s</div></td>
-                <td><div class="out-box" id="j14">0</div></td>
-              </tr>
-              <tr>
-                <td>TOTAL WARP</td>
-                <td class="dash-cell">-</td>
-                <td><div class="out-box" id="j15">0</div></td>
-              </tr>
-              <tr>
-                <td>WEFT-1</td>
-                <td><div class="out-box" id="i17">0s</div></td>
-                <td><div class="out-box" id="j17">0</div></td>
-              </tr>
-              <tr>
-                <td>WEFT-2</td>
-                <td><div class="out-box" id="i18">0s</div></td>
-                <td><div class="out-box" id="j18">0</div></td>
-              </tr>
-              <tr>
-                <td>TOTAL WEFT</td>
-                <td class="dash-cell">-</td>
-                <td><div class="out-box" id="j19">0</div></td>
-              </tr>
-              <tr class="total-yarn-row">
-                <td>TOTAL YARN NEED</td>
-                <td class="dash-cell">-</td>
-                <td><div class="out-box" id="j20">0</div></td>
+                <td><strong>FABRIC GLM &amp; FABRIC GSM</strong></td>
+                <td><code>FABRIC GLM = E19 + L4</code><br><code>FABRIC GSM = (FABRIC GLM / WIDTH) * 39.37</code></td>
+                <td>TOTAL LINEAR METER AND SQUARE METER WEIGHT.</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </div>
-
-    <!-- Bottom Summary Box (FABRIC GLM, FABRIC GSM, After Desize Fabric Wt) -->
-    <div class="bottom-summary-card">
-      <div class="summary-item">
-        <label>FABRIC GLM</label>
-        <div class="summary-box highlight-green" id="l7">0.000</div>
-      </div>
-
-      <div class="summary-item">
-        <label>FABRIC GSM</label>
-        <div class="summary-box highlight-green" id="l8">0.000</div>
-      </div>
-
-      <div class="summary-item">
-        <label>After Desize Fabric Wt</label>
-        <div class="summary-box highlight-green" id="l9">0.000</div>
-      </div>
-    </div>
-
-    <!-- Bottom Print Button -->
-    <div class="bottom-print-bar no-print">
-      <button type="button" class="primary" id="btn-print">Print / Save PDF</button>
-    </div>
-  </div>
-
-  <!-- Separate Printable Formula Guide Page -->
-  <div id="formula-guide-page">
-    <div class="guide-header">
-      <div class="guide-header-brand">
-        <img id="gsmGuideBrandLogo" src="./gmp-logo.png" alt="Logo" class="brand-logo" style="background:transparent;">
-        <h2>GMP WEAVING MILLS - Calculation Formula Reference</h2>
-      </div>
-      <div style="display:flex;gap:8px;" class="no-print">
-        <button type="button" id="btn-back-calc">Back to Calculator</button>
-        <button type="button" class="primary" id="btn-print-guide-inner" style="padding:7px 14px;font-size:0.82rem;">Print / Save Formula PDF</button>
-      </div>
-    </div>
-    <table class="guide-table">
-      <thead>
-        <tr>
-          <th style="width: 24%;">Parameter</th>
-          <th style="width: 44%;">Formula & Textile Rule</th>
-          <th style="width: 32%;">Explanation</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Total Ends</strong></td>
-          <td><code>BOT Ends + TOP Ends</code></td>
-          <td>Sum of ground (bottom) warp ends and extra/selvedge (top) warp ends.</td>
-        </tr>
-        <tr>
-          <td><strong>Selvedge Ends</strong></td>
-          <td><code>ROUNDUP((((((REED / 2) / 2.54) * 2) / 10) * Selvedge_mm), 0)</code></td>
-          <td>Converts reed count to ends/cm, doubles for 2-ply/double ends across both selvedges (mm/10), rounded up.</td>
-        </tr>
-        <tr>
-          <td><strong>Reed Space (R/S)</strong></td>
-          <td><code>((Total Ends - Selvedge Ends) / (REED / 2 * Ends/Dent))</code></td>
-          <td>Calculates loom reed width in inches from total warp ends minus selvedge ends.</td>
-        </tr>
-        <tr>
-          <td><strong>Percentage Inputs</strong></td>
-          <td><code>Crimp = Input / 100</code>, <code>Pickup = Input / 100</code>, <code>Elongation = Input / 100</code></td>
-          <td>Enter whole percentage numbers (e.g., <code>8</code> for 8%), automatically divided by 100 in calculations.</td>
-        </tr>
-        <tr>
-          <td><strong>Sized Warp Yarn Wt</strong></td>
-          <td><code>Base Wt = Ends * 0.591 / Count / 1000</code><br><code>Sized Warp Wt = Base Wt + Crimp Wt + Waste(1.5%) + Pickup Wt - Elongation Wt</code></td>
-          <td>Calculates sized warp weight in kg/m including crimp, 1.5% waste, size pick-up, minus elongation.</td>
-        </tr>
-        <tr>
-          <td><strong>Weft Wt & Selvedge Waste</strong></td>
-          <td><code>Weft Wt = R/S * PPI * 0.591 / Weft Count / 1000</code><br><code>Selvedge Waste = (4 / 2.54) * PPI * 0.591 / Weft Count / 1000</code></td>
-          <td>Calculates weft consumption across full reed space plus 40 mm (4 cm) fringe/selvedge waste.</td>
-        </tr>
-        <tr>
-          <td><strong>Fabric GLM & Fabric GSM</strong></td>
-          <td><code>Fabric GLM = Total Sized Warp Yarn Wt + Total Weft Wt</code><br><code>Fabric GSM = (Fabric GLM / Width) * 39.37</code></td>
-          <td>Total linear meter weight and square meter weight using width in inches.</td>
-        </tr>
-        <tr>
-          <td><strong>After Desize Fabric Wt</strong></td>
-          <td><code>Fabric GLM - Total Add Pickup Weight</code></td>
-          <td>Net fabric weight per linear meter after removing sizing agent weight.</td>
-        </tr>
-        <tr>
-          <td><strong>Order Yarn Requirement</strong></td>
-          <td><code>Warp Req = ROUNDUP(Meters * (Warp Yarn Wt + Waste 1.5%), 0)</code><br><code>Weft Req = ROUNDUP(Meters * (Weft Wt + Selvedge Waste), 0)</code><br><code>Total Yarn Need = TOTAL WARP + TOTAL WEFT</code></td>
-          <td>Total yarn required in whole kilograms for the entered order length in meters.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
       </div>
     </div>
 
@@ -3231,19 +3352,9 @@
             applyDefaultPlainWeave2x2(true);
         }
 
+        window.addEventListener("focus", function() { refreshLoginDropdownOptions(); });
         window.onload = function() {
-            try {
-                localStorage.removeItem("weaving_users_list");
-                localStorage.removeItem("weaving_pwd_GMP WEAVING");
-                localStorage.removeItem("weaving_perms_GMP WEAVING");
-                localStorage.removeItem("weaving_logo_GMP WEAVING");
-                localStorage.removeItem("weaving_pwd_MOHANRAJ S");
-                localStorage.removeItem("weaving_perms_MOHANRAJ S");
-                localStorage.removeItem("weaving_logo_MOHANRAJ S");
-                localStorage.removeItem("weaving_pwd_ADMIN VSK");
-                localStorage.removeItem("weaving_perms_ADMIN VSK");
-                localStorage.removeItem("weaving_logo_ADMIN VSK");
-            } catch (e) {}
+            // Keep custom created/edited users persistent in localStorage until deleted
             refreshLoginDropdownOptions();
             refreshSavedLayoutDropdown();
             const overlay = document.getElementById("loginOverlay");
