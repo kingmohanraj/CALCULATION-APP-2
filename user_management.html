@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USER MANAGEMENT &amp; OPTION ALLOCATION</title>
+  <style>
+    * { box-sizing: border-box; text-transform: uppercase; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; padding: 16px; background: #f0f4f8; color: #1a202c; }
+    .wrap { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e0; border-radius: 12px; padding: 22px; box-shadow: 0 6px 20px rgba(15,23,42,0.08); }
+    .hdr { background: #1a365d; color: #ffffff; padding: 14px 18px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
+    .hdr h1 { margin: 0; font-size: 17px; }
+    .section { background: #f8fafc; border: 1px solid #cbd5e0; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #1a365d; }
+    input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e0; border-radius: 7px; font-size: 13px; font-weight: 600; }
+    input[type="password"] { text-transform: none; }
+    .perms { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
+    .perm { display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #cbd5e0; border-radius: 7px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .perm input { width: 16px; height: 16px; margin: 0; }
+    button { background: #1a365d; color: #ffffff; border: none; border-radius: 7px; padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    button.green { background: #2f855a; }
+    button.red { background: #c53030; }
+    .msg { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #2f855a; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <h1>USER CREATION &amp; OPTION ALLOCATIONS</h1>
+      <a href="./index.html" style="color:#90cdf4; font-weight:800; text-decoration:none; font-size:12.5px;">BACK TO APP</a>
+    </div>
+
+    <div class="section">
+      <h3 style="margin:0 0 12px 0; font-size:14px; color:#2f855a;">CREATE NEW USER</h3>
+      <div class="row">
+        <div><label for="newUserName">USER NAME</label><input type="text" id="newUserName" placeholder="ENTER USER NAME"></div>
+        <div><label for="newUserPwd">PASSWORD</label><input type="password" id="newUserPwd" placeholder="ENTER PASSWORD"></div>
+      </div>
+      <div class="row">
+        <div style="grid-column: 1 / -1;"><label for="newUserLogo">LOGO LINK</label><input type="text" id="newUserLogo" placeholder="HTTPS://..."></div>
+      </div>
+      <label>OPTIONS ALLOCATIONS</label>
+      <div class="perms" id="newUserPerms">
+        <label class="perm"><input type="checkbox" data-k="calculation" checked><span>CALCULATION</span></label>
+        <label class="perm"><input type="checkbox" data-k="draft_to_design" checked><span>DRAFT TO DESIGN</span></label>
+        <label class="perm"><input type="checkbox" data-k="design_to_draft" checked><span>DESIGN TO DRAFT</span></label>
+        <label class="perm"><input type="checkbox" data-k="peg_plan_view" checked><span>PEG PLAN VIEW</span></label>
+        <label class="perm"><input type="checkbox" data-k="draft_plan_view" checked><span>DRAFT PLAN VIEW</span></label>
+        <label class="perm"><input type="checkbox" data-k="fabric_view" checked><span>FABRIC VIEW</span></label>
+        <label class="perm"><input type="checkbox" data-k="gsm_glm_page" checked><span>GLM / GSM PAGE</span></label>
+      </div>
+      <div style="margin-top:14px;"><button type="button" class="green" onclick="createUser()">CREATE NEW USER</button></div>
+    </div>
+
+    <div class="section">
+      <h3 style="margin:0 0 12px 0; font-size:14px; color:#2b6cb0;">EDIT EXISTING USER &amp; ALLOCATIONS</h3>
+      <div class="row">
+        <div><label for="editUserSelect">SELECT USER</label><select id="editUserSelect" onchange="loadUser()"></select></div>
+        <div><label for="editUserLogo">LOGO LINK</label><input type="text" id="editUserLogo" placeholder="HTTPS://..."></div>
+      </div>
+      <div class="row">
+        <div><label for="editUserPwd">NEW PASSWORD (OPTIONAL)</label><input type="password" id="editUserPwd" placeholder="ENTER NEW PASSWORD"></div>
+        <div></div>
+      </div>
+      <div class="perms" id="editUserPerms">
+        <label class="perm"><input type="checkbox" data-k="calculation"><span>CALCULATION</span></label>
+        <label class="perm"><input type="checkbox" data-k="draft_to_design"><span>DRAFT TO DESIGN</span></label>
+        <label class="perm"><input type="checkbox" data-k="design_to_draft"><span>DESIGN TO DRAFT</span></label>
+        <label class="perm"><input type="checkbox" data-k="peg_plan_view"><span>PEG PLAN VIEW</span></label>
+        <label class="perm"><input type="checkbox" data-k="draft_plan_view"><span>DRAFT PLAN VIEW</span></label>
+        <label class="perm"><input type="checkbox" data-k="fabric_view"><span>FABRIC VIEW</span></label>
+        <label class="perm"><input type="checkbox" data-k="gsm_glm_page"><span>GLM / GSM PAGE</span></label>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" onclick="saveUser()">SAVE CHANGES</button>
+        <button type="button" class="red" onclick="deleteUser()">DELETE USER</button>
+      </div>
+    </div>
+
+    <div class="msg" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const KEYS = ["calculation","draft_to_design","design_to_draft","peg_plan_view","draft_plan_view","fabric_view","gsm_glm_page"];
+    function getUsers() {
+      try {
+        const list = JSON.parse(localStorage.getItem("weaving_users_list") || '["GMP WEAVING","MOHANRAJ S"]');
+        if (!list.includes("GMP WEAVING")) list.unshift("GMP WEAVING");
+        if (!list.includes("MOHANRAJ S")) list.push("MOHANRAJ S");
+        return list;
+      } catch (e) { return ["GMP WEAVING","MOHANRAJ S"]; }
+    }
+    function refreshUsers(selected) {
+      const sel = document.getElementById("editUserSelect");
+      const users = getUsers();
+      sel.innerHTML = users.map(u => `<option value="${u}">${u}</option>`).join("");
+      sel.value = selected && users.includes(selected) ? selected : users[0];
+      loadUser();
+    }
+    function loadUser() {
+      const u = document.getElementById("editUserSelect").value;
+      document.getElementById("editUserLogo").value = localStorage.getItem("weaving_logo_" + u) || "";
+      document.getElementById("editUserPwd").value = "";
+      let perms = {};
+      try { perms = JSON.parse(localStorage.getItem("weaving_perms_" + u) || "{}"); } catch (e) {}
+      document.querySelectorAll("#editUserPerms input[type='checkbox']").forEach(cb => {
+        const k = cb.getAttribute("data-k");
+        cb.checked = perms[k] !== undefined ? !!perms[k] : true;
+      });
+    }
+    function createUser() {
+      const u = (document.getElementById("newUserName").value || "").trim().toUpperCase();
+      const p = (document.getElementById("newUserPwd").value || "").trim();
+      const logo = (document.getElementById("newUserLogo").value || "").trim();
+      const msg = document.getElementById("statusMsg");
+      if (!u || !p) { msg.style.color = "#c53030"; msg.textContent = "USER NAME AND PASSWORD ARE REQUIRED"; return; }
+      const users = getUsers();
+      if (!users.includes(u)) users.unshift(u);
+      localStorage.setItem("weaving_users_list", JSON.stringify(users));
+      localStorage.setItem("weaving_pwd_" + u, p);
+      if (logo) localStorage.setItem("weaving_logo_" + u, logo);
+      const perms = {};
+      document.querySelectorAll("#newUserPerms input[type='checkbox']").forEach(cb => { perms[cb.getAttribute("data-k")] = !!cb.checked; });
+      localStorage.setItem("weaving_perms_" + u, JSON.stringify(perms));
+      msg.style.color = "#2f855a";
+      msg.textContent = `USER "${u}" CREATED AND SAVED`;
+      refreshUsers(u);
+    }
+    function saveUser() {
+      const u = document.getElementById("editUserSelect").value;
+      const logo = (document.getElementById("editUserLogo").value || "").trim();
+      const pwd = (document.getElementById("editUserPwd").value || "").trim();
+      const msg = document.getElementById("statusMsg");
+      if (logo) localStorage.setItem("weaving_logo_" + u, logo);
+      else localStorage.removeItem("weaving_logo_" + u);
+      if (pwd) localStorage.setItem("weaving_pwd_" + u, pwd);
+      if (u !== "MOHANRAJ S") {
+        const perms = {};
+        document.querySelectorAll("#editUserPerms input[type='checkbox']").forEach(cb => { perms[cb.getAttribute("data-k")] = !!cb.checked; });
+        localStorage.setItem("weaving_perms_" + u, JSON.stringify(perms));
+      }
+      msg.style.color = "#2f855a";
+      msg.textContent = `SAVED CHANGES FOR "${u}"`;
+    }
+    function deleteUser() {
+      const u = document.getElementById("editUserSelect").value;
+      const msg = document.getElementById("statusMsg");
+      if (u === "MOHANRAJ S" || u === "GMP WEAVING") { msg.style.color = "#c53030"; msg.textContent = "DEFAULT USERS CANNOT BE DELETED"; return; }
+      const users = getUsers().filter(x => x !== u);
+      localStorage.setItem("weaving_users_list", JSON.stringify(users));
+      localStorage.removeItem("weaving_pwd_" + u);
+      localStorage.removeItem("weaving_logo_" + u);
+      localStorage.removeItem("weaving_perms_" + u);
+      msg.style.color = "#2f855a";
+      msg.textContent = `DELETED USER "${u}"`;
+      refreshUsers();
+    }
+    refreshUsers();
+  </script>
+</body>
+</html>
