@@ -1,0 +1,37 @@
+{
+  "users": [
+    "GMP WEAVING",
+    "MOHANRAJ S"
+  ],
+  "records": {
+    "GMP WEAVING": {
+      "password": "321",
+      "logo": "./gmp-logo.png",
+      "defaultPage": "GSM",
+      "permissions": {
+        "calculation": true,
+        "draft_to_design": true,
+        "design_to_draft": true,
+        "peg_plan_view": true,
+        "draft_plan_view": true,
+        "fabric_view": true,
+        "gsm_glm_page": true
+      }
+    },
+    "MOHANRAJ S": {
+      "password": "651",
+      "logo": "./mohanraj-logo.png",
+      "defaultPage": "DRAFT",
+      "permissions": {
+        "calculation": true,
+        "draft_to_design": true,
+        "design_to_draft": true,
+        "peg_plan_view": true,
+        "draft_plan_view": true,
+        "fabric_view": true,
+        "gsm_glm_page": true
+      }
+    }
+  },
+  "updatedAt": "2026-12-18T11:50:22.234885+00:00"
+}
