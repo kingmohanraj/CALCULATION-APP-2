@@ -9,12 +9,18 @@
     body { margin: 0; padding: 16px; background: #f0f4f8; color: #1a202c; }
     .wrap { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e0; border-radius: 12px; padding: 22px; box-shadow: 0 6px 20px rgba(15,23,42,0.08); }
     .hdr { background: #1a365d; color: #ffffff; padding: 14px 18px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
-    .hdr h1 { margin: 0; font-size: 17px; }
+    .hdr h1 { margin: 0; font-size: 17px; color: #ffffff; }
+    .tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn { background: #2b6cb0; color: #ffffff; border: none; border-radius: 8px; padding: 10px 22px; font-size: 13px; font-weight: 800; cursor: pointer; opacity: 0.78; transition: opacity 0.15s, box-shadow 0.15s; }
+    .tab-btn.create-btn { background: #2f855a; }
+    .tab-btn.active { opacity: 1; box-shadow: inset 0 0 0 2px #90cdf4, 0 3px 8px rgba(15,23,42,0.16); }
     .section { background: #f8fafc; border: 1px solid #cbd5e0; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .section.create-sec { border-left: 4px solid #2f855a; }
+    .section.edit-sec { border-left: 4px solid #2b6cb0; display: none; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
     label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #1a365d; }
-    input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e0; border-radius: 7px; font-size: 13px; font-weight: 600; }
+    input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e0; border-radius: 7px; font-size: 13px; font-weight: 600; background: #ffffff; color: #1a202c; }
     input[type="password"] { text-transform: none; }
     .perms { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
     .perm { display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #cbd5e0; border-radius: 7px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -22,7 +28,7 @@
     button { background: #1a365d; color: #ffffff; border: none; border-radius: 7px; padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer; }
     button.green { background: #2f855a; }
     button.red { background: #c53030; }
-    .msg { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #2f855a; min-height: 20px; }
+    .msg { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #2f855a; min-height: 20px; text-align: center; }
   </style>
 </head>
 <body>
@@ -32,7 +38,12 @@
       <a href="./index.html" style="color:#90cdf4; font-weight:800; text-decoration:none; font-size:12.5px;">BACK TO APP</a>
     </div>
 
-    <div class="section">
+    <div class="tabs">
+      <button type="button" id="tabCreateBtn" class="tab-btn create-btn active" onclick="switchTab('create')">CREATE NEW USER</button>
+      <button type="button" id="tabEditBtn" class="tab-btn" onclick="switchTab('edit')">EDIT USER</button>
+    </div>
+
+    <div id="createPanel" class="section create-sec">
       <h3 style="margin:0 0 12px 0; font-size:14px; color:#2f855a;">CREATE NEW USER</h3>
       <div class="row">
         <div><label for="newUserName">USER NAME</label><input type="text" id="newUserName" placeholder="ENTER USER NAME"></div>
@@ -40,6 +51,15 @@
       </div>
       <div class="row">
         <div style="grid-column: 1 / -1;"><label for="newUserLogo">LOGO LINK</label><input type="text" id="newUserLogo" placeholder="HTTPS://..."></div>
+      </div>
+      <div class="row">
+        <div><label for="newUserDefaultPage">DEFAULT PAGE</label>
+          <select id="newUserDefaultPage">
+            <option value="DRAFT" selected>DRAFT PAGE</option>
+            <option value="GSM">GSM &amp; GLM PAGE</option>
+          </select>
+        </div>
+        <div></div>
       </div>
       <label>OPTIONS ALLOCATIONS</label>
       <div class="perms" id="newUserPerms">
@@ -54,7 +74,7 @@
       <div style="margin-top:14px;"><button type="button" class="green" onclick="createUser()">CREATE NEW USER</button></div>
     </div>
 
-    <div class="section">
+    <div id="editPanel" class="section edit-sec">
       <h3 style="margin:0 0 12px 0; font-size:14px; color:#2b6cb0;">EDIT EXISTING USER &amp; ALLOCATIONS</h3>
       <div class="row">
         <div><label for="editUserSelect">SELECT USER</label><select id="editUserSelect" onchange="loadUser()"></select></div>
@@ -62,7 +82,12 @@
       </div>
       <div class="row">
         <div><label for="editUserPwd">NEW PASSWORD (OPTIONAL)</label><input type="password" id="editUserPwd" placeholder="ENTER NEW PASSWORD"></div>
-        <div></div>
+        <div><label for="editUserDefaultPage">DEFAULT PAGE</label>
+          <select id="editUserDefaultPage">
+            <option value="DRAFT">DRAFT PAGE</option>
+            <option value="GSM">GSM &amp; GLM PAGE</option>
+          </select>
+        </div>
       </div>
       <div class="perms" id="editUserPerms">
         <label class="perm"><input type="checkbox" data-k="calculation"><span>CALCULATION</span></label>
@@ -84,6 +109,25 @@
 
   <script>
     const KEYS = ["calculation","draft_to_design","design_to_draft","peg_plan_view","draft_plan_view","fabric_view","gsm_glm_page"];
+    function switchTab(tab) {
+      const cPanel = document.getElementById("createPanel");
+      const ePanel = document.getElementById("editPanel");
+      const cBtn = document.getElementById("tabCreateBtn");
+      const eBtn = document.getElementById("tabEditBtn");
+      document.getElementById("statusMsg").textContent = "";
+      if (tab === "edit") {
+        cPanel.style.display = "none";
+        ePanel.style.display = "block";
+        eBtn.classList.add("active");
+        cBtn.classList.remove("active");
+        loadUser();
+      } else {
+        ePanel.style.display = "none";
+        cPanel.style.display = "block";
+        cBtn.classList.add("active");
+        eBtn.classList.remove("active");
+      }
+    }
     function getUsers() {
       try {
         const list = JSON.parse(localStorage.getItem("weaving_users_list") || '["GMP WEAVING","MOHANRAJ S"]');
@@ -103,6 +147,7 @@
       const u = document.getElementById("editUserSelect").value;
       document.getElementById("editUserLogo").value = localStorage.getItem("weaving_logo_" + u) || "";
       document.getElementById("editUserPwd").value = "";
+      document.getElementById("editUserDefaultPage").value = localStorage.getItem("weaving_default_page_" + u) || (u === "GMP WEAVING" ? "GSM" : "DRAFT");
       let perms = {};
       try { perms = JSON.parse(localStorage.getItem("weaving_perms_" + u) || "{}"); } catch (e) {}
       document.querySelectorAll("#editUserPerms input[type='checkbox']").forEach(cb => {
@@ -114,6 +159,7 @@
       const u = (document.getElementById("newUserName").value || "").trim().toUpperCase();
       const p = (document.getElementById("newUserPwd").value || "").trim();
       const logo = (document.getElementById("newUserLogo").value || "").trim();
+      const defPage = document.getElementById("newUserDefaultPage").value || "DRAFT";
       const msg = document.getElementById("statusMsg");
       if (!u || !p) { msg.style.color = "#c53030"; msg.textContent = "USER NAME AND PASSWORD ARE REQUIRED"; return; }
       const users = getUsers();
@@ -121,6 +167,7 @@
       localStorage.setItem("weaving_users_list", JSON.stringify(users));
       localStorage.setItem("weaving_pwd_" + u, p);
       if (logo) localStorage.setItem("weaving_logo_" + u, logo);
+      localStorage.setItem("weaving_default_page_" + u, defPage);
       const perms = {};
       document.querySelectorAll("#newUserPerms input[type='checkbox']").forEach(cb => { perms[cb.getAttribute("data-k")] = !!cb.checked; });
       localStorage.setItem("weaving_perms_" + u, JSON.stringify(perms));
@@ -132,10 +179,12 @@
       const u = document.getElementById("editUserSelect").value;
       const logo = (document.getElementById("editUserLogo").value || "").trim();
       const pwd = (document.getElementById("editUserPwd").value || "").trim();
+      const defPage = document.getElementById("editUserDefaultPage").value || "DRAFT";
       const msg = document.getElementById("statusMsg");
       if (logo) localStorage.setItem("weaving_logo_" + u, logo);
       else localStorage.removeItem("weaving_logo_" + u);
       if (pwd) localStorage.setItem("weaving_pwd_" + u, pwd);
+      localStorage.setItem("weaving_default_page_" + u, defPage);
       if (u !== "MOHANRAJ S") {
         const perms = {};
         document.querySelectorAll("#editUserPerms input[type='checkbox']").forEach(cb => { perms[cb.getAttribute("data-k")] = !!cb.checked; });
@@ -153,6 +202,7 @@
       localStorage.removeItem("weaving_pwd_" + u);
       localStorage.removeItem("weaving_logo_" + u);
       localStorage.removeItem("weaving_perms_" + u);
+      localStorage.removeItem("weaving_default_page_" + u);
       msg.style.color = "#2f855a";
       msg.textContent = `DELETED USER "${u}"`;
       refreshUsers();
