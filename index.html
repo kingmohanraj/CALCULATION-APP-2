@@ -1252,8 +1252,11 @@
     </style>
 
 <style id="globalCapsAndCardStyle">
-  body, button, input, select, textarea, label, th, td, h1, h2, h3, h4, p, span, div {
+  h1, h2, h3, h4, label, th, button {
     text-transform: uppercase;
+  }
+  input, textarea, select {
+    text-transform: none !important;
   }
   input[type="password"] {
     text-transform: none;
