@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>USER MANAGEMENT &amp; OPTION ALLOCATION</title>
   <style>
-    * { box-sizing: border-box; text-transform: uppercase; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    h1, h2, h3, h4, label, button, th, .hdr, .tab-btn { text-transform: uppercase; }
     body { margin: 0; padding: 16px; background: #f0f4f8; color: #1a202c; }
     .wrap { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e0; border-radius: 12px; padding: 22px; box-shadow: 0 6px 20px rgba(15,23,42,0.08); }
     .hdr { background: #1a365d; color: #ffffff; padding: 14px 18px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
@@ -21,7 +22,7 @@
     @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
     label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #1a365d; }
     input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e0; border-radius: 7px; font-size: 13px; font-weight: 600; background: #ffffff; color: #1a202c; }
-    input[type="password"] { text-transform: none; }
+    input, textarea, select { text-transform: none !important; }
     .perms { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
     .perm { display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #cbd5e0; border-radius: 7px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .perm input { width: 16px; height: 16px; margin: 0; }
@@ -178,7 +179,7 @@
       });
     }
     function createUser() {
-      const u = (document.getElementById("newUserName").value || "").trim().toUpperCase();
+      const u = (document.getElementById("newUserName").value || "").trim();
       const p = (document.getElementById("newUserPwd").value || "").trim();
       const logo = (document.getElementById("newUserLogo").value || "").trim();
       const defPage = document.getElementById("newUserDefaultPage").value || "DRAFT";
