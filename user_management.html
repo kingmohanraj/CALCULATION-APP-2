@@ -104,6 +104,28 @@
       </div>
     </div>
 
+    
+    <div id="ghSyncPanel" class="section" style="border-left: 4px solid #805ad5;">
+      <h3 style="margin:0 0 10px 0; font-size:14px; color:#553c9a;">GITHUB AUTO-SYNC (SHARED FOR ALL USERS)</h3>
+      <div class="row">
+        <div><label for="ghOwner">GITHUB OWNER / ORG</label><input type="text" id="ghOwner" placeholder="E.G. MOHANRAJ-S"></div>
+        <div><label for="ghRepo">REPOSITORY NAME</label><input type="text" id="ghRepo" placeholder="E.G. WEAVING-APP"></div>
+      </div>
+      <div class="row">
+        <div><label for="ghBranch">BRANCH</label><input type="text" id="ghBranch" value="main"></div>
+        <div><label for="ghPath">USERS JSON PATH</label><input type="text" id="ghPath" value="users.json"></div>
+      </div>
+      <div class="row">
+        <div style="grid-column: 1 / -1;"><label for="ghToken">GITHUB FINE-GRAINED TOKEN (CONTENTS: READ &amp; WRITE)</label><input type="password" id="ghToken" placeholder="GITHUB_PAT_..."></div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" onclick="saveGhConfig()">SAVE GITHUB CONFIG</button>
+        <button type="button" class="green" onclick="pullUsersFromGitHub()">PULL USERS.JSON</button>
+        <button type="button" onclick="pushUsersToGitHub()">PUSH USERS.JSON NOW</button>
+      </div>
+      <div id="ghSyncStatus" style="margin-top:8px; font-size:12px; font-weight:700; color:#553c9a;"></div>
+    </div>
+
     <div class="msg" id="statusMsg"></div>
   </div>
 
