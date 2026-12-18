@@ -2291,7 +2291,13 @@
             if (uInput !== "" && expectedPwd !== "" && pInput === expectedPwd) {
                 currentLoggedInUser = uInput;
                 if (errEl) errEl.style.display = "none";
-                if (uInput === "GMP WEAVING") {
+                const savedDefPage = (localStorage.getItem("weaving_default_page_" + uInput) || "").toUpperCase();
+                const userPermsLogin = getUserPermissions(uInput);
+                if (savedDefPage === "GSM" || (uInput === "GMP WEAVING" && !savedDefPage)) {
+                    applyAppModuleScreen("gsmCalculator");
+                } else if (savedDefPage === "DRAFT") {
+                    applyAppModuleScreen("weavingDrafting");
+                } else if (userPermsLogin.gsm_glm_page && !userPermsLogin.calculation && !userPermsLogin.design_to_draft && !userPermsLogin.draft_to_design) {
                     applyAppModuleScreen("gsmCalculator");
                 } else {
                     applyAppModuleScreen("weavingDrafting");
@@ -2323,7 +2329,8 @@
             "design_to_draft",
             "peg_plan_view",
             "draft_plan_view",
-            "fabric_view"
+            "fabric_view",
+            "gsm_glm_page"
         ];
 
         function defaultPermissionsForUser(userId) {
@@ -2335,7 +2342,8 @@
                     design_to_draft: true,
                     peg_plan_view: true,
                     draft_plan_view: true,
-                    fabric_view: true
+                    fabric_view: true,
+                    gsm_glm_page: true
                 };
             }
             return {
@@ -2344,7 +2352,8 @@
                 design_to_draft: true,
                 peg_plan_view: true,
                 draft_plan_view: true,
-                fabric_view: true
+                fabric_view: true,
+                gsm_glm_page: true
             };
         }
 
@@ -2507,6 +2516,21 @@
             const fabSec = document.getElementById("fabricViewSection");
             if (fabSec) {
                 fabSec.style.display = (isAdmin || perms.fabric_view) ? "block" : "none";
+            }
+
+            const switchBtn = document.getElementById("appModuleSwitchBtn");
+            const canGsm = isAdmin || (perms.gsm_glm_page !== false);
+            const hasAnyDraftPerm = isAdmin || !!(perms.calculation || perms.draft_to_design || perms.design_to_draft || perms.peg_plan_view || perms.draft_plan_view || perms.fabric_view);
+
+            if (switchBtn) {
+                switchBtn.style.display = (canGsm && hasAnyDraftPerm) ? "inline-flex" : "none";
+            }
+
+            if (!isAdmin && canGsm && !hasAnyDraftPerm) {
+                applyAppModuleScreen("gsmCalculator");
+                if (cBox) cBox.style.display = "none";
+            } else if (!isAdmin && !canGsm) {
+                applyAppModuleScreen("weavingDrafting");
             }
         }
 
