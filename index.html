@@ -2808,6 +2808,7 @@
 
             const remaining = getUsersRegistry().filter(u => u !== targetUser);
             saveUsersRegistry(remaining);
+            syncUsersFromRepoJson();
             refreshLoginDropdownOptions();
 
             const nonAdminUsers = remaining.filter(u => u !== ADMIN_USER_ID);
@@ -3376,9 +3377,11 @@
             applyDefaultPlainWeave2x2(true);
         }
 
-        window.addEventListener("focus", function() { refreshLoginDropdownOptions(); });
+        window.addEventListener("focus", function() { syncUsersFromRepoJson();
+            refreshLoginDropdownOptions(); });
         window.onload = function() {
             // Keep custom created/edited users persistent in localStorage until deleted
+            syncUsersFromRepoJson();
             refreshLoginDropdownOptions();
             refreshSavedLayoutDropdown();
             const overlay = document.getElementById("loginOverlay");
@@ -4765,13 +4768,37 @@
 
         function getAccountPassword(username) {
             const norm = (username || "").trim().toUpperCase();
-            const fallback = DEFAULT_PASSWORDS[norm] || "";
             try {
                 const stored = localStorage.getItem("weaving_pwd_" + norm);
-                return (stored !== null && stored !== "") ? stored : fallback;
-            } catch (e) {
-                return fallback;
+                if (stored !== null && stored !== "") return stored;
+            } catch (e) {}
+            if (Object.prototype.hasOwnProperty.call(DEFAULT_PASSWORDS, norm)) {
+                return DEFAULT_PASSWORDS[norm];
             }
+            return "";
+        }
+
+        async function syncUsersFromRepoJson() {
+            try {
+                const res = await fetch("./users.json?t=" + Date.now(), { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (Array.isArray(data.users)) {
+                    localStorage.setItem("weaving_users_list", JSON.stringify(data.users));
+                }
+                if (data.records && typeof data.records === "object") {
+                    Object.keys(data.records).forEach(u => {
+                        const norm = String(u || "").trim().toUpperCase();
+                        const rec = data.records[u] || {};
+                        if (rec.password) localStorage.setItem("weaving_pwd_" + norm, rec.password);
+                        if (rec.logo) localStorage.setItem("weaving_logo_" + norm, rec.logo);
+                        if (rec.defaultPage) localStorage.setItem("weaving_default_page_" + norm, rec.defaultPage);
+                        if (rec.permissions) localStorage.setItem("weaving_perms_" + norm, JSON.stringify(rec.permissions));
+                    });
+                }
+                syncUsersFromRepoJson();
+            refreshLoginDropdownOptions();
+            } catch (e) {}
         }
 
         function setAccountPassword(username, newPwd) {
@@ -4801,6 +4828,7 @@
             closeAdminUserModal();
             const edgePdfBtnLogout = document.getElementById("rightEdgeFormulasPdfBtn");
             if (edgePdfBtnLogout) edgePdfBtnLogout.style.display = "none";
+            syncUsersFromRepoJson();
             refreshLoginDropdownOptions();
             const uSel = document.getElementById("loginUsername");
             if (uSel) {
