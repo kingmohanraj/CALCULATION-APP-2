@@ -1,7 +1,6 @@
 {
   "users": [
     "MOHAN2",
-    "MOHAN",
     "GMP WEAVING",
     "MOHANRAJ S"
   ],
@@ -12,20 +11,6 @@
       "defaultPage": "GSM",
       "permissions": {
         "calculation": true,
-        "draft_to_design": false,
-        "design_to_draft": false,
-        "peg_plan_view": false,
-        "draft_plan_view": false,
-        "fabric_view": false,
-        "gsm_glm_page": true
-      }
-    },
-    "MOHAN": {
-      "password": "123",
-      "logo": "https://avatars.githubusercontent.com/u/199801295?v=4",
-      "defaultPage": "GSM",
-      "permissions": {
-        "calculation": false,
         "draft_to_design": false,
         "design_to_draft": false,
         "peg_plan_view": false,
@@ -63,5 +48,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T08:40:47.936Z"
+  "updatedAt": "2026-12-19T08:42:59.315Z"
 }
