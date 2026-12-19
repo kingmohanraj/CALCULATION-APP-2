@@ -7,7 +7,7 @@
   "records": {
     "MOHAN2": {
       "password": "123",
-      "logo": "https://avatars.githubusercontent.com/u/199801295?s=400&u=3d2998a303a2ce219e11422664d61d342c821a8e&v=4",
+      "logo": "https://pngtree.com/so/m-logo",
       "defaultPage": "GSM",
       "permissions": {
         "calculation": true,
@@ -48,5 +48,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T08:42:59.315Z"
+  "updatedAt": "2026-12-19T08:44:04.407Z"
 }
