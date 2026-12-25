@@ -1822,9 +1822,32 @@
                 </div>
                 <div id="pegBoardSection" class="grid-col-20">
                     <span class="badge">PEG BOARD</span>
-                    <h3 class="section-header" style="margin-top:0;">3. Generated Peg Plan (Lifting Plan)</h3>
-                    <div class="table-wrap" style="max-height: 550px; overflow-y: auto;">
-                        <table id="pegTable"></table>
+                    <h3 class="section-header" style="margin-top:0;">3. Peg Plan (Original &amp; Generated)</h3>
+                    <div class="helper-bar" id="shaftExpandBar" style="background:#ebf8ff; border:1px solid #90cdf4; margin-bottom:8px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                        <label for="expandModeSelect" style="font-size:11px; font-weight:800; color:#1a365d; margin:0;">EXTEND OPTION:</label>
+                        <select id="expandModeSelect" class="select-input" style="padding:4px 6px; font-size:12px;" onchange="handleExpandModeChange()">
+                            <option value="ODD_EVEN" selected>OPTION 1: ODD/EVEN (1=1,3,5 &amp; 2=2,4,6)</option>
+                            <option value="CONTIGUOUS">OPTION 2: CONTIGUOUS (1:3, 2:3)</option>
+                            <option value="CUSTOM">CUSTOM (1=1,3,5; 2=2,4,6)</option>
+                        </select>
+                        <label for="expandShaftsInput" style="font-size:11px; font-weight:800; color:#1a365d; margin:0;">EXPAND FRAMES:</label>
+                        <input type="text" id="expandShaftsInput" class="text-input" style="width:170px; padding:4px 7px; font-size:12px;" value="1=1,3,5; 2=2,4,6" placeholder="1=1,3,5; 2=2,4,6 or 1:3,2:3" autocomplete="off">
+                        <button type="button" class="btn-mini" style="background:#2b6cb0;" onclick="applySelectedShaftExpansion()">EXPAND</button>
+                        <button type="button" class="btn-mini" style="background:#718096;" onclick="resetShaftExpansion()">RESET</button>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start;">
+                        <div style="flex:1 1 200px;">
+                            <div class="badge" style="background:#edf2f7; color:#1a365d;">ORIGINAL PEG PLAN</div>
+                            <div class="table-wrap" style="max-height: 550px; overflow-y: auto;">
+                                <table id="originalPegTable"></table>
+                            </div>
+                        </div>
+                        <div style="flex:1 1 240px;">
+                            <div class="badge" style="background:#2b6cb0; color:#ffffff;">GENERATED PEG PLAN</div>
+                            <div class="table-wrap" style="max-height: 550px; overflow-y: auto;">
+                                <table id="pegTable"></table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1836,7 +1859,13 @@
                     <table id="drawingOrderTable"></table>
                 </div>
                 <div id="drawingRepeatSummaryBox" class="repeat-summary-box" style="background:#ffffff; border-color:#cbd5e0;">
-                    <div class="repeat-summary-title" style="color:#1a365d; margin-bottom:8px;">Drawing Order Repeat Set</div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                        <div class="repeat-summary-title" style="color:#1a365d; margin:0;">Drawing Order Repeat Set</div>
+                        <div style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:#1a365d;">
+                            <label for="x1FoldLimitInput" style="margin:0;">X1 LINE LIMIT:</label>
+                            <input type="number" id="x1FoldLimitInput" class="number-input" style="width:62px; padding:3px 6px; font-size:12px;" value="5" min="1" step="1" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,''); updateFabricAndCalcs();" onchange="updateFabricAndCalcs()" placeholder="5">
+                        </div>
+                    </div>
                     <div id="drawingRepeatTableWrap" style="overflow-x:auto;"></div>
                 </div>
             </div>
@@ -3930,8 +3959,22 @@
                 }
             });
 
-            const totalRepeatEnds = mergedItems.reduce((acc, item) => acc + item.ends, 0);
-            return { items: mergedItems, totalRepeatEnds };
+            const x1LimitEl = document.getElementById("x1FoldLimitInput");
+            const rawLimit = x1LimitEl ? parseInt(x1LimitEl.value, 10) : 5;
+            const x1Limit = (!isNaN(rawLimit) && rawLimit >= 1) ? rawLimit : 5;
+            const foldedItems = [];
+            mergedItems.forEach(it => {
+                if (it.count === 1 && it.seq.length > x1Limit) {
+                    for (let k = 0; k < it.seq.length; k += x1Limit) {
+                        const chunk = it.seq.slice(k, k + x1Limit);
+                        foldedItems.push({ seq: chunk, count: 1, ends: chunk.length, isRepeat: false });
+                    }
+                } else {
+                    foldedItems.push(it);
+                }
+            });
+            const totalRepeatEnds = foldedItems.reduce((acc, item) => acc + item.ends, 0);
+            return { items: foldedItems, totalRepeatEnds };
         }
 
         function buildRepeatSetTableHtml(repInfo) {
@@ -3954,20 +3997,90 @@
             return `<table class="repeat-set-table">${html}</table>`;
         }
 
+        let expandedShaftConfig = { active: false, mode: "ODD_EVEN", raw: "" };
+
+        function parseFrameExpansionSpec(rawStr, mode, baseShaftCount) {
+            const targets = {};
+            const tokens = String(rawStr || "").split(/[;\n]+/).map(t => t.trim()).filter(Boolean);
+            tokens.forEach(tok => {
+                const colonParts = tok.split(",").map(p => p.trim()).filter(p => p.includes(":"));
+                if (colonParts.length > 0 && !tok.includes("=")) {
+                    let nextShaft = 1;
+                    colonParts.forEach(cp => {
+                        const [fStr, cStr] = cp.split(":");
+                        const f = parseInt(fStr, 10);
+                        const cnt = Math.max(1, parseInt(cStr, 10) || 1);
+                        if (!isNaN(f) && f > 0) {
+                            if (mode === "ODD_EVEN") {
+                                const isOdd = (f % 2 === 1);
+                                const arr = [];
+                                let cur = isOdd ? 1 : 2;
+                                for (let k = 0; k < cnt; k++) { arr.push(cur); cur += 2; }
+                                targets[f] = arr;
+                            } else {
+                                const arr = [];
+                                for (let k = 0; k < cnt; k++) { arr.push(nextShaft++); }
+                                targets[f] = arr;
+                            }
+                        }
+                    });
+                    return;
+                }
+                if (tok.includes("=")) {
+                    const [fStr, listStr] = tok.split("=");
+                    const f = parseInt(fStr, 10);
+                    if (!isNaN(f) && f > 0) {
+                        const rawList = String(listStr || "").split(",").map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n) && n > 0);
+                        if (rawList.length > 0) {
+                            if (mode === "ODD_EVEN") {
+                                const isOdd = (f % 2 === 1);
+                                const filtered = rawList.filter(n => (n % 2 === 1) === isOdd);
+                                targets[f] = filtered.length > 0 ? filtered : rawList;
+                            } else {
+                                targets[f] = rawList;
+                            }
+                        }
+                    }
+                }
+            });
+            for (let s = 1; s <= baseShaftCount; s++) {
+                if (!targets[s] || targets[s].length === 0) targets[s] = [s];
+            }
+            return targets;
+        }
+
+        function handleExpandModeChange() {
+            const modeEl = document.getElementById("expandModeSelect");
+            const inpEl = document.getElementById("expandShaftsInput");
+            const mode = modeEl ? modeEl.value : "ODD_EVEN";
+            if (inpEl) inpEl.value = (mode === "CONTIGUOUS") ? "1:3, 2:3" : "1=1,3,5; 2=2,4,6";
+            applySelectedShaftExpansion();
+        }
+
+        function applySelectedShaftExpansion() {
+            const modeEl = document.getElementById("expandModeSelect");
+            const inpEl = document.getElementById("expandShaftsInput");
+            expandedShaftConfig = { active: true, mode: modeEl ? modeEl.value : "ODD_EVEN", raw: inpEl ? inpEl.value.trim() : "" };
+            calculateDraftAndPegPlan();
+        }
+
+        function resetShaftExpansion() {
+            expandedShaftConfig = { active: false, mode: "ODD_EVEN", raw: "" };
+            calculateDraftAndPegPlan();
+        }
+
         function calculateDraftAndPegPlan() {
             let uniqueColumns = new Map();
-            currentDrawingOrder = Array(colsCount).fill(0); 
+            currentDrawingOrder = Array(colsCount).fill(0);
 
             for (let c = 0; c < colsCount; c++) {
                 let colChars = [];
                 let isEmpty = true;
-                
                 for (let r = 0; r < rowsCount; r++) {
                     let val = savedDesignPattern[r][c] || ".";
                     colChars.push(val);
                     if (val === "X") isEmpty = false;
                 }
-                
                 if (isEmpty) {
                     currentDrawingOrder[c] = 0;
                 } else {
@@ -3977,50 +4090,95 @@
                         shaftNum = uniqueColumns.size + 1;
                         uniqueColumns.set(colStr, shaftNum);
                     }
-                    currentDrawingOrder[c] = shaftNum; 
+                    currentDrawingOrder[c] = shaftNum;
                 }
             }
 
-            currentShaftsCalculated = uniqueColumns.size;
-            document.getElementById('shaftsUsedVal').innerText = currentShaftsCalculated;
-
-            let drawingTable = document.getElementById("drawingOrderTable");
-            let drawHeader = "<tr><th>Ends</th>" + Array.from({length: colsCount}, (_, i) => `<th>${i+1}</th>`).join('') + "</tr>";
-            
-            let drawCells = [];
+            const baseShaftCount = uniqueColumns.size;
+            const basePegMatrix = Array.from({ length: rowsCount }, () => Array(baseShaftCount).fill(""));
+            const shaftRepCol = Array(baseShaftCount).fill(-1);
             for (let c = 0; c < colsCount; c++) {
-                let val = currentDrawingOrder[c];
-                if (val === 0) {
-                    drawCells.push(`<td class="drawing-order-empty"></td>`); 
-                } else {
-                    drawCells.push(`<td class="drawing-order-cell">${val}</td>`);
-                }
-            }
-            let drawRow = "<tr><th>Shaft No.</th>" + drawCells.join("") + "</tr>";
-            drawingTable.innerHTML = drawHeader + drawRow;
-
-            currentPegMatrix = Array.from({ length: rowsCount }, () => Array(currentShaftsCalculated).fill(""));
-            let shaftRepCol = Array(currentShaftsCalculated).fill(-1);
-            for (let c = 0; c < colsCount; c++) {
-                let s = currentDrawingOrder[c];
-                if (s > 0 && shaftRepCol[s - 1] === -1) {
-                    shaftRepCol[s - 1] = c;
-                }
+                const s = currentDrawingOrder[c];
+                if (s > 0 && shaftRepCol[s - 1] === -1) shaftRepCol[s - 1] = c;
             }
             for (let r = 0; r < rowsCount; r++) {
-                for (let s = 0; s < currentShaftsCalculated; s++) {
-                    let repC = shaftRepCol[s];
-                    if (repC !== -1 && savedDesignPattern[r][repC] === "X") {
-                        currentPegMatrix[r][s] = "X";
+                for (let s = 0; s < baseShaftCount; s++) {
+                    const repC = shaftRepCol[s];
+                    if (repC !== -1 && savedDesignPattern[r][repC] === "X") basePegMatrix[r][s] = "X";
+                }
+            }
+
+            const origPegTable = document.getElementById("originalPegTable");
+            if (origPegTable) {
+                let oHtml = ["<tr><th>Pick</th>" + Array.from({ length: baseShaftCount }, (_, i) => `<th>S${i + 1}</th>`).join("") + "</tr>"];
+                for (let r = 0; r < rowsCount; r++) {
+                    let rowCells = [`<tr><th>${r + 1}</th>`];
+                    for (let s = 0; s < baseShaftCount; s++) {
+                        const val = basePegMatrix[r][s];
+                        rowCells.push(`<td class="${val === "X" ? "cell-x" : ""}">${val}</td>`);
                     }
+                    rowCells.push("</tr>");
+                    oHtml.push(rowCells.join(""));
+                }
+                origPegTable.innerHTML = oHtml.join("");
+            }
+
+            const expansionMap = (expandedShaftConfig && expandedShaftConfig.active)
+                ? parseFrameExpansionSpec(expandedShaftConfig.raw, expandedShaftConfig.mode, baseShaftCount)
+                : null;
+
+            const genShaftEntries = [];
+            const baseToGenShafts = {};
+            const usedTargetShafts = new Set();
+
+            if (expansionMap) {
+                for (let s = 1; s <= baseShaftCount; s++) {
+                    const mappedList = expansionMap[s] || [s];
+                    if (mappedList.length > 1) {
+                        baseToGenShafts[s] = [];
+                        mappedList.forEach(tNo => {
+                            let assigned = tNo;
+                            while (usedTargetShafts.has(assigned)) assigned++;
+                            usedTargetShafts.add(assigned);
+                            baseToGenShafts[s].push(assigned);
+                            genShaftEntries.push({ baseShaft: s, targetShaft: assigned, label: `S${assigned}` });
+                        });
+                    }
+                }
+                let nextFree = 1;
+                for (let s = 1; s <= baseShaftCount; s++) {
+                    if (!baseToGenShafts[s]) {
+                        const mappedList = expansionMap[s] || [s];
+                        const preferred = mappedList[0] || s;
+                        let assigned = preferred;
+                        if (usedTargetShafts.has(assigned)) {
+                            while (usedTargetShafts.has(nextFree)) nextFree++;
+                            assigned = nextFree;
+                        }
+                        usedTargetShafts.add(assigned);
+                        baseToGenShafts[s] = [assigned];
+                        genShaftEntries.push({ baseShaft: s, targetShaft: assigned, label: `S${assigned}` });
+                    }
+                }
+                genShaftEntries.sort((a, b) => a.targetShaft - b.targetShaft);
+            } else {
+                for (let s = 1; s <= baseShaftCount; s++) {
+                    baseToGenShafts[s] = [s];
+                    genShaftEntries.push({ baseShaft: s, targetShaft: s, label: `S${s}` });
+                }
+            }
+
+            currentShaftsCalculated = genShaftEntries.length;
+            currentPegMatrix = Array.from({ length: rowsCount }, () => Array(currentShaftsCalculated).fill(""));
+            for (let r = 0; r < rowsCount; r++) {
+                for (let j = 0; j < genShaftEntries.length; j++) {
+                    const srcIdx = genShaftEntries[j].baseShaft - 1;
+                    currentPegMatrix[r][j] = (basePegMatrix[r] && basePegMatrix[r][srcIdx]) ? basePegMatrix[r][srcIdx] : "";
                 }
             }
 
             let pegTable = document.getElementById("pegTable");
-            let pegHtml = [];
-            let pegHeader = "<tr><th>Pick</th>" + Array.from({length: currentShaftsCalculated}, (_, i) => `<th>S${i+1}</th>`).join('') + "</tr>";
-            pegHtml.push(pegHeader);
-
+            let pegHtml = ["<tr><th>Pick</th>" + genShaftEntries.map(e => `<th>${e.label}</th>`).join('') + "</tr>"];
             for (let r = 0; r < rowsCount; r++) {
                 let rowCells = [`<tr><th>${r+1}</th>`];
                 for (let s = 0; s < currentShaftsCalculated; s++) {
@@ -4033,16 +4191,51 @@
             }
             pegTable.innerHTML = pegHtml.join("");
 
-            const repInfo = computeDrawingRepeatSummary(currentDrawingOrder, colsCount);
+            // Map each design column directly to the Generated Peg Plan shaft sequence
+            // When expandedShaftConfig is active, every design column cycles through the
+            // expanded target shafts (e.g., S1, S2, S3, S4, S5, S6) so Drawing Order & Repeat Set
+            // match the Generated Peg Plan instead of staying as 1, 2.
+            const genShaftNums = genShaftEntries.map(e => e.targetShaft);
+            const baseToGenList = new Map();
+            genShaftEntries.forEach(e => {
+                if (!baseToGenList.has(e.baseShaft)) baseToGenList.set(e.baseShaft, []);
+                baseToGenList.get(e.baseShaft).push(e.targetShaft);
+            });
+
+            const genRrIdx = {};
+            const displayDrawingOrder = Array(colsCount).fill(0);
+            for (let c = 0; c < colsCount; c++) {
+                const baseS = currentDrawingOrder[c] || 0;
+                if (!baseS) {
+                    displayDrawingOrder[c] = 0;
+                } else {
+                    const listForBase = baseToGenList.get(baseS);
+                    if (expandedShaftConfig && expandedShaftConfig.active && listForBase && listForBase.length > 0) {
+                        const idx = genRrIdx[baseS] || 0;
+                        displayDrawingOrder[c] = listForBase[idx % listForBase.length];
+                        genRrIdx[baseS] = idx + 1;
+                    } else {
+                        displayDrawingOrder[c] = (listForBase && listForBase.length > 0) ? listForBase[0] : baseS;
+                    }
+                }
+            }
+            currentDrawingOrder = displayDrawingOrder.slice();
+
+            document.getElementById('shaftsUsedVal').innerText = currentShaftsCalculated;
+
+            let drawingTable = document.getElementById("drawingOrderTable");
+            let drawHeader = "<tr><th>Ends</th>" + Array.from({length: displayDrawingOrder.length}, (_, i) => `<th>${i+1}</th>`).join('') + "</tr>";
+            let drawCells = displayDrawingOrder.map(val =>
+                val === 0 ? `<td class="drawing-order-empty"></td>` : `<td class="drawing-order-cell">${val}</td>`
+            );
+            drawingTable.innerHTML = drawHeader + "<tr><th>Shaft No.</th>" + drawCells.join("") + "</tr>";
+
+            const repInfo = computeDrawingRepeatSummary(displayDrawingOrder, displayDrawingOrder.length);
             const repWrapEl = document.getElementById("drawingRepeatTableWrap");
-            if (repWrapEl) {
-                repWrapEl.innerHTML = buildRepeatSetTableHtml(repInfo);
-            }
+            if (repWrapEl) repWrapEl.innerHTML = buildRepeatSetTableHtml(repInfo);
+
             const dZoomWrap = document.getElementById("designBoardZoomControls");
-            if (dZoomWrap) {
-                const isLongDesign = (colsCount > 24 || rowsCount > 24);
-                dZoomWrap.style.display = isLongDesign ? "inline-flex" : "none";
-            }
+            if (dZoomWrap) dZoomWrap.style.display = (colsCount > 24 || rowsCount > 24) ? "inline-flex" : "none";
         }
 
         function getCalculatedSpecs() {
@@ -4619,7 +4812,7 @@
 
             let drawRepeatHtml = "";
             if (allowDraftView) {
-                const repInfo = computeDrawingRepeatSummary(currentDrawingOrder, colsCount);
+                const repInfo = computeDrawingRepeatSummary(currentDrawingOrder, currentDrawingOrder.length);
                 drawRepeatHtml = `<div class="print-repeat-box">${buildRepeatSetTableHtml(repInfo)}</div>`;
             }
 
@@ -4687,7 +4880,7 @@
                     </tr>
                     <tr class="print-repeat-top-sep">
                         <th>END PER REPEAT</th>
-                        <td><strong>${colsCount}</strong></td>
+                        <td><strong>${currentDrawingOrder.length}</strong></td>
                         <th>PICKS PER REPEAT</th>
                         <td><strong>${rowsCount}</strong></td>
                         <th>T. NO.OF SHAFTS</th>
@@ -4799,8 +4992,7 @@
                         if (rec.permissions) localStorage.setItem("weaving_perms_" + norm, JSON.stringify(rec.permissions));
                     });
                 }
-                syncUsersFromRepoJson();
-            refreshLoginDropdownOptions();
+                refreshLoginDropdownOptions();
             } catch (e) {}
         }
 
