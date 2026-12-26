@@ -1621,12 +1621,160 @@
   }
   @media print and (orientation: landscape) {
     body.printing-gsm-calc #gsmCalcModuleWrap {
-      --gsm-print-zoom: 0.72 !important;
+      --gsm-print-zoom: 0.97 !important;
+      zoom: 0.97 !important;
     }
   }
   @media print and (orientation: portrait) {
     body.printing-gsm-calc #gsmCalcModuleWrap {
-      --gsm-print-zoom: 0.88 !important;
+      --gsm-print-zoom: 0.97 !important;
+      zoom: 0.97 !important;
+    }
+  }
+</style>
+
+
+<style id="v9PrintAndLocalFileStyle">
+  @media print {
+    body.printing-gsm-calc #gsmCalcModuleWrap .print-only-header {
+      background: #ffffff !important;
+      color: #0f3d3e !important;
+      border: 2px solid #0f3d3e !important;
+      border-radius: 10px !important;
+      padding: 10px 16px !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .print-only-header h1 {
+      color: #0f3d3e !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .print-only-header p {
+      color: #0f766e !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .print-only-header #print-date {
+      color: #334155 !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap th,
+    body.printing-gsm-calc #gsmCalcModuleWrap td {
+      padding: 6px 8px !important;
+      font-size: 9pt !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap input[type="number"],
+    body.printing-gsm-calc #gsmCalcModuleWrap .out-box {
+      width: 78% !important;
+      max-width: 140px !important;
+      margin: 0 auto !important;
+      min-height: 28px !important;
+      padding: 5px 8px !important;
+      font-size: 9.4pt !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-box,
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-box.highlight-green {
+      width: 132px !important;
+      min-height: 40px !important;
+      padding: 7px 10px !important;
+      font-size: 15pt !important;
+    }
+  }
+  .local-file-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 10px 0 12px 0;
+  }
+  #gsmCalcModuleWrap .toolbar-box button,
+  #gsmCalcModuleWrap .local-file-btn,
+  #gsmCalcModuleWrap .local-file-btn.open-btn {
+    cursor: pointer !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    padding: 7px 14px !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+  #gsmCalcModuleWrap .toolbar-box button:hover,
+  #gsmCalcModuleWrap .local-file-btn:hover,
+  #gsmCalcModuleWrap .local-file-btn.open-btn:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+  @media print {
+    body.printing-gsm-calc #gsmCalcModuleWrap {
+      zoom: 0.97 !important;
+      --gsm-print-zoom: 0.97 !important;
+    }
+    #printSheet {
+      zoom: 0.97 !important;
+    }
+  }
+  @media print and (orientation: landscape) {
+    body.printing-gsm-calc #gsmCalcModuleWrap {
+      zoom: 0.97 !important;
+      --gsm-print-zoom: 0.97 !important;
+    }
+    #printSheet {
+      zoom: 0.97 !important;
+    }
+  }
+  @media print and (orientation: portrait) {
+    body.printing-gsm-calc #gsmCalcModuleWrap {
+      zoom: 0.97 !important;
+      --gsm-print-zoom: 0.97 !important;
+    }
+    #printSheet {
+      zoom: 0.97 !important;
+    }
+  }
+</style>
+
+
+<style id="v12PrintFitInsidePaperFix">
+  @media print {
+    html, body.printing-gsm-calc {
+      overflow: hidden !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap {
+      width: 100% !important;
+      max-width: 100% !important;
+      zoom: 0.90 !important;
+      --gsm-print-zoom: 0.90 !important;
+      box-sizing: border-box !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .bottom-summary-card {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr) !important;
+      gap: 8px !important;
+      padding: 8px 10px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-item {
+      min-width: 0 !important;
+      gap: 6px !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-item label {
+      font-size: 8.2pt !important;
+      white-space: nowrap !important;
+      flex: 0 1 auto !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-box,
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-box.highlight-green {
+      width: auto !important;
+      min-width: 78px !important;
+      max-width: 112px !important;
+      flex: 0 0 auto !important;
+      padding: 5px 8px !important;
+      font-size: 12pt !important;
+      min-height: 34px !important;
+      box-sizing: border-box !important;
     }
   }
 </style>
@@ -1757,6 +1905,7 @@
         </div>
         <div class="branding-title">
             <h1 id="mainAppHeaderTitle">WEAVING DRAFTING, PEG PLAN & FABRIC VIEW</h1>
+            <p id="mainAppHeaderSubtitle" style="margin:5px 0 0 0; font-size:12px; color:#99f6e4; font-weight:bold; text-transform:uppercase; letter-spacing:1.2px;">CREATED BY MOHAN RAJ S PPC</p>
         </div>
         <div class="header-right-icons-row" style="display:inline-flex; align-items:center; gap:14px; flex-shrink:0;">
         <button type="button" id="appModuleSwitchBtn" class="icon-only-btn" onclick="toggleAppModuleScreen()" title="Switch Screen: Weaving Drafting / GSM & GLM Calculator" aria-label="Switch Screen" style="background:transparent !important; border:none !important; box-shadow:none !important; padding:2px 6px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#ffffff; cursor:pointer; flex-shrink:0;">
@@ -2016,6 +2165,8 @@
             <button type="button" onclick="updateFabricAndCalcs()" style="background-color: #2b6cb0;">🔄 Calculate & Draw</button>
             <button type="button" id="modeToggleBtn" class="mode-btn active" onclick="toggleWorkMode()" style="padding: 11px 22px; font-size: 13px; border-radius: 6px;">Design to Draft</button>
             <button type="button" onclick="resetGrid()" style="background-color: #c53030;">🧹 Reset Grid</button>
+            <button type="button" id="draftSavePcBtn" class="local-file-btn">SAVE DRAFT TO PC</button>
+            <button type="button" id="draftOpenPcBtn" class="local-file-btn open-btn">OPEN DRAFT FROM PC</button>
         </div>
     </div>
 
@@ -2189,6 +2340,8 @@
             <button type="button" id="btn-copy">COPY SUMMARY</button>
             <button type="button" id="btn-csv">EXPORT CSV</button>
             <button type="button" id="btn-toggle-guide">FORMULA EXPLANATION PAGE</button>
+            <button type="button" id="gsmSavePcBtn">SAVE DATA</button>
+            <button type="button" id="gsmOpenPcBtn">OPEN DATA</button>
           </div>
         </div>
 
@@ -2233,14 +2386,8 @@
                   <tr>
                     <td>REED</td>
                     <td><input type="number" id="b4" value="0" min="0" step="any"></td>
-                    <td class="dash-cell">-</td>
-                    <td class="dash-cell">-</td>
-                  </tr>
-                  <tr>
-                    <td>ENDS / DENT</td>
+                    <td class="inline-sub-label">ENDS / DENT</td>
                     <td><input type="number" id="b5" value="0" min="0" step="any"></td>
-                    <td class="dash-cell">-</td>
-                    <td class="dash-cell">-</td>
                   </tr>
                   <tr>
                     <td>WIDTH</td>
@@ -2417,7 +2564,7 @@
           </div>
 
           <div class="card" style="margin-bottom:18px;">
-            <div class="card-header">FABRIC SPECIFICATIONS</div>
+            <div class="card-header">FABRIC WEIGHT CALCULATED</div>
             <div class="bottom-summary-card" style="margin-bottom:0; border:none; box-shadow:none;">
               <div class="summary-item">
                 <label>FABRIC GLM</label>
@@ -5163,6 +5310,7 @@
                     <img id="printBrandLogo" src="${logoSrc}" alt="Logo" class="print-logo" style="${activeBrandStyle}">
                     <div class="print-title-wrap">
                         <h1>${mainHeading}</h1>
+                        <p style="margin:3px 0 0 0; font-size:11px; font-weight:bold; color:#0f766e; text-transform:uppercase; letter-spacing:1px;">CREATED BY MOHAN RAJ S PPC</p>
                     </div>
                 </div>
 
@@ -5993,7 +6141,7 @@ function val(id) {
       const wrap = document.getElementById('gsmCalcModuleWrap');
       if (!wrap) return;
       const isLandscape = window.matchMedia && window.matchMedia('(orientation: landscape)').matches;
-      wrap.style.setProperty('--gsm-print-zoom', isLandscape ? '0.72' : '0.88');
+      wrap.style.setProperty('--gsm-print-zoom', '0.97');
     }
     window.addEventListener('beforeprint', tuneGsmPrintScale);
     const btnPrint = document.getElementById('btn-print');
@@ -6004,6 +6152,202 @@ function val(id) {
         if (dtEl) dtEl.textContent = 'USER: ' + userLabel + ' | ' + new Date().toLocaleDateString();
         tuneGsmPrintScale();
       }, true);
+    }
+  })();
+</script>
+
+
+<script id="v9LocalPcSaveRetrieveScript">
+  (function() {
+    function sanitizeFileName(raw, fallback) {
+      const cleaned = String(raw || '').trim().replace(/[\\/:*?"<>|]/g, '_');
+      const base = cleaned || fallback;
+      return base.toLowerCase().endsWith('.json') ? base : base + '.json';
+    }
+
+    function collectGsmData() {
+      const ids = ['b2','c2','i2','j2','i3','j3','b3','c3','b4','b5','b6','b7','b10','c10','b11','c11','b12','c12','j11'];
+      const values = {};
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        values[id] = el ? el.value : '0';
+      });
+      return { app: 'VSK_GSM_GLM_CALCULATOR', version: 'v9', savedAt: new Date().toISOString(), values };
+    }
+
+    function applyGsmData(data) {
+      if (!data || !data.values) return;
+      Object.keys(data.values).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = data.values[id];
+      });
+      if (typeof calculateAll === 'function') calculateAll();
+    }
+
+    function collectDraftData() {
+      if (typeof saveCurrentState === 'function') saveCurrentState();
+      const pattern = [];
+      for (let r = 0; r < rowsCount; r++) {
+        pattern.push((savedDesignPattern[r] || []).slice(0, colsCount));
+      }
+      const fieldIds = [
+        'qualityInput','sortCodeInput','designTypeVal','yarnTypeVal','sizePickupVal',
+        'warpCountVal','weftCountVal','onLoomReedVal','endsPerDentVal','epiVal',
+        'ppiVal','fabricWidthVal','extraEndsVal','crimpVal','sizeScale',
+        'warpColor','warpColor2','weftColor','x1FoldLimitInput'
+      ];
+      const fields = {};
+      fieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) fields[id] = el.value;
+      });
+      return {
+        app: 'VSK_WEAVING_DRAFT',
+        version: 'v9',
+        savedAt: new Date().toISOString(),
+        rowsCount,
+        colsCount,
+        twoColorWarp: !!(document.getElementById('twoColorWarpCheck') && document.getElementById('twoColorWarpCheck').checked),
+        warpColColorChoice: (warpColColorChoice || []).slice(0, colsCount),
+        fields,
+        pattern
+      };
+    }
+
+    function applyDraftData(data) {
+      if (!data) return;
+      rowsCount = Math.max(1, Math.min(MAX_GRID_SIZE, parseInt(data.rowsCount, 10) || 2));
+      colsCount = Math.max(1, Math.min(MAX_GRID_SIZE, parseInt(data.colsCount, 10) || 2));
+      const rInp = document.getElementById('rowsInput');
+      const cInp = document.getElementById('colsInput');
+      if (rInp) rInp.value = rowsCount;
+      if (cInp) cInp.value = colsCount;
+
+      if (data.fields) {
+        Object.keys(data.fields).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = data.fields[id];
+        });
+      }
+      savedDesignPattern = Array.from({ length: MAX_GRID_SIZE }, () => Array(MAX_GRID_SIZE).fill(''));
+      if (Array.isArray(data.pattern)) {
+        for (let r = 0; r < Math.min(rowsCount, data.pattern.length); r++) {
+          for (let c = 0; c < Math.min(colsCount, (data.pattern[r] || []).length); c++) {
+            savedDesignPattern[r][c] = data.pattern[r][c] === 'X' ? 'X' : '';
+          }
+        }
+      }
+      if (Array.isArray(data.warpColColorChoice)) {
+        for (let c = 0; c < Math.min(MAX_GRID_SIZE, data.warpColColorChoice.length); c++) {
+          warpColColorChoice[c] = data.warpColColorChoice[c] === 2 ? 2 : 1;
+        }
+      }
+      const twoChk = document.getElementById('twoColorWarpCheck');
+      if (twoChk) {
+        twoChk.checked = !!data.twoColorWarp;
+        const wc2Box = document.getElementById('warpColor2Box');
+        if (wc2Box) wc2Box.style.display = twoChk.checked ? 'block' : 'none';
+      }
+      if (typeof createDesignGrid === 'function') createDesignGrid();
+      if (typeof updateFabricAndCalcs === 'function') updateFabricAndCalcs();
+    }
+
+    async function saveJsonToLocalPc(payload, filename) {
+      const jsonStr = JSON.stringify(payload, null, 2);
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: filename,
+            types: [{ description: 'JSON Data File', accept: { 'application/json': ['.json'] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    async function openJsonFromLocalPc(onLoaded) {
+      if (window.showOpenFilePicker) {
+        try {
+          const [handle] = await window.showOpenFilePicker({
+            types: [{ description: 'JSON Data File', accept: { 'application/json': ['.json'] } }],
+            multiple: false
+          });
+          const file = await handle.getFile();
+          const text = await file.text();
+          onLoaded(JSON.parse(text));
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      const inp = document.createElement('input');
+      inp.type = 'file';
+      inp.accept = '.json,application/json';
+      inp.onchange = function() {
+        const f = inp.files && inp.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = function() {
+          try { onLoaded(JSON.parse(String(reader.result || '{}'))); } catch (e) {}
+        };
+        reader.readAsText(f);
+      };
+      inp.click();
+    }
+
+    function mountBars() {
+      const gsmSaveBtn = document.getElementById('gsmSavePcBtn');
+      const gsmOpenBtn = document.getElementById('gsmOpenPcBtn');
+      if (gsmSaveBtn && !gsmSaveBtn.dataset.bound) {
+        gsmSaveBtn.dataset.bound = '1';
+        gsmSaveBtn.addEventListener('click', () => {
+          const fn = sanitizeFileName('GSM_GLM_Data', 'GSM_GLM_Data');
+          saveJsonToLocalPc(collectGsmData(), fn);
+        });
+      }
+      if (gsmOpenBtn && !gsmOpenBtn.dataset.bound) {
+        gsmOpenBtn.dataset.bound = '1';
+        gsmOpenBtn.addEventListener('click', () => {
+          openJsonFromLocalPc(applyGsmData);
+        });
+      }
+
+      const draftSaveBtn = document.getElementById('draftSavePcBtn');
+      const draftOpenBtn = document.getElementById('draftOpenPcBtn');
+      if (draftSaveBtn && !draftSaveBtn.dataset.bound) {
+        draftSaveBtn.dataset.bound = '1';
+        draftSaveBtn.addEventListener('click', () => {
+          const sortVal = (document.getElementById('sortCodeInput') && document.getElementById('sortCodeInput').value) || 'Draft_Layout';
+          const fn = sanitizeFileName(sortVal, 'Draft_Layout');
+          saveJsonToLocalPc(collectDraftData(), fn);
+        });
+      }
+      if (draftOpenBtn && !draftOpenBtn.dataset.bound) {
+        draftOpenBtn.dataset.bound = '1';
+        draftOpenBtn.addEventListener('click', () => {
+          openJsonFromLocalPc(applyDraftData);
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountBars);
+    } else {
+      mountBars();
     }
   })();
 </script>
