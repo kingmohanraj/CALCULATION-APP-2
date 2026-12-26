@@ -1,7 +1,7 @@
 {
   "users": [
     "VSK",
-    "MOHAN2",
+    "MOHAN",
     "GMP WEAVING",
     "MOHANRAJ S"
   ],
@@ -20,7 +20,7 @@
         "gsm_glm_page": true
       }
     },
-    "MOHAN2": {
+    "MOHAN": {
       "password": "123",
       "logo": "https://images.scalebranding.com/m-h-monogram-logo-black-chevron-01M666KA1NF02K8FW7VDEWJFFQ-thumbnail.png",
       "defaultPage": "GSM",
