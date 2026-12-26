@@ -1,10 +1,25 @@
 {
   "users": [
+    "VSK",
     "MOHAN2",
     "GMP WEAVING",
     "MOHANRAJ S"
   ],
   "records": {
+    "VSK": {
+      "password": "321",
+      "logo": "https://cdn.freebiesupply.com/logos/large/2x/vsk-logo-png-transparent.png",
+      "defaultPage": "DRAFT",
+      "permissions": {
+        "calculation": true,
+        "draft_to_design": true,
+        "design_to_draft": true,
+        "peg_plan_view": true,
+        "draft_plan_view": true,
+        "fabric_view": true,
+        "gsm_glm_page": true
+      }
+    },
     "MOHAN2": {
       "password": "123",
       "logo": "https://images.scalebranding.com/m-h-monogram-logo-black-chevron-01M666KA1NF02K8FW7VDEWJFFQ-thumbnail.png",
@@ -48,5 +63,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-25T12:15:12.136Z"
+  "updatedAt": "2026-12-26T05:56:11.331Z"
 }
