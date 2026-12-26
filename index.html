@@ -1406,6 +1406,231 @@
   }
 </style>
 
+<style id="gsmAutoFitPrintLayout">
+  @media print {
+    @page {
+      size: auto;
+      margin: 6mm !important;
+    }
+    html, body.printing-gsm-calc {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      zoom: var(--gsm-print-zoom, 0.88) !important;
+      box-sizing: border-box !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .container {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    /* Navy Header matching image_4d2775.png */
+    body.printing-gsm-calc #gsmCalcModuleWrap .print-only-header {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      background: #1a365d !important;
+      color: #ffffff !important;
+      padding: 10px 16px !important;
+      border-radius: 8px !important;
+      margin-bottom: 10px !important;
+      gap: 12px !important;
+      position: relative !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .print-only-header .brand-logo {
+      height: 46px !important;
+      width: auto !important;
+      object-fit: contain !important;
+      filter: drop-shadow(0 0 8px #ffffff) !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .print-only-header h1 {
+      font-size: 16pt !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      margin: 0 !important;
+      letter-spacing: 0.6px !important;
+      text-transform: uppercase !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .print-only-header #print-date {
+      font-size: 8pt !important;
+      color: #90cdf4 !important;
+      font-weight: 700 !important;
+      align-self: flex-end !important;
+      white-space: nowrap !important;
+    }
+
+    /* Stack specs card full width on top, followed by ONLY WARP YARN WT & WEFT YARN WT rows */
+    body.printing-gsm-calc #gsmCalcModuleWrap #calculator-view > .main-columns {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+      margin-bottom: 10px !important;
+      width: 100% !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .card {
+      width: 100% !important;
+      border: 1.5px solid #94a3b8 !important;
+      border-radius: 6px !important;
+      overflow: hidden !important;
+      margin-bottom: 10px !important;
+      box-shadow: none !important;
+      break-inside: avoid !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .card-header {
+      background: #1a365d !important;
+      color: #ffffff !important;
+      padding: 6px 12px !important;
+      font-size: 9.5pt !important;
+      font-weight: 800 !important;
+      text-transform: uppercase !important;
+      border-bottom: 1px solid #1a365d !important;
+    }
+
+    /* Hide the second card's header & thead and hide ALL rows except WARP YARN WT & WEFT YARN WT */
+    body.printing-gsm-calc #gsmCalcModuleWrap #calculator-view > .main-columns > .card:nth-child(2) > .card-header,
+    body.printing-gsm-calc #gsmCalcModuleWrap #calculator-view > .main-columns > .card:nth-child(2) thead {
+      display: none !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap #calculator-view > .main-columns > .card:nth-child(2) tbody tr {
+      display: none !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap #calculator-view > .main-columns > .card:nth-child(2) tbody tr:nth-child(3),
+    body.printing-gsm-calc #gsmCalcModuleWrap #calculator-view > .main-columns > .card:nth-child(2) tbody tr:nth-child(4) {
+      display: table-row !important;
+    }
+
+    body.printing-gsm-calc #gsmCalcModuleWrap table {
+      width: 100% !important;
+      table-layout: fixed !important;
+      border-collapse: collapse !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap th,
+    body.printing-gsm-calc #gsmCalcModuleWrap td {
+      border: 1px solid #cbd5e1 !important;
+      padding: 4px 8px !important;
+      font-size: 8.8pt !important;
+      line-height: 1.25 !important;
+      color: #0f172a !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap th {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+      font-weight: 800 !important;
+      font-size: 8pt !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap input[type="number"],
+    body.printing-gsm-calc #gsmCalcModuleWrap .out-box {
+      border: 1px solid #94a3b8 !important;
+      border-radius: 5px !important;
+      padding: 3px 8px !important;
+      min-height: 22px !important;
+      font-size: 8.8pt !important;
+      font-weight: 700 !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      text-align: right !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap #e15,
+    body.printing-gsm-calc #gsmCalcModuleWrap #l4 {
+      background: #dcfce7 !important;
+      border: 1.5px solid #16a34a !important;
+      color: #14532d !important;
+      font-weight: 800 !important;
+    }
+
+    /* ORDER YARN REQUIREMENT: keep bar horizontal and 2 tables side by side */
+    body.printing-gsm-calc #gsmCalcModuleWrap .order-bar {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 8px 12px !important;
+      background: #f8fafc !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .order-bar label {
+      font-size: 8.8pt !important;
+      font-weight: 800 !important;
+      color: #0f172a !important;
+      white-space: nowrap !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .order-input-wrap {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: 140px !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .card .main-columns {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* Bottom summary bar: FABRIC GLM | FABRIC GSM | AFTER DESIZE FABRIC WT */
+    body.printing-gsm-calc #gsmCalcModuleWrap .bottom-summary-card {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+      padding: 10px 14px !important;
+      align-items: center !important;
+      margin-bottom: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-item {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      min-width: 0 !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-item label {
+      font-size: 8.8pt !important;
+      font-weight: 800 !important;
+      color: #0f172a !important;
+      white-space: nowrap !important;
+    }
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-box,
+    body.printing-gsm-calc #gsmCalcModuleWrap .summary-box.highlight-green {
+      background: #dcfce7 !important;
+      border: 2px solid #16a34a !important;
+      color: #14532d !important;
+      font-weight: 900 !important;
+      width: 122px !important;
+      min-width: 96px !important;
+      min-height: 36px !important;
+      padding: 6px 10px !important;
+      font-size: 14pt !important;
+      line-height: 1.1 !important;
+      border-radius: 6px !important;
+    }
+  }
+  @media print and (orientation: landscape) {
+    body.printing-gsm-calc #gsmCalcModuleWrap {
+      --gsm-print-zoom: 0.72 !important;
+    }
+  }
+  @media print and (orientation: portrait) {
+    body.printing-gsm-calc #gsmCalcModuleWrap {
+      --gsm-print-zoom: 0.88 !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 
@@ -1970,7 +2195,7 @@
         <div id="calculator-view">
           <div class="main-columns">
             <div class="card">
-              <div class="card-header">WARP &amp; WEFT SPECIFICATIONS</div>
+              <div class="card-header">FABRIC SPECIFICATIONS</div>
               <table>
                 <thead>
                   <tr>
@@ -2192,7 +2417,7 @@
           </div>
 
           <div class="card" style="margin-bottom:18px;">
-            <div class="card-header">WARP &amp; WEFT SPECIFICATIONS</div>
+            <div class="card-header">FABRIC SPECIFICATIONS</div>
             <div class="bottom-summary-card" style="margin-bottom:0; border:none; box-shadow:none;">
               <div class="summary-item">
                 <label>FABRIC GLM</label>
@@ -5761,6 +5986,27 @@ function val(id) {
         </svg>
         <span class="edge-pdf-text">PDF<br>FORMULA</span>
     </button>
+
+<script id="gsmAutoFitPrintScript">
+  (function() {
+    function tuneGsmPrintScale() {
+      const wrap = document.getElementById('gsmCalcModuleWrap');
+      if (!wrap) return;
+      const isLandscape = window.matchMedia && window.matchMedia('(orientation: landscape)').matches;
+      wrap.style.setProperty('--gsm-print-zoom', isLandscape ? '0.72' : '0.88');
+    }
+    window.addEventListener('beforeprint', tuneGsmPrintScale);
+    const btnPrint = document.getElementById('btn-print');
+    if (btnPrint) {
+      btnPrint.addEventListener('click', function() {
+        const dtEl = document.getElementById('print-date');
+        const userLabel = (typeof currentLoggedInUser === 'string' && currentLoggedInUser) ? currentLoggedInUser : 'USER';
+        if (dtEl) dtEl.textContent = 'USER: ' + userLabel + ' | ' + new Date().toLocaleDateString();
+        tuneGsmPrintScale();
+      }, true);
+    }
+  })();
+</script>
 
 </body>
 </html>
