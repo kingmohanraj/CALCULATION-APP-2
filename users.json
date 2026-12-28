@@ -16,7 +16,10 @@
         "peg_plan_view": true,
         "draft_plan_view": true,
         "fabric_view": true,
-        "gsm_glm_page": true
+        "gsm_glm_page": true,
+        "formula_print_page": true,
+        "frames_extend": true,
+        "save_open_json": true
       }
     },
     "GMP WEAVING": {
@@ -30,7 +33,10 @@
         "peg_plan_view": true,
         "draft_plan_view": true,
         "fabric_view": true,
-        "gsm_glm_page": true
+        "gsm_glm_page": true,
+        "formula_print_page": true,
+        "frames_extend": true,
+        "save_open_json": true
       }
     },
     "MOHANRAJ S": {
@@ -44,9 +50,12 @@
         "peg_plan_view": true,
         "draft_plan_view": true,
         "fabric_view": true,
-        "gsm_glm_page": true
+        "gsm_glm_page": true,
+        "formula_print_page": true,
+        "frames_extend": true,
+        "save_open_json": true
       }
     }
   },
-  "updatedAt": "2026-12-26T12:40:50.741Z"
+  "updatedAt": "2026-12-28T12:20:16.789Z"
 }
