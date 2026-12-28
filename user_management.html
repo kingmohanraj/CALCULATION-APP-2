@@ -1,363 +1,700 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="data:,">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>USER MANAGEMENT &amp; OPTION ALLOCATION</title>
-  <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    h1, h2, h3, h4, label, button, th, .hdr, .tab-btn { text-transform: uppercase; }
-    body { margin: 0; padding: 16px; background: #f0f4f8; color: #1a202c; }
-    .wrap { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e0; border-radius: 12px; padding: 22px; box-shadow: 0 6px 20px rgba(15,23,42,0.08); }
-    .hdr { background: #1a365d; color: #ffffff; padding: 14px 18px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
-    .hdr h1 { margin: 0; font-size: 17px; color: #ffffff; }
-    .tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn { background: #2b6cb0; color: #ffffff; border: none; border-radius: 8px; padding: 10px 22px; font-size: 13px; font-weight: 800; cursor: pointer; opacity: 0.78; transition: opacity 0.15s, box-shadow 0.15s; }
-    .tab-btn.create-btn { background: #2f855a; }
-    .tab-btn.active { opacity: 1; box-shadow: inset 0 0 0 2px #90cdf4, 0 3px 8px rgba(15,23,42,0.16); }
-    .section { background: #f8fafc; border: 1px solid #cbd5e0; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
-    .section.create-sec { border-left: 4px solid #2f855a; }
-    .section.edit-sec { border-left: 4px solid #2b6cb0; display: none; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #1a365d; }
-    input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e0; border-radius: 7px; font-size: 13px; font-weight: 600; background: #ffffff; color: #1a202c; }
-    input, textarea, select { text-transform: none !important; }
-    .perms { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
-    .perm { display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #cbd5e0; border-radius: 7px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .perm input { width: 16px; height: 16px; margin: 0; }
-    button { background: #1a365d; color: #ffffff; border: none; border-radius: 7px; padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    button.green { background: #2f855a; }
-    button.red { background: #c53030; }
-    .msg { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #2f855a; min-height: 20px; text-align: center; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Creation &amp; Option Allocations - Mohanraj Weaving App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 16px;
+            background: #f0f4f8;
+            color: #1a202c;
+        }
+        .page-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .top-bar {
+            background: #1a365d;
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .top-bar h1 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .top-bar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+        .top-bar a:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+        .tabs-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 9px 18px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            color: #ffffff;
+            background: #2b6cb0;
+        }
+        button.active-tab {
+            box-shadow: inset 0 0 0 2px #90cdf4;
+        }
+        .panel {
+            background: #ffffff;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .panel h2 {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #1a365d;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .field label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        .field input, .field select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 11px;
+            border: 1px solid #cbd5e0;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a202c;
+            background: #ffffff;
+        }
+        .alloc-title {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #1a365d;
+            margin: 10px 0 8px 0;
+        }
+        .perm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .perm-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 7px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .perm-item input {
+            width: 15px;
+            height: 15px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .status-msg {
+            font-size: 12.5px;
+            font-weight: 700;
+            min-height: 20px;
+            margin-top: 10px;
+        }
+        .actions-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hdr">
-      <h1>USER CREATION &amp; OPTION ALLOCATIONS</h1>
-      <a href="./index.html" style="color:#90cdf4; font-weight:800; text-decoration:none; font-size:12.5px;">BACK TO APP</a>
+<div class="page-wrap">
+    <div class="top-bar">
+        <h1>User Creation &amp; Option Allocations</h1>
+        <a href="./index_peg_draft_updated_v15.html">Back to App</a>
     </div>
 
-    <div class="tabs">
-      <button type="button" id="tabCreateBtn" class="tab-btn create-btn active" onclick="switchTab('create')">CREATE NEW USER</button>
-      <button type="button" id="tabEditBtn" class="tab-btn" onclick="switchTab('edit')">EDIT USER</button>
+    <div class="tabs-row">
+        <button type="button" id="tabCreateBtn" class="active-tab" style="background:#2f855a;" onclick="switchTab('create')">Create New User</button>
+        <button type="button" id="tabEditBtn" style="background:#1a365d;" onclick="switchTab('edit')">Edit User</button>
     </div>
 
-    <div id="createPanel" class="section create-sec">
-      <h3 style="margin:0 0 12px 0; font-size:14px; color:#2f855a;">CREATE NEW USER</h3>
-      <div class="row">
-        <div><label for="newUserName">USER NAME</label><input type="text" id="newUserName" placeholder="ENTER USER NAME"></div>
-        <div><label for="newUserPwd">PASSWORD</label><input type="password" id="newUserPwd" placeholder="ENTER PASSWORD"></div>
-      </div>
-      <div class="row">
-        <div style="grid-column: 1 / -1;"><label for="newUserLogo">LOGO LINK</label><input type="text" id="newUserLogo" placeholder="HTTPS://..."></div>
-      </div>
-      <div class="row">
-        <div><label for="newUserDefaultPage">DEFAULT PAGE</label>
-          <select id="newUserDefaultPage">
-            <option value="DRAFT" selected>DRAFT PAGE</option>
-            <option value="GSM">GSM &amp; GLM PAGE</option>
-          </select>
+    <!-- CREATE NEW USER -->
+    <div id="createPanel" class="panel" style="border-left:4px solid #2f855a;">
+        <h2 style="color:#2f855a;">Create New User</h2>
+        <div class="grid-2">
+            <div class="field">
+                <label for="newUserName">User Name</label>
+                <input type="text" id="newUserName" placeholder="Enter User Name" autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="newUserPassword">Password</label>
+                <input type="password" id="newUserPassword" placeholder="Enter Password" autocomplete="off">
+            </div>
         </div>
-        <div></div>
-      </div>
-      <label>OPTIONS ALLOCATIONS</label>
-      <div class="perms" id="newUserPerms">
-        <label class="perm"><input type="checkbox" data-k="calculation" checked><span>CALCULATION</span></label>
-        <label class="perm"><input type="checkbox" data-k="draft_to_design" checked><span>DRAFT TO DESIGN</span></label>
-        <label class="perm"><input type="checkbox" data-k="design_to_draft" checked><span>DESIGN TO DRAFT</span></label>
-        <label class="perm"><input type="checkbox" data-k="peg_plan_view" checked><span>PEG PLAN VIEW</span></label>
-        <label class="perm"><input type="checkbox" data-k="draft_plan_view" checked><span>DRAFT PLAN VIEW</span></label>
-        <label class="perm"><input type="checkbox" data-k="fabric_view" checked><span>FABRIC VIEW</span></label>
-        <label class="perm"><input type="checkbox" data-k="gsm_glm_page" checked><span>GLM / GSM PAGE</span></label>
-      </div>
-      <div style="margin-top:14px;"><button type="button" class="green" onclick="createUser()">CREATE NEW USER</button></div>
-    </div>
-
-    <div id="editPanel" class="section edit-sec">
-      <h3 style="margin:0 0 12px 0; font-size:14px; color:#2b6cb0;">EDIT EXISTING USER &amp; ALLOCATIONS</h3>
-      <div class="row">
-        <div><label for="editUserSelect">SELECT USER</label><select id="editUserSelect" onchange="loadUser()"></select></div>
-        <div><label for="editUserLogo">LOGO LINK</label><input type="text" id="editUserLogo" placeholder="HTTPS://..."></div>
-      </div>
-      <div class="row">
-        <div><label for="editUserPwd">NEW PASSWORD (OPTIONAL)</label><input type="password" id="editUserPwd" placeholder="ENTER NEW PASSWORD"></div>
-        <div><label for="editUserDefaultPage">DEFAULT PAGE</label>
-          <select id="editUserDefaultPage">
-            <option value="DRAFT">DRAFT PAGE</option>
-            <option value="GSM">GSM &amp; GLM PAGE</option>
-          </select>
+        <div class="grid-2">
+            <div class="field">
+                <label for="newUserLogo">Logo Link</label>
+                <input type="text" id="newUserLogo" placeholder="https://..." autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="newUserDefaultPage">Default Page</label>
+                <select id="newUserDefaultPage">
+                    <option value="DRAFT" selected>DRAFT PAGE</option>
+                    <option value="GSM">GSM / GLM PAGE</option>
+                </select>
+            </div>
         </div>
-      </div>
-      <div class="perms" id="editUserPerms">
-        <label class="perm"><input type="checkbox" data-k="calculation"><span>CALCULATION</span></label>
-        <label class="perm"><input type="checkbox" data-k="draft_to_design"><span>DRAFT TO DESIGN</span></label>
-        <label class="perm"><input type="checkbox" data-k="design_to_draft"><span>DESIGN TO DRAFT</span></label>
-        <label class="perm"><input type="checkbox" data-k="peg_plan_view"><span>PEG PLAN VIEW</span></label>
-        <label class="perm"><input type="checkbox" data-k="draft_plan_view"><span>DRAFT PLAN VIEW</span></label>
-        <label class="perm"><input type="checkbox" data-k="fabric_view"><span>FABRIC VIEW</span></label>
-        <label class="perm"><input type="checkbox" data-k="gsm_glm_page"><span>GLM / GSM PAGE</span></label>
-      </div>
-      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" onclick="saveUser()">SAVE CHANGES</button>
-        <button type="button" class="red" onclick="deleteUser()">DELETE USER</button>
-      </div>
+
+        <span class="alloc-title">Options Allocations</span>
+        <div class="perm-grid">
+            <label class="perm-item"><input type="checkbox" id="c_perm_calculation" checked><span>CALCULATION</span></label>
+            <label class="perm-item"><input type="checkbox" id="c_perm_draft_to_design" checked><span>DRAFT TO DESIGN</span></label>
+            <label class="perm-item"><input type="checkbox" id="c_perm_design_to_draft" checked><span>DESIGN TO DRAFT</span></label>
+            <label class="perm-item"><input type="checkbox" id="c_perm_peg_plan_view" checked><span>PEG PLAN VIEW</span></label>
+            <label class="perm-item"><input type="checkbox" id="c_perm_draft_plan_view" checked><span>DRAFT PLAN VIEW</span></label>
+            <label class="perm-item"><input type="checkbox" id="c_perm_fabric_view" checked><span>FABRIC VIEW</span></label>
+            <label class="perm-item"><input type="checkbox" id="c_perm_gsm_glm_page" checked><span>GLM / GSM PAGE</span></label>
+            <label class="perm-item"><input type="checkbox" id="c_perm_formula_print_page" checked><span>FORMULA PRINT PAGE</span></label>
+            <label class="perm-item"><input type="checkbox" id="c_perm_frames_extend" checked><span>FRAMES EXTEND</span></label>
+            <label class="perm-item"><input type="checkbox" id="c_perm_save_open_json" checked><span>SAVE / OPEN FILE (.JSON)</span></label>
+        </div>
+
+        <div class="actions-row">
+            <button type="button" style="background:#2f855a;" onclick="createNewUser()">Create New User</button>
+        </div>
+        <div id="createStatus" class="status-msg"></div>
     </div>
 
-    
-    <div id="ghSyncPanel" class="section" style="border-left: 4px solid #805ad5;">
-      <h3 style="margin:0 0 10px 0; font-size:14px; color:#553c9a;">GITHUB AUTO-SYNC (SHARED FOR ALL USERS)</h3>
-      <div class="row">
-        <div><label for="ghOwner">GITHUB OWNER / ORG</label><input type="text" id="ghOwner" placeholder="E.G. MOHANRAJ-S"></div>
-        <div><label for="ghRepo">REPOSITORY NAME</label><input type="text" id="ghRepo" placeholder="E.G. WEAVING-APP"></div>
-      </div>
-      <div class="row">
-        <div><label for="ghBranch">BRANCH</label><input type="text" id="ghBranch" value="main"></div>
-        <div><label for="ghPath">USERS JSON PATH</label><input type="text" id="ghPath" value="users.json"></div>
-      </div>
-      <div class="row">
-        <div style="grid-column: 1 / -1;"><label for="ghToken">GITHUB FINE-GRAINED TOKEN (CONTENTS: READ &amp; WRITE)</label><input type="password" id="ghToken" placeholder="GITHUB_PAT_..."></div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" onclick="saveGhConfig()">SAVE GITHUB CONFIG</button>
-        <button type="button" class="green" onclick="pullUsersFromGitHub()">PULL USERS.JSON</button>
-        <button type="button" onclick="pushUsersToGitHub()">PUSH USERS.JSON NOW</button>
-      </div>
-      <div id="ghSyncStatus" style="margin-top:8px; font-size:12px; font-weight:700; color:#553c9a;"></div>
+    <!-- EDIT USER -->
+    <div id="editPanel" class="panel" style="display:none; border-left:4px solid #1a365d;">
+        <h2>Edit User</h2>
+        <div class="grid-2">
+            <div class="field">
+                <label for="editUserSelect">User Select</label>
+                <select id="editUserSelect" onchange="loadEditUser()"></select>
+            </div>
+            <div class="field" id="editRenameWrap">
+                <label for="editUserName">User Name Change</label>
+                <input type="text" id="editUserName" placeholder="Enter New User Name" autocomplete="off">
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="field" id="editPwdWrap">
+                <label for="editUserPassword">Password Change</label>
+                <input type="password" id="editUserPassword" placeholder="Enter New Password" autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="editUserLogo">Logo Link</label>
+                <input type="text" id="editUserLogo" placeholder="https://..." autocomplete="off">
+            </div>
+        </div>
+        <div class="grid-2" id="editDefaultPageWrap">
+            <div class="field">
+                <label for="editUserDefaultPage">Default Page</label>
+                <select id="editUserDefaultPage">
+                    <option value="DRAFT">DRAFT PAGE</option>
+                    <option value="GSM">GSM / GLM PAGE</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="editAllocWrap">
+            <span class="alloc-title">Options Allocations</span>
+            <div class="perm-grid">
+                <label class="perm-item"><input type="checkbox" id="perm_calculation" checked><span>CALCULATION</span></label>
+                <label class="perm-item"><input type="checkbox" id="perm_draft_to_design" checked><span>DRAFT TO DESIGN</span></label>
+                <label class="perm-item"><input type="checkbox" id="perm_design_to_draft" checked><span>DESIGN TO DRAFT</span></label>
+                <label class="perm-item"><input type="checkbox" id="perm_peg_plan_view" checked><span>PEG PLAN VIEW</span></label>
+                <label class="perm-item"><input type="checkbox" id="perm_draft_plan_view" checked><span>DRAFT PLAN VIEW</span></label>
+                <label class="perm-item"><input type="checkbox" id="perm_fabric_view" checked><span>FABRIC VIEW</span></label>
+                <label class="perm-item"><input type="checkbox" id="perm_gsm_glm_page" checked><span>GLM / GSM PAGE</span></label>
+                <label class="perm-item"><input type="checkbox" id="perm_formula_print_page" checked><span>FORMULA PRINT PAGE</span></label>
+                <label class="perm-item"><input type="checkbox" id="perm_frames_extend" checked><span>FRAMES EXTEND</span></label>
+                <label class="perm-item"><input type="checkbox" id="perm_save_open_json" checked><span>SAVE / OPEN FILE (.JSON)</span></label>
+            </div>
+        </div>
+
+        <div class="actions-row">
+            <button type="button" style="background:#1a365d;" onclick="saveEditUser()">Save Changes</button>
+            <button type="button" id="deleteUserBtn" style="background:#c53030;" onclick="deleteUser()">Delete User</button>
+        </div>
+        <div id="editStatus" class="status-msg"></div>
     </div>
 
-    <div class="msg" id="statusMsg"></div>
-  </div>
+    <!-- GITHUB AUTO-SYNC (SHARED FOR ALL USERS) -->
+    <div class="panel" style="border-left:4px solid #6b46c1;">
+        <h2 style="color:#553c9a;">GitHub Auto-Sync (Shared For All Users)</h2>
+        <div class="grid-2">
+            <div class="field">
+                <label for="ghOwner">GitHub Owner</label>
+                <input type="text" id="ghOwner" placeholder="e.g. your-username" autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="ghRepo">Repository Name</label>
+                <input type="text" id="ghRepo" placeholder="e.g. weaving-app" autocomplete="off">
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="field">
+                <label for="ghBranch">Branch</label>
+                <input type="text" id="ghBranch" value="main" placeholder="main" autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="ghFilePath">JSON File Path</label>
+                <input type="text" id="ghFilePath" value="users.json" placeholder="users.json" autocomplete="off">
+            </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+            <label for="ghToken">GitHub Personal Access Token (PAT)</label>
+            <input type="password" id="ghToken" placeholder="ghp_... (stored locally in this browser only)" autocomplete="off">
+        </div>
+        <div class="actions-row">
+            <button type="button" style="background:#553c9a;" onclick="saveGitHubConfig()">Save GitHub Settings</button>
+            <button type="button" style="background:#2b6cb0;" onclick="pushUsersToGitHub()">Push Users to GitHub</button>
+            <button type="button" style="background:#2f855a;" onclick="pullUsersFromGitHub()">Pull Users from GitHub</button>
+            <button type="button" style="background:#4a5568;" onclick="downloadUsersJson()">Download users.json</button>
+        </div>
+        <div id="ghStatus" class="status-msg"></div>
+    </div>
+</div>
 
-  <script>
-    const KEYS = ["calculation","draft_to_design","design_to_draft","peg_plan_view","draft_plan_view","fabric_view","gsm_glm_page"];
-    function switchTab(tab) {
-      const cPanel = document.getElementById("createPanel");
-      const ePanel = document.getElementById("editPanel");
-      const cBtn = document.getElementById("tabCreateBtn");
-      const eBtn = document.getElementById("tabEditBtn");
-      document.getElementById("statusMsg").textContent = "";
-      if (tab === "edit") {
-        cPanel.style.display = "none";
-        ePanel.style.display = "block";
-        eBtn.classList.add("active");
-        cBtn.classList.remove("active");
-        loadUser();
-      } else {
-        ePanel.style.display = "none";
-        cPanel.style.display = "block";
-        cBtn.classList.add("active");
-        eBtn.classList.remove("active");
-      }
-    }
-    function getUsers() {
-      try {
-        const list = JSON.parse(localStorage.getItem("weaving_users_list") || '["GMP WEAVING","MOHANRAJ S"]');
-        if (!list.includes("GMP WEAVING")) list.unshift("GMP WEAVING");
-        if (!list.includes("MOHANRAJ S")) list.push("MOHANRAJ S");
-        return list;
-      } catch (e) { return ["GMP WEAVING","MOHANRAJ S"]; }
-    }
-    function refreshUsers(selected) {
-      const sel = document.getElementById("editUserSelect");
-      const users = getUsers();
-      sel.innerHTML = users.map(u => `<option value="${u}">${u}</option>`).join("");
-      sel.value = selected && users.includes(selected) ? selected : users[0];
-      loadUser();
-    }
-    function loadUser() {
-      const u = document.getElementById("editUserSelect").value;
-      document.getElementById("editUserLogo").value = localStorage.getItem("weaving_logo_" + u) || "";
-      document.getElementById("editUserPwd").value = "";
-      document.getElementById("editUserDefaultPage").value = localStorage.getItem("weaving_default_page_" + u) || (u === "GMP WEAVING" ? "GSM" : "DRAFT");
-      let perms = {};
-      try { perms = JSON.parse(localStorage.getItem("weaving_perms_" + u) || "{}"); } catch (e) {}
-      document.querySelectorAll("#editUserPerms input[type='checkbox']").forEach(cb => {
-        const k = cb.getAttribute("data-k");
-        cb.checked = perms[k] !== undefined ? !!perms[k] : true;
-      });
-    }
-    function createUser() {
-      const u = (document.getElementById("newUserName").value || "").trim();
-      const p = (document.getElementById("newUserPwd").value || "").trim();
-      const logo = (document.getElementById("newUserLogo").value || "").trim();
-      const defPage = document.getElementById("newUserDefaultPage").value || "DRAFT";
-      const msg = document.getElementById("statusMsg");
-      if (!u || !p) { msg.style.color = "#c53030"; msg.textContent = "USER NAME AND PASSWORD ARE REQUIRED"; return; }
-      const users = getUsers();
-      if (!users.includes(u)) users.unshift(u);
-      localStorage.setItem("weaving_users_list", JSON.stringify(users));
-      localStorage.setItem("weaving_pwd_" + u, p);
-      if (logo) localStorage.setItem("weaving_logo_" + u, logo);
-      localStorage.setItem("weaving_default_page_" + u, defPage);
-      const perms = {};
-      document.querySelectorAll("#newUserPerms input[type='checkbox']").forEach(cb => { perms[cb.getAttribute("data-k")] = !!cb.checked; });
-      localStorage.setItem("weaving_perms_" + u, JSON.stringify(perms));
-      msg.style.color = "#2f855a";
-      msg.textContent = `USER "${u}" CREATED AND SAVED`;
-      refreshUsers(u);
-      pushUsersToGitHub().catch(() => {});
-    }
-    function saveUser() {
-      const u = document.getElementById("editUserSelect").value;
-      const logo = (document.getElementById("editUserLogo").value || "").trim();
-      const pwd = (document.getElementById("editUserPwd").value || "").trim();
-      const defPage = document.getElementById("editUserDefaultPage").value || "DRAFT";
-      const msg = document.getElementById("statusMsg");
-      if (logo) localStorage.setItem("weaving_logo_" + u, logo);
-      else localStorage.removeItem("weaving_logo_" + u);
-      if (pwd) localStorage.setItem("weaving_pwd_" + u, pwd);
-      localStorage.setItem("weaving_default_page_" + u, defPage);
-      if (u !== "MOHANRAJ S") {
+<script>
+    const ADMIN_USER_ID = "MOHANRAJ S";
+    const ALL_PERM_KEYS = [
+        "calculation",
+        "draft_to_design",
+        "design_to_draft",
+        "peg_plan_view",
+        "draft_plan_view",
+        "fabric_view",
+        "gsm_glm_page",
+        "formula_print_page",
+        "frames_extend",
+        "save_open_json"
+    ];
+
+    function defaultPermissionsForUser(userId) {
+        const norm = (userId || "").trim().toUpperCase();
         const perms = {};
-        document.querySelectorAll("#editUserPerms input[type='checkbox']").forEach(cb => { perms[cb.getAttribute("data-k")] = !!cb.checked; });
-        localStorage.setItem("weaving_perms_" + u, JSON.stringify(perms));
-      }
-      msg.style.color = "#2f855a";
-      msg.textContent = `SAVED CHANGES FOR "${u}"`;
-      pushUsersToGitHub().catch(() => {});
+        ALL_PERM_KEYS.forEach(k => { perms[k] = true; });
+        if (norm === ADMIN_USER_ID) return perms;
+        return perms;
     }
-    function deleteUser() {
-      const u = document.getElementById("editUserSelect").value;
-      const msg = document.getElementById("statusMsg");
-      if (u === "MOHANRAJ S" || u === "GMP WEAVING") { msg.style.color = "#c53030"; msg.textContent = "DEFAULT USERS CANNOT BE DELETED"; return; }
-      const users = getUsers().filter(x => x !== u);
-      localStorage.setItem("weaving_users_list", JSON.stringify(users));
-      localStorage.removeItem("weaving_pwd_" + u);
-      localStorage.removeItem("weaving_logo_" + u);
-      localStorage.removeItem("weaving_perms_" + u);
-      localStorage.removeItem("weaving_default_page_" + u);
-      msg.style.color = "#2f855a";
-      msg.textContent = `DELETED USER "${u}"`;
-      refreshUsers();
-      pushUsersToGitHub().catch(() => {});
-    }
-    function getGhConfig() {
-      try { return JSON.parse(localStorage.getItem("weaving_gh_sync_cfg") || "{}"); } catch (e) { return {}; }
-    }
-    function loadGhConfigUi() {
-      const cfg = getGhConfig();
-      if (document.getElementById("ghOwner")) document.getElementById("ghOwner").value = cfg.owner || "";
-      if (document.getElementById("ghRepo")) document.getElementById("ghRepo").value = cfg.repo || "";
-      if (document.getElementById("ghBranch")) document.getElementById("ghBranch").value = cfg.branch || "main";
-      if (document.getElementById("ghPath")) document.getElementById("ghPath").value = cfg.path || "users.json";
-      if (document.getElementById("ghToken")) document.getElementById("ghToken").value = cfg.token || "";
-    }
-    function saveGhConfig() {
-      const cfg = {
-        owner: (document.getElementById("ghOwner").value || "").trim(),
-        repo: (document.getElementById("ghRepo").value || "").trim(),
-        branch: (document.getElementById("ghBranch").value || "main").trim(),
-        path: (document.getElementById("ghPath").value || "users.json").trim(),
-        token: (document.getElementById("ghToken").value || "").trim()
-      };
-      localStorage.setItem("weaving_gh_sync_cfg", JSON.stringify(cfg));
-      const st = document.getElementById("ghSyncStatus");
-      st.style.color = "#2f855a";
-      st.textContent = "GITHUB SYNC CONFIG SAVED";
-    }
-    function buildUsersPayload() {
-      const users = getUsers();
-      const records = {};
-      users.forEach(u => {
-        let perms = {};
-        try { perms = JSON.parse(localStorage.getItem("weaving_perms_" + u) || "{}"); } catch (e) {}
-        records[u] = {
-          password: localStorage.getItem("weaving_pwd_" + u) || "",
-          logo: localStorage.getItem("weaving_logo_" + u) || "",
-          defaultPage: localStorage.getItem("weaving_default_page_" + u) || (u === "GMP WEAVING" ? "GSM" : "DRAFT"),
-          permissions: perms
-        };
-      });
-      return { users, records, updatedAt: new Date().toISOString() };
-    }
-    async function pullUsersFromGitHub() {
-      const cfg = getGhConfig();
-      const st = document.getElementById("ghSyncStatus");
-      if (!cfg.owner || !cfg.repo) { st.style.color = "#c53030"; st.textContent = "SET GITHUB OWNER AND REPO FIRST"; return; }
-      st.style.color = "#553c9a";
-      st.textContent = "PULLING USERS.JSON...";
-      try {
-        const path = (cfg.path || "users.json").replace(/^\/+/, "");
-        const branch = cfg.branch || "main";
-        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
-        const headers = { "Accept": "application/vnd.github+json" };
-        if (cfg.token) headers.Authorization = `Bearer ${cfg.token}`;
-        const res = await fetch(url, { headers, cache: "no-store" });
-        if (!res.ok) {
-          let errMsg = `PULL FAILED (${res.status})`;
-          try { const eJson = await res.json(); if (eJson && eJson.message) errMsg += `: ${eJson.message}`; } catch (_) {}
-          st.style.color = "#c53030";
-          st.textContent = errMsg;
-          return;
+
+    function getUsersList() {
+        const defaults = ["GMP WEAVING", "MOHANRAJ S"];
+        try {
+            const raw = localStorage.getItem("weaving_users_list");
+            if (!raw) return defaults;
+            const arr = JSON.parse(raw);
+            if (!Array.isArray(arr) || !arr.length) return defaults;
+            const out = [];
+            arr.forEach(u => {
+                const n = String(u || "").trim().toUpperCase();
+                if (n && !out.includes(n)) out.push(n);
+            });
+            if (!out.includes("GMP WEAVING")) out.unshift("GMP WEAVING");
+            if (!out.includes("MOHANRAJ S")) out.push("MOHANRAJ S");
+            return out;
+        } catch (e) {
+            return defaults;
         }
-        const data = await res.json();
-        const rawB64 = (data.content || "").replace(/\s+/g, "");
-        const binStr = atob(rawB64);
-        const bytes = new Uint8Array(binStr.length);
-        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-        const decoded = JSON.parse(new TextDecoder("utf-8").decode(bytes));
-        if (Array.isArray(decoded.users)) localStorage.setItem("weaving_users_list", JSON.stringify(decoded.users));
-        if (decoded.records) {
-          Object.keys(decoded.records).forEach(u => {
-            const norm = String(u || "").trim();
-            const r = decoded.records[u] || {};
-            if (r.password) localStorage.setItem("weaving_pwd_" + norm, r.password);
-            if (r.logo) localStorage.setItem("weaving_logo_" + norm, r.logo);
-            if (r.defaultPage) localStorage.setItem("weaving_default_page_" + norm, r.defaultPage);
-            if (r.permissions) localStorage.setItem("weaving_perms_" + norm, JSON.stringify(r.permissions));
-          });
-        }
-        refreshUsers();
-        st.style.color = "#2f855a";
-        st.textContent = `PULLED USERS.JSON (${(decoded.users || []).length} USERS)`;
-      } catch (err) {
-        st.style.color = "#c53030";
-        st.textContent = `PULL ERROR: ${err && err.message ? err.message : "NETWORK/CORS ERROR"}`;
-      }
     }
-    async function pushUsersToGitHub() {
-      const cfg = getGhConfig();
-      const st = document.getElementById("ghSyncStatus");
-      if (!cfg.owner || !cfg.repo || !cfg.token) { st.style.color = "#c53030"; st.textContent = "OWNER, REPO & TOKEN REQUIRED FOR AUTO-PUSH"; return; }
-      st.style.color = "#553c9a";
-      st.textContent = "PUSHING USERS.JSON...";
-      try {
-        const path = (cfg.path || "users.json").replace(/^\/+/, "");
-        const branch = cfg.branch || "main";
-        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
-        const headers = { "Accept": "application/vnd.github+json", Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" };
-        let sha = undefined;
-        const getRes = await fetch(`${url}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, { headers, cache: "no-store" });
-        if (getRes.ok) { const existing = await getRes.json(); sha = existing.sha; }
-        const payloadStr = JSON.stringify(buildUsersPayload(), null, 2);
-        const bytes = new TextEncoder().encode(payloadStr);
-        let binStr = "";
-        for (let i = 0; i < bytes.length; i++) binStr += String.fromCharCode(bytes[i]);
-        const b64 = btoa(binStr);
-        const putRes = await fetch(url, {
-          method: "PUT",
-          headers,
-          body: JSON.stringify({ message: "Update users.json from User Management", content: b64, branch, sha })
+
+    function saveUsersList(list) {
+        try { localStorage.setItem("weaving_users_list", JSON.stringify(list)); } catch (e) {}
+    }
+
+    function getPermissions(userId) {
+        const norm = (userId || "").trim().toUpperCase();
+        const base = defaultPermissionsForUser(norm);
+        try {
+            const raw = localStorage.getItem("weaving_perms_" + norm);
+            if (!raw) return base;
+            const parsed = JSON.parse(raw);
+            ALL_PERM_KEYS.forEach(k => {
+                if (typeof parsed[k] === "boolean") base[k] = parsed[k];
+            });
+        } catch (e) {}
+        return base;
+    }
+
+    function setPermissions(userId, perms) {
+        const norm = (userId || "").trim().toUpperCase();
+        try { localStorage.setItem("weaving_perms_" + norm, JSON.stringify(perms)); } catch (e) {}
+    }
+
+    function switchTab(tab) {
+        const isCreate = tab === "create";
+        document.getElementById("createPanel").style.display = isCreate ? "block" : "none";
+        document.getElementById("editPanel").style.display = isCreate ? "none" : "block";
+        document.getElementById("tabCreateBtn").classList.toggle("active-tab", isCreate);
+        document.getElementById("tabEditBtn").classList.toggle("active-tab", !isCreate);
+        if (!isCreate) populateEditSelect();
+    }
+
+    function populateEditSelect(selectedUser) {
+        const sel = document.getElementById("editUserSelect");
+        const users = getUsersList();
+        sel.innerHTML = users.map(u => `<option value="${u}">${u}</option>`).join("");
+        if (selectedUser && users.includes(selectedUser)) {
+            sel.value = selectedUser;
+        }
+        loadEditUser();
+    }
+
+    function loadEditUser() {
+        const target = document.getElementById("editUserSelect").value;
+        const isAdmin = target === ADMIN_USER_ID;
+
+        document.getElementById("editRenameWrap").style.display = isAdmin ? "none" : "block";
+        document.getElementById("editPwdWrap").style.display = isAdmin ? "none" : "block";
+        document.getElementById("editDefaultPageWrap").style.display = isAdmin ? "none" : "block";
+        document.getElementById("editAllocWrap").style.display = isAdmin ? "none" : "block";
+        document.getElementById("deleteUserBtn").style.display = isAdmin ? "none" : "inline-block";
+
+        document.getElementById("editUserName").value = isAdmin ? "" : target;
+        document.getElementById("editUserPassword").value = "";
+        try {
+            document.getElementById("editUserLogo").value = localStorage.getItem("weaving_logo_" + target) || "";
+            document.getElementById("editUserDefaultPage").value = localStorage.getItem("weaving_default_page_" + target) || "DRAFT";
+        } catch (e) {}
+
+        const perms = getPermissions(target);
+        ALL_PERM_KEYS.forEach(k => {
+            const cb = document.getElementById("perm_" + k);
+            if (cb) cb.checked = !!perms[k];
         });
-        if (!putRes.ok) {
-          let errMsg = `PUSH FAILED (${putRes.status})`;
-          try { const eJson = await putRes.json(); if (eJson && eJson.message) errMsg += `: ${eJson.message}`; } catch (_) {}
-          st.style.color = "#c53030";
-          st.textContent = errMsg;
-          return;
-        }
-        st.style.color = "#2f855a";
-        st.textContent = "AUTO-UPDATED USERS.JSON ON GITHUB";
-      } catch (err) {
-        st.style.color = "#c53030";
-        st.textContent = `PUSH ERROR: ${err && err.message ? err.message : "NETWORK/CORS ERROR"}`;
-      }
     }
-    loadGhConfigUi();
-    refreshUsers();
-  </script>
+
+    function createNewUser() {
+        const name = (document.getElementById("newUserName").value || "").trim().toUpperCase();
+        const pwd = (document.getElementById("newUserPassword").value || "").trim();
+        const logo = (document.getElementById("newUserLogo").value || "").trim();
+        const defPage = document.getElementById("newUserDefaultPage").value || "DRAFT";
+        const st = document.getElementById("createStatus");
+
+        if (!name || !pwd) {
+            st.style.color = "#c53030";
+            st.textContent = "Enter both User Name and Password.";
+            return;
+        }
+
+        const users = getUsersList();
+        if (!users.includes(name)) users.unshift(name);
+        saveUsersList(users);
+
+        localStorage.setItem("weaving_pwd_" + name, pwd);
+        localStorage.setItem("weaving_default_page_" + name, defPage);
+        if (logo) localStorage.setItem("weaving_logo_" + name, logo);
+
+        const perms = {};
+        ALL_PERM_KEYS.forEach(k => {
+            const cb = document.getElementById("c_perm_" + k);
+            perms[k] = cb ? !!cb.checked : true;
+        });
+        setPermissions(name, perms);
+
+        st.style.color = "#2f855a";
+        st.textContent = `User "${name}" created with selected allocations.`;
+        populateEditSelect(name);
+    }
+
+    function saveEditUser() {
+        let target = document.getElementById("editUserSelect").value;
+        const logo = (document.getElementById("editUserLogo").value || "").trim();
+        const st = document.getElementById("editStatus");
+
+        if (target === ADMIN_USER_ID) {
+            if (logo) localStorage.setItem("weaving_logo_" + ADMIN_USER_ID, logo);
+            else localStorage.removeItem("weaving_logo_" + ADMIN_USER_ID);
+            st.style.color = "#2f855a";
+            st.textContent = `Logo updated for ${ADMIN_USER_ID}.`;
+            return;
+        }
+
+        const newName = (document.getElementById("editUserName").value || "").trim().toUpperCase();
+        const newPwd = (document.getElementById("editUserPassword").value || "").trim();
+        const defPage = document.getElementById("editUserDefaultPage").value || "DRAFT";
+
+        const perms = {};
+        ALL_PERM_KEYS.forEach(k => {
+            const cb = document.getElementById("perm_" + k);
+            perms[k] = cb ? !!cb.checked : true;
+        });
+
+        const oldPwd = localStorage.getItem("weaving_pwd_" + target) || "";
+        const finalName = newName || target;
+
+        if (finalName !== target) {
+            localStorage.removeItem("weaving_pwd_" + target);
+            localStorage.removeItem("weaving_perms_" + target);
+            localStorage.removeItem("weaving_logo_" + target);
+            localStorage.removeItem("weaving_default_page_" + target);
+            const users = getUsersList().map(u => u === target ? finalName : u);
+            saveUsersList(users);
+            target = finalName;
+        }
+
+        localStorage.setItem("weaving_pwd_" + target, newPwd || oldPwd);
+        localStorage.setItem("weaving_default_page_" + target, defPage);
+        if (logo) localStorage.setItem("weaving_logo_" + target, logo);
+        else localStorage.removeItem("weaving_logo_" + target);
+        setPermissions(target, perms);
+
+        document.getElementById("editUserPassword").value = "";
+        st.style.color = "#2f855a";
+        st.textContent = `Saved changes for "${target}".`;
+        populateEditSelect(target);
+    }
+
+    function deleteUser() {
+        const target = document.getElementById("editUserSelect").value;
+        const st = document.getElementById("editStatus");
+        if (!target || target === ADMIN_USER_ID) return;
+
+        localStorage.removeItem("weaving_pwd_" + target);
+        localStorage.removeItem("weaving_perms_" + target);
+        localStorage.removeItem("weaving_logo_" + target);
+        localStorage.removeItem("weaving_default_page_" + target);
+
+        const users = getUsersList().filter(u => u !== target);
+        saveUsersList(users);
+        st.style.color = "#2f855a";
+        st.textContent = `Deleted user "${target}".`;
+        populateEditSelect();
+    }
+
+    populateEditSelect();
+
+    // === GITHUB AUTO-SYNC (users.json) ===
+    const GH_CFG_KEY = "weaving_gh_sync_cfg";
+
+    function loadGitHubConfig() {
+        try {
+            const raw = localStorage.getItem(GH_CFG_KEY);
+            if (!raw) return;
+            const cfg = JSON.parse(raw);
+            if (cfg.owner) document.getElementById("ghOwner").value = cfg.owner;
+            if (cfg.repo) document.getElementById("ghRepo").value = cfg.repo;
+            if (cfg.branch) document.getElementById("ghBranch").value = cfg.branch;
+            if (cfg.path) document.getElementById("ghFilePath").value = cfg.path;
+            if (cfg.token) document.getElementById("ghToken").value = cfg.token;
+        } catch (e) {}
+    }
+
+    function saveGitHubConfig() {
+        const cfg = {
+            owner: (document.getElementById("ghOwner").value || "").trim(),
+            repo: (document.getElementById("ghRepo").value || "").trim(),
+            branch: (document.getElementById("ghBranch").value || "main").trim() || "main",
+            path: (document.getElementById("ghFilePath").value || "users.json").trim() || "users.json",
+            token: (document.getElementById("ghToken").value || "").trim()
+        };
+        localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+        const st = document.getElementById("ghStatus");
+        st.style.color = "#2f855a";
+        st.textContent = "GitHub settings saved locally.";
+    }
+
+    function buildUsersPayload() {
+        const users = getUsersList();
+        const records = {};
+        users.forEach(u => {
+            const norm = u.trim().toUpperCase();
+            records[norm] = {
+                password: localStorage.getItem("weaving_pwd_" + norm) || "",
+                logo: localStorage.getItem("weaving_logo_" + norm) || "",
+                defaultPage: localStorage.getItem("weaving_default_page_" + norm) || "DRAFT",
+                permissions: getPermissions(norm)
+            };
+        });
+        return { users, records, updatedAt: new Date().toISOString() };
+    }
+
+    function applyUsersPayload(data) {
+        if (!data || !Array.isArray(data.users)) return;
+        saveUsersList(data.users);
+        if (data.records && typeof data.records === "object") {
+            Object.keys(data.records).forEach(u => {
+                const norm = String(u || "").trim().toUpperCase();
+                const rec = data.records[u] || {};
+                if (rec.password !== undefined && rec.password !== "") {
+                    localStorage.setItem("weaving_pwd_" + norm, rec.password);
+                }
+                if (rec.logo !== undefined) {
+                    if (rec.logo) localStorage.setItem("weaving_logo_" + norm, rec.logo);
+                    else localStorage.removeItem("weaving_logo_" + norm);
+                }
+                if (rec.defaultPage) {
+                    localStorage.setItem("weaving_default_page_" + norm, rec.defaultPage);
+                }
+                if (rec.permissions && typeof rec.permissions === "object") {
+                    setPermissions(norm, rec.permissions);
+                }
+            });
+        }
+        populateEditSelect();
+    }
+
+    async function pushUsersToGitHub() {
+        const st = document.getElementById("ghStatus");
+        const owner = (document.getElementById("ghOwner").value || "").trim();
+        const repo = (document.getElementById("ghRepo").value || "").trim();
+        const branch = (document.getElementById("ghBranch").value || "main").trim() || "main";
+        const path = (document.getElementById("ghFilePath").value || "users.json").trim() || "users.json";
+        const token = (document.getElementById("ghToken").value || "").trim();
+
+        if (!owner || !repo || !token) {
+            st.style.color = "#c53030";
+            st.textContent = "Enter GitHub Owner, Repository Name, and Personal Access Token.";
+            return;
+        }
+        saveGitHubConfig();
+        st.style.color = "#2b6cb0";
+        st.textContent = "Pushing users.json to GitHub...";
+
+        try {
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+            const headers = {
+                "Authorization": `Bearer ${token}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+            };
+
+            let sha = null;
+            const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+            if (getRes.ok) {
+                const existing = await getRes.json();
+                sha = existing.sha || null;
+            }
+
+            const payloadJson = JSON.stringify(buildUsersPayload(), null, 2);
+            const encodedContent = btoa(unescape(encodeURIComponent(payloadJson)));
+            const body = {
+                message: `Update ${path} (${new Date().toISOString()})`,
+                content: encodedContent,
+                branch
+            };
+            if (sha) body.sha = sha;
+
+            const putRes = await fetch(apiUrl, {
+                method: "PUT",
+                headers,
+                body: JSON.stringify(body)
+            });
+
+            if (!putRes.ok) {
+                const errText = await putRes.text();
+                throw new Error(`GitHub API ${putRes.status}: ${errText}`);
+            }
+
+            st.style.color = "#2f855a";
+            st.textContent = `Successfully pushed ${path} to ${owner}/${repo} (${branch}).`;
+        } catch (err) {
+            st.style.color = "#c53030";
+            st.textContent = "Push failed: " + (err.message || err);
+        }
+    }
+
+    async function pullUsersFromGitHub() {
+        const st = document.getElementById("ghStatus");
+        const owner = (document.getElementById("ghOwner").value || "").trim();
+        const repo = (document.getElementById("ghRepo").value || "").trim();
+        const branch = (document.getElementById("ghBranch").value || "main").trim() || "main";
+        const path = (document.getElementById("ghFilePath").value || "users.json").trim() || "users.json";
+        const token = (document.getElementById("ghToken").value || "").trim();
+
+        if (!owner || !repo) {
+            st.style.color = "#c53030";
+            st.textContent = "Enter GitHub Owner and Repository Name.";
+            return;
+        }
+        saveGitHubConfig();
+        st.style.color = "#2b6cb0";
+        st.textContent = "Pulling users.json from GitHub...";
+
+        try {
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(branch)}`;
+            const headers = { "Accept": "application/vnd.github+json" };
+            if (token) headers["Authorization"] = `Bearer ${token}`;
+
+            const res = await fetch(apiUrl, { headers });
+            if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+            const data = await res.json();
+            const decoded = decodeURIComponent(escape(atob((data.content || "").replace(/\n/g, ""))));
+            applyUsersPayload(JSON.parse(decoded));
+
+            st.style.color = "#2f855a";
+            st.textContent = `Pulled ${path} from ${owner}/${repo} (${branch}).`;
+        } catch (err) {
+            st.style.color = "#c53030";
+            st.textContent = "Pull failed: " + (err.message || err);
+        }
+    }
+
+    function downloadUsersJson() {
+        const jsonStr = JSON.stringify(buildUsersPayload(), null, 2);
+        const blob = new Blob([jsonStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "users.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    loadGitHubConfig();
+</script>
 </body>
 </html>
