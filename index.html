@@ -1836,6 +1836,21 @@
                         <input type="text" id="adminNewUserLogoInput" placeholder="https://..." autocomplete="off">
                     </div>
                 </div>
+                <div style="margin-top:8px; margin-bottom:10px;">
+                    <label style="display:block; font-size:12px; font-weight:800; color:#1a365d; margin-bottom:6px;">Option / Edit Allocation</label>
+                    <div class="perm-grid">
+                        <label class="perm-item"><input type="checkbox" id="c_perm_calculation" checked><span>CALCULATION</span></label>
+                        <label class="perm-item"><input type="checkbox" id="c_perm_draft_to_design" checked><span>DRAFT TO DESIGN</span></label>
+                        <label class="perm-item"><input type="checkbox" id="c_perm_design_to_draft" checked><span>DESIGN TO DRAFT</span></label>
+                        <label class="perm-item"><input type="checkbox" id="c_perm_peg_plan_view" checked><span>PEG PLAN VIEW</span></label>
+                        <label class="perm-item"><input type="checkbox" id="c_perm_draft_plan_view" checked><span>DRAFT PLAN VIEW</span></label>
+                        <label class="perm-item"><input type="checkbox" id="c_perm_fabric_view" checked><span>FABIC VIEW</span></label>
+                        <label class="perm-item"><input type="checkbox" id="c_perm_gsm_glm_page" checked><span>GLM / GSM PAGE</span></label>
+                        <label class="perm-item"><input type="checkbox" id="c_perm_formula_print_page" checked><span>FORMULA PRINT PAGE</span></label>
+                        <label class="perm-item"><input type="checkbox" id="c_perm_frames_extend" checked><span>FRAMES EXTEND</span></label>
+                        <label class="perm-item"><input type="checkbox" id="c_perm_save_open_json" checked><span>SAVE / OPEN FILE (.JSON)</span></label>
+                    </div>
+                </div>
                 <button type="button" onclick="addNewUserAccount()" style="background:#2f855a; padding:8px 18px; font-size:12.5px;">Create New User</button>
             </div>
 
@@ -1873,6 +1888,9 @@
                         <label class="perm-item"><input type="checkbox" id="perm_draft_plan_view" checked><span>DRAFT PLAN VIEW</span></label>
                         <label class="perm-item"><input type="checkbox" id="perm_fabric_view" checked><span>FABIC VIEW</span></label>
                         <label class="perm-item"><input type="checkbox" id="perm_gsm_glm_page" checked><span>GLM / GSM PAGE</span></label>
+                        <label class="perm-item"><input type="checkbox" id="perm_formula_print_page" checked><span>FORMULA PRINT PAGE</span></label>
+                        <label class="perm-item"><input type="checkbox" id="perm_frames_extend" checked><span>FRAMES EXTEND</span></label>
+                        <label class="perm-item"><input type="checkbox" id="perm_save_open_json" checked><span>SAVE / OPEN FILE (.JSON)</span></label>
                     </div>
                 </div>
 
@@ -2734,7 +2752,10 @@
             "peg_plan_view",
             "draft_plan_view",
             "fabric_view",
-            "gsm_glm_page"
+            "gsm_glm_page",
+            "formula_print_page",
+            "frames_extend",
+            "save_open_json"
         ];
 
         function defaultPermissionsForUser(userId) {
@@ -2757,7 +2778,10 @@
                 peg_plan_view: true,
                 draft_plan_view: true,
                 fabric_view: true,
-                gsm_glm_page: true
+                gsm_glm_page: true,
+                formula_print_page: true,
+                frames_extend: true,
+                save_open_json: true
             };
         }
 
@@ -2936,10 +2960,30 @@
             } else if (!isAdmin && !canGsm) {
                 applyAppModuleScreen("weavingDrafting");
             }
+
+            const canFormulaPrint = isAdmin || (perms.formula_print_page !== false);
+            const guideBtn = document.getElementById("btn-toggle-guide");
+            const guidePrintBtn = document.getElementById("btn-print-guide-inner");
+            if (guideBtn) guideBtn.style.display = canFormulaPrint ? "inline-block" : "none";
+            if (guidePrintBtn) guidePrintBtn.style.display = canFormulaPrint ? "inline-block" : "none";
+            if (edgePdfBtn) edgePdfBtn.style.display = canFormulaPrint ? "flex" : "none";
+
+            const canFramesExtend = isAdmin || (perms.frames_extend !== false);
+            const expandBar = document.getElementById("shaftExpandBar");
+            const origPegTbl = document.getElementById("originalPegTable");
+            const origPegWrap = origPegTbl ? origPegTbl.closest("div[style*='flex:1']") : null;
+            if (expandBar) expandBar.style.display = canFramesExtend ? "flex" : "none";
+            if (origPegWrap) origPegWrap.style.display = canFramesExtend ? "block" : "none";
+
+            const canSaveOpenJson = isAdmin || (perms.save_open_json !== false);
+            ["gsmSavePcBtn", "gsmOpenPcBtn", "draftSavePcBtn", "draftOpenPcBtn"].forEach(id => {
+                const b = document.getElementById(id);
+                if (b) b.style.display = canSaveOpenJson ? "inline-block" : "none";
+            });
         }
 
         function openAdminUserModal() {
-            if (currentLoggedInUser !== ADMIN_USER_ID) return;
+            if ((currentLoggedInUser || "").trim().toUpperCase() !== ADMIN_USER_ID) return;
             const modal = document.getElementById("adminUserModalOverlay");
             if (!modal) return;
             const sel = document.getElementById("adminTargetUserSelect");
@@ -3111,7 +3155,12 @@
             if (logoUrl) {
                 setUserLogoUrl(newId, logoUrl);
             }
-            setUserPermissions(newId, defaultPermissionsForUser(newId));
+            const newPerms = {};
+            ALL_PERM_KEYS.forEach(k => {
+                const cb = document.getElementById("c_perm_" + k);
+                newPerms[k] = cb ? !!cb.checked : true;
+            });
+            setUserPermissions(newId, newPerms);
             refreshLoginDropdownOptions(newId);
 
             const sel = document.getElementById("adminTargetUserSelect");
@@ -6172,7 +6221,7 @@ function val(id) {
         const el = document.getElementById(id);
         values[id] = el ? el.value : '0';
       });
-      return { app: 'VSK_GSM_GLM_CALCULATOR', version: 'v9', savedAt: new Date().toISOString(), values };
+      return { app: 'MOHANRAJ_GSM_GLM_CALCULATOR', version: 'v9', savedAt: new Date().toISOString(), values };
     }
 
     function applyGsmData(data) {
@@ -6202,7 +6251,7 @@ function val(id) {
         if (el) fields[id] = el.value;
       });
       return {
-        app: 'VSK_WEAVING_DRAFT',
+        app: 'MOHANRAJ_WEAVING_DRAFT',
         version: 'v9',
         savedAt: new Date().toISOString(),
         rowsCount,
