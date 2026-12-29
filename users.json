@@ -1,10 +1,28 @@
 {
   "users": [
+    "YARNS",
     "MOHAN",
     "GMP WEAVING",
     "MOHANRAJ S"
   ],
   "records": {
+    "YARNS": {
+      "password": "123",
+      "logo": "https://cdn-icons-png.flaticon.com/512/1230/1230600.png",
+      "defaultPage": "GSM",
+      "permissions": {
+        "calculation": false,
+        "draft_to_design": false,
+        "design_to_draft": false,
+        "peg_plan_view": false,
+        "draft_plan_view": false,
+        "fabric_view": false,
+        "gsm_glm_page": true,
+        "formula_print_page": false,
+        "frames_extend": false,
+        "save_open_json": false
+      }
+    },
     "MOHAN": {
       "password": "123",
       "logo": "https://images.scalebranding.com/m-h-monogram-logo-black-chevron-01M666KA1NF02K8FW7VDEWJFFQ-thumbnail.png",
@@ -57,5 +75,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-29T03:09:37.339Z"
+  "updatedAt": "2026-12-29T12:18:08.291Z"
 }
