@@ -31,13 +31,26 @@
     button.green { background: #2f855a; }
     button.red { background: #c53030; }
     .msg { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #2f855a; min-height: 20px; text-align: center; }
+  
+    @media (max-width: 600px) {
+      body { padding: 8px !important; }
+      .wrap { padding: 14px 12px !important; border-radius: 10px !important; }
+      .hdr { padding: 12px !important; }
+      .hdr h1 { font-size: 14px !important; }
+      .tabs { flex-direction: column !important; gap: 8px !important; }
+      .tab-btn { width: 100% !important; padding: 11px !important; }
+      .perms { grid-template-columns: 1fr !important; }
+      input, select { font-size: 16px !important; }
+      button { width: 100% !important; min-height: 42px !important; }
+    }
+
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hdr">
       <h1>USER CREATION &amp; OPTION ALLOCATIONS</h1>
-      <a href="./index.html" style="color:#90cdf4; font-weight:800; text-decoration:none; font-size:12.5px;">BACK TO APP</a>
+      <a id="backToAppLink" href="./index_peg_draft_updated_v18.html" style="color:#90cdf4; font-weight:800; text-decoration:none; font-size:12.5px;">BACK TO APP</a>
     </div>
 
     <div class="tabs">
@@ -61,7 +74,16 @@
             <option value="GSM">GSM &amp; GLM PAGE</option>
           </select>
         </div>
-        <div></div>
+        <div><label for="newUserPalette">DEFAULT COLOUR PALETTE</label>
+          <select id="newUserPalette">
+            <option value="NAVY" selected>NAVY (DEFAULT)</option>
+            <option value="TEAL">TEAL</option>
+            <option value="FOREST">FOREST</option>
+            <option value="ROYAL">ROYAL</option>
+            <option value="CRIMSON">CRIMSON</option>
+            <option value="SLATE">SLATE</option>
+          </select>
+        </div>
       </div>
       <label>OPTIONS ALLOCATIONS</label>
       <div class="perms" id="newUserPerms">
@@ -91,6 +113,16 @@
           <select id="editUserDefaultPage">
             <option value="DRAFT">DRAFT PAGE</option>
             <option value="GSM">GSM &amp; GLM PAGE</option>
+          </select>
+        </div>
+        <div><label for="editUserPalette">COLOUR PALETTE</label>
+          <select id="editUserPalette">
+            <option value="NAVY">NAVY (DEFAULT)</option>
+            <option value="TEAL">TEAL</option>
+            <option value="FOREST">FOREST</option>
+            <option value="ROYAL">ROYAL</option>
+            <option value="CRIMSON">CRIMSON</option>
+            <option value="SLATE">SLATE</option>
           </select>
         </div>
       </div>
@@ -158,12 +190,18 @@
         eBtn.classList.remove("active");
       }
     }
+    function orderUsers(list) {
+      const middle = [];
+      (Array.isArray(list) ? list : []).forEach(u => {
+        const n = String(u || "").trim().toUpperCase();
+        if (n && n !== "GMP WEAVING" && n !== "MOHANRAJ S" && !middle.includes(n)) middle.push(n);
+      });
+      return ["GMP WEAVING", ...middle, "MOHANRAJ S"];
+    }
     function getUsers() {
       try {
         const list = JSON.parse(localStorage.getItem("weaving_users_list") || '["GMP WEAVING","MOHANRAJ S"]');
-        if (!list.includes("GMP WEAVING")) list.unshift("GMP WEAVING");
-        if (!list.includes("MOHANRAJ S")) list.push("MOHANRAJ S");
-        return list;
+        return orderUsers(list);
       } catch (e) { return ["GMP WEAVING","MOHANRAJ S"]; }
     }
     function refreshUsers(selected) {
@@ -177,7 +215,7 @@
       const u = document.getElementById("editUserSelect").value;
       document.getElementById("editUserLogo").value = localStorage.getItem("weaving_logo_" + u) || "";
       document.getElementById("editUserPwd").value = "";
-      document.getElementById("editUserDefaultPage").value = localStorage.getItem("weaving_default_page_" + u) || (u === "GMP WEAVING" ? "GSM" : "DRAFT");
+      document.getElementById("editUserDefaultPage").value = localStorage.getItem("weaving_default_page_" + u) || (u === "GMP WEAVING" ? "GSM" : "DRAFT"); if (document.getElementById("editUserPalette")) document.getElementById("editUserPalette").value = localStorage.getItem("weaving_palette_" + u) || "NAVY";
       let perms = {};
       try { perms = JSON.parse(localStorage.getItem("weaving_perms_" + u) || "{}"); } catch (e) {}
       document.querySelectorAll("#editUserPerms input[type='checkbox']").forEach(cb => {
@@ -192,12 +230,11 @@
       const defPage = document.getElementById("newUserDefaultPage").value || "DRAFT";
       const msg = document.getElementById("statusMsg");
       if (!u || !p) { msg.style.color = "#c53030"; msg.textContent = "USER NAME AND PASSWORD ARE REQUIRED"; return; }
-      const users = getUsers();
-      if (!users.includes(u)) users.unshift(u);
+      const users = orderUsers([...getUsers(), u]);
       localStorage.setItem("weaving_users_list", JSON.stringify(users));
       localStorage.setItem("weaving_pwd_" + u, p);
       if (logo) localStorage.setItem("weaving_logo_" + u, logo);
-      localStorage.setItem("weaving_default_page_" + u, defPage);
+      localStorage.setItem("weaving_default_page_" + u, defPage); if (document.getElementById("editUserPalette")) localStorage.setItem("weaving_palette_" + u, document.getElementById("editUserPalette").value || "NAVY"); const palC = (document.getElementById("newUserPalette") && document.getElementById("newUserPalette").value) || "NAVY"; localStorage.setItem("weaving_palette_" + u, palC);
       const perms = {};
       document.querySelectorAll("#newUserPerms input[type='checkbox']").forEach(cb => { perms[cb.getAttribute("data-k")] = !!cb.checked; });
       localStorage.setItem("weaving_perms_" + u, JSON.stringify(perms));
