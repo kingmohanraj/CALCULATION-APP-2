@@ -17,9 +17,9 @@
         "draft_plan_view": true,
         "fabric_view": true,
         "gsm_glm_page": true,
-        "formula_print_page": false ,
+        "formula_print_page": false,
         "frames_extend": false,
-        "save_open_json": false
+        "save_open_json": true
       }
     },
     "GMP WEAVING": {
@@ -57,5 +57,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T12:21:13.030Z"
+  "updatedAt": "2026-12-29T03:09:19.605Z"
 }
