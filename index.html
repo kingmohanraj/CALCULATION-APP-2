@@ -1779,6 +1779,158 @@
   }
 </style>
 
+
+<style id="v18MobileOptimizationStyle">
+  /* Touch & Mobile Viewport Optimization */
+  html, body {
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
+  @media screen and (max-width: 768px) {
+    body {
+      margin: 6px !important;
+      padding-bottom: 24px !important;
+    }
+
+    /* Compact sticky-friendly branding header */
+    .branding-header {
+      padding: 10px 10px !important;
+      gap: 8px !important;
+      margin-bottom: 10px !important;
+    }
+    .logo-box {
+      width: 42px !important;
+      height: 42px !important;
+    }
+    .branding-title h1 {
+      font-size: 13px !important;
+      line-height: 1.2 !important;
+    }
+    #mainAppHeaderSubtitle {
+      font-size: 9px !important;
+      margin-top: 2px !important;
+      letter-spacing: 0.6px !important;
+    }
+    .header-right-icons-row,
+    .top-icon-actions {
+      gap: 8px !important;
+    }
+    .icon-only-btn svg {
+      width: 19px !important;
+      height: 19px !important;
+    }
+    .icon-only-btn span {
+      font-size: 7px !important;
+    }
+
+    /* Touch-friendly controls & prevent iOS zoom on focus */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    button {
+      min-height: 40px;
+      padding: 9px 14px !important;
+      font-size: 12px !important;
+    }
+
+    /* Control panel & calculation cards */
+    .control-panel, .grid-container, .fabric-section, .calc-box {
+      padding: 10px !important;
+      margin-bottom: 12px !important;
+    }
+    .calc-box-title, .section-header {
+      font-size: 13px !important;
+    }
+    .calc-results-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+    }
+    .calc-card {
+      padding: 8px 6px !important;
+    }
+    .calc-card-value {
+      font-size: 14px !important;
+    }
+
+    /* Smooth horizontal scrolling on grids/tables */
+    .table-wrap, .converter-mini-wrap {
+      -webkit-overflow-scrolling: touch;
+      max-height: 62vh !important;
+      padding: 4px !important;
+    }
+
+    /* Stack top grids cleanly */
+    .top-grids {
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+    .grid-col-80, .grid-col-20 {
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+
+    /* GSM / GLM Module Mobile Layout */
+    #gsmCalcModuleWrap .toolbar-box {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 6px !important;
+      padding: 8px !important;
+      width: 100% !important;
+    }
+    #gsmCalcModuleWrap .toolbar-box button {
+      width: 100% !important;
+      padding: 9px 6px !important;
+      font-size: 11px !important;
+    }
+    #gsmCalcModuleWrap table {
+      min-width: 100% !important;
+    }
+    #gsmCalcModuleWrap th,
+    #gsmCalcModuleWrap td {
+      padding: 6px 4px !important;
+      font-size: 11.5px !important;
+    }
+    #gsmCalcModuleWrap input[type="number"],
+    #gsmCalcModuleWrap .out-box {
+      font-size: 13px !important;
+      padding: 5px 6px !important;
+      min-height: 32px !important;
+    }
+    #gsmCalcModuleWrap .bottom-summary-card {
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+      padding: 10px !important;
+    }
+    #gsmCalcModuleWrap .summary-item {
+      width: 100% !important;
+    }
+    #gsmCalcModuleWrap .summary-item label {
+      font-size: 12px !important;
+    }
+    #gsmCalcModuleWrap .summary-box {
+      width: 130px !important;
+      font-size: 15px !important;
+    }
+
+    /* Modals fit nicely on narrow screens */
+    .login-card, .admin-modal-card, .palette-card, .logout-confirm-card {
+      width: 96% !important;
+      max-width: 96% !important;
+      padding: 18px 14px !important;
+    }
+    .perm-grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    /* Keep floating formula PDF button compact on mobile */
+    #rightEdgeFormulasPdfBtn {
+      bottom: 14px !important;
+      padding: 8px 6px !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 
@@ -1790,7 +1942,8 @@
             <div class="login-field">
                 <label for="loginUsername">User ID</label>
                 <select id="loginUsername" name="loginUsername" autocomplete="off" onchange="handleUserIdChange()" onkeydown="if(event.key==='Enter') handleLogin()" style="width:100%; padding:10px 12px; border:1px solid #cbd5e0; border-radius:8px; font-size:14px; font-weight:700; box-sizing:border-box; color:#1a202c; background:#f8fafc; cursor:pointer; pointer-events:auto; position:relative; z-index:10001;">
-                    <option value="GMP WEAVING" selected>GMP WEAVING</option>
+                    <option value="" selected>SELECT USER</option>
+                    <option value="GMP WEAVING">GMP WEAVING</option>
                     <option value="MOHANRAJ S">MOHANRAJ S</option>
                 </select>
             </div>
@@ -1936,7 +2089,7 @@
             <span id="appModuleSwitchLabel" style="font-size:8px; font-weight:700; letter-spacing:0.4px; line-height:1; text-transform:uppercase; color:#ffffff;">GSM / GLM</span>
         </button>
         <div class="top-icon-actions" style="display:inline-flex; align-items:center; gap:14px; flex-shrink:0;">
-            <button type="button" id="adminUsersIconBtn" class="icon-only-btn" onclick="if(currentLoggedInUser === ADMIN_USER_ID) { window.location.href = './user_management.html'; } else { openAdminUserModal(); }" title="User & Access Settings" aria-label="User & Access Settings" style="display:none; background:transparent !important; border:none !important; box-shadow:none !important; padding:2px 6px; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#ffffff; cursor:pointer;">
+            <button type="button" id="adminUsersIconBtn" class="icon-only-btn" onclick="if(currentLoggedInUser === ADMIN_USER_ID) { try { sessionStorage.setItem('weaving_active_user', currentLoggedInUser); localStorage.setItem('weaving_active_user', currentLoggedInUser); } catch(e){} window.location.href = './user_management_v18.html?app=index_peg_draft_updated_v18.html'; } else { openAdminUserModal(); }" title="User & Access Settings" aria-label="User & Access Settings" style="display:none; background:transparent !important; border:none !important; box-shadow:none !important; padding:2px 6px; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#ffffff; cursor:pointer;">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; display:block;">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
                     <circle cx="9" cy="7" r="4"></circle>
@@ -1944,6 +2097,16 @@
                     <line x1="16" y1="11" x2="22" y2="11"></line>
                 </svg>
                 <span style="font-size:8px; font-weight:700; letter-spacing:0.4px; line-height:1; text-transform:uppercase; color:#ffffff;">USERS</span>
+            </button>
+            <button type="button" id="colorPaletteIconBtn" class="icon-only-btn" onclick="openPaletteModal()" title="Theme Color Palette" aria-label="Theme Color Palette" style="background:transparent !important; border:none !important; box-shadow:none !important; padding:2px 6px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#ffffff; cursor:pointer;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; display:block;">
+                    <circle cx="13.5" cy="6.5" r=".5" fill="#ffffff"></circle>
+                    <circle cx="17.5" cy="10.5" r=".5" fill="#ffffff"></circle>
+                    <circle cx="8.5" cy="7.5" r=".5" fill="#ffffff"></circle>
+                    <circle cx="6.5" cy="12.5" r=".5" fill="#ffffff"></circle>
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                </svg>
+                <span style="font-size:8px; font-weight:700; letter-spacing:0.4px; line-height:1; text-transform:uppercase; color:#ffffff;">THEME</span>
             </button>
             <button type="button" class="icon-only-btn" onclick="openPasswordModal()" title="Change Password" aria-label="Change Password" style="background:transparent !important; border:none !important; box-shadow:none !important; padding:2px 6px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#ffffff; cursor:pointer;">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px; display:block;">
@@ -2675,7 +2838,7 @@
         const GMP_LOGO_URL = "./gmp-logo.png";
         const GMP_WHITE_SHADOW = "drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 6px #ffffff) drop-shadow(0 2px 8px rgba(255, 255, 255, 0.95))";
         const DEFAULT_WHITE_SHADOW = "drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)) drop-shadow(0 2px 6px rgba(255, 255, 255, 0.85))";
-        let currentLoggedInUser = "";
+        let currentLoggedInUser = ""; try { sessionStorage.removeItem("weaving_active_user"); localStorage.removeItem("weaving_active_user"); } catch(e){}
 
         function applyAccountBranding(username) {
             const normalized = (username || "").trim().toUpperCase();
@@ -2709,22 +2872,34 @@
             const pInput = (document.getElementById("loginPassword").value || "").trim();
             const errEl = document.getElementById("loginErrorMsg");
 
+            if (!uInput) {
+                if (errEl) { errEl.innerText = "Please Select a User"; errEl.style.display = "block"; }
+                return;
+            }
             const expectedPwd = getAccountPassword(uInput);
-            if (uInput !== "" && expectedPwd !== "" && pInput === expectedPwd) {
+            if (expectedPwd !== "" && pInput === expectedPwd) {
                 currentLoggedInUser = uInput;
                 if (errEl) errEl.style.display = "none";
                 const savedDefPage = (localStorage.getItem("weaving_default_page_" + uInput) || "").toUpperCase();
                 const userPermsLogin = getUserPermissions(uInput);
-                if (savedDefPage === "GSM" || (uInput === "GMP WEAVING" && !savedDefPage)) {
+                const isGsmOnlyUser = (uInput !== ADMIN_USER_ID) && !!userPermsLogin.gsm_glm_page &&
+                    !userPermsLogin.calculation && !userPermsLogin.design_to_draft &&
+                    !userPermsLogin.draft_to_design && !userPermsLogin.peg_plan_view &&
+                    !userPermsLogin.draft_plan_view && !userPermsLogin.fabric_view;
+                if (isGsmOnlyUser || savedDefPage === "GSM" || (uInput === "GMP WEAVING" && !savedDefPage)) {
                     applyAppModuleScreen("gsmCalculator");
                 } else if (savedDefPage === "DRAFT") {
                     applyAppModuleScreen("weavingDrafting");
-                } else if (userPermsLogin.gsm_glm_page && !userPermsLogin.calculation && !userPermsLogin.design_to_draft && !userPermsLogin.draft_to_design) {
-                    applyAppModuleScreen("gsmCalculator");
                 } else {
                     applyAppModuleScreen("weavingDrafting");
                 }
+                // Persist active session so navigating to user_management.html and back does NOT log out
+                try {
+                    sessionStorage.setItem("weaving_active_user", currentLoggedInUser);
+                    localStorage.setItem("weaving_active_user", currentLoggedInUser);
+                } catch (e) {}
                 applyAccountBranding(currentLoggedInUser);
+                applyPaletteForUser(currentLoggedInUser);
                 applyFeaturePermissionsForUser(currentLoggedInUser);
                 const overlay = document.getElementById("loginOverlay");
                 if (overlay) overlay.style.display = "none";
@@ -2785,6 +2960,17 @@
             };
         }
 
+        function orderUsersRegistry(list) {
+            const middle = [];
+            (Array.isArray(list) ? list : []).forEach(u => {
+                const n = String(u || "").trim().toUpperCase();
+                if (n && n !== "GMP WEAVING" && n !== "MOHANRAJ S" && !middle.includes(n)) {
+                    middle.push(n);
+                }
+            });
+            return ["GMP WEAVING", ...middle, "MOHANRAJ S"];
+        }
+
         function getUsersRegistry() {
             const defaults = ["GMP WEAVING", "MOHANRAJ S"];
             try {
@@ -2792,14 +2978,7 @@
                 if (!raw) return defaults;
                 const parsed = JSON.parse(raw);
                 if (!Array.isArray(parsed) || parsed.length === 0) return defaults;
-                const cleaned = [];
-                parsed.forEach(u => {
-                    const n = String(u || "").trim().toUpperCase();
-                    if (n && !cleaned.includes(n)) cleaned.push(n);
-                });
-                if (!cleaned.includes("GMP WEAVING")) cleaned.unshift("GMP WEAVING");
-                if (!cleaned.includes("MOHANRAJ S")) cleaned.push("MOHANRAJ S");
-                return cleaned;
+                return orderUsersRegistry(parsed);
             } catch (e) {
                 return defaults;
             }
@@ -2861,15 +3040,13 @@
         function refreshLoginDropdownOptions(selectedValue = null) {
             const sel = document.getElementById("loginUsername");
             if (!sel) return;
-            const users = getUsersRegistry();
-            const currentVal = selectedValue || sel.value || "GMP WEAVING";
-            sel.innerHTML = users.map(u => `<option value="${u}">${u}</option>`).join("");
-            if (users.includes(currentVal)) {
-                sel.value = currentVal;
-            } else if (users.includes("GMP WEAVING")) {
-                sel.value = "GMP WEAVING";
-            } else if (users.length > 0) {
-                sel.value = users[0];
+            const users = orderUsersRegistry(getUsersRegistry());
+            const prevVal = selectedValue !== null ? selectedValue : (sel.value || "");
+            sel.innerHTML = `<option value="">SELECT USER</option>` + users.map(u => `<option value="${u}">${u}</option>`).join("");
+            if (prevVal && users.includes(prevVal)) {
+                sel.value = prevVal;
+            } else {
+                sel.value = "";
             }
         }
 
@@ -2936,6 +3113,13 @@
                 pegSec.style.display = (isAdmin || perms.peg_plan_view) ? "block" : "none";
             }
 
+            // Design Pattern box (#designTable column) ONLY shown when peg_plan_view, design_to_draft, or draft_to_design is allowed
+            const designCol = document.querySelector("#weavingDraftingModuleWrap .grid-col-80");
+            const canShowDesignPattern = isAdmin || !!(perms.peg_plan_view || perms.design_to_draft || perms.draft_to_design);
+            if (designCol) {
+                designCol.style.display = canShowDesignPattern ? "block" : "none";
+            }
+
             const draftSec = document.getElementById("draftBoardSection");
             if (draftSec) {
                 draftSec.style.display = (isAdmin || perms.draft_plan_view) ? "block" : "none";
@@ -2950,13 +3134,14 @@
             const canGsm = isAdmin || (perms.gsm_glm_page !== false);
             const hasAnyDraftPerm = isAdmin || !!(perms.calculation || perms.draft_to_design || perms.design_to_draft || perms.peg_plan_view || perms.draft_plan_view || perms.fabric_view);
 
+            const isGsmOnly = !isAdmin && canGsm && !perms.calculation && !perms.draft_to_design && !perms.design_to_draft && !perms.peg_plan_view && !perms.draft_plan_view && !perms.fabric_view;
+
             if (switchBtn) {
-                switchBtn.style.display = (canGsm && hasAnyDraftPerm) ? "inline-flex" : "none";
+                switchBtn.style.display = (canGsm && hasAnyDraftPerm && !isGsmOnly) ? "inline-flex" : "none";
             }
 
-            if (!isAdmin && canGsm && !hasAnyDraftPerm) {
+            if (isGsmOnly) {
                 applyAppModuleScreen("gsmCalculator");
-                if (cBox) cBox.style.display = "none";
             } else if (!isAdmin && !canGsm) {
                 applyAppModuleScreen("weavingDrafting");
             }
@@ -3146,10 +3331,7 @@
                 return;
             }
 
-            const users = getUsersRegistry();
-            if (!users.includes(newId)) {
-                users.unshift(newId);
-            }
+            const users = orderUsersRegistry([...getUsersRegistry(), newId]);
             saveUsersRegistry(users);
             setAccountPassword(newId, newPwd);
             if (logoUrl) {
@@ -3841,8 +4023,8 @@
             if (overlay) overlay.style.display = "flex";
             const uSel = document.getElementById("loginUsername");
             if (uSel) {
-                uSel.value = "GMP WEAVING";
-                applyAccountBranding("GMP WEAVING");
+                uSel.value = "";
+                applyAccountBranding("");
             }
             clearAllInputsAndState();
             createDesignGrid();
@@ -5449,8 +5631,8 @@
             refreshLoginDropdownOptions();
             const uSel = document.getElementById("loginUsername");
             if (uSel) {
-                uSel.value = "GMP WEAVING";
-                applyAccountBranding("GMP WEAVING");
+                uSel.value = "";
+                applyAccountBranding("");
             }
             const modal = document.getElementById("passwordModalOverlay");
             if (modal) modal.style.display = "none";
@@ -6397,6 +6579,132 @@ function val(id) {
       document.addEventListener('DOMContentLoaded', mountBars);
     } else {
       mountBars();
+    }
+  })();
+</script>
+
+
+<style id="v16PaletteStyle">
+  :root {
+    --theme-primary: #1a365d;
+    --theme-accent: #2b6cb0;
+    --theme-soft: #90cdf4;
+  }
+  .branding-header { background-color: var(--theme-primary) !important; }
+  .login-btn { background-color: var(--theme-primary) !important; }
+  .login-btn:hover { background-color: var(--theme-accent) !important; }
+  #gsmCalcModuleWrap .card-header,
+  #gsmCalcModuleWrap .toolbar-box,
+  #gsmCalcModuleWrap .guide-header {
+    background: var(--theme-primary) !important;
+    border-color: var(--theme-primary) !important;
+  }
+  #paletteModalOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 10005;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .palette-card {
+    background: #ffffff;
+    color: #1a202c;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    border: 1px solid #cbd5e0;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .palette-swatch {
+    border: 2px solid #cbd5e0;
+    border-radius: 10px;
+    padding: 12px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    cursor: pointer;
+  }
+</style>
+<div id="paletteModalOverlay">
+  <div class="palette-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <h3 style="margin:0;font-size:15px;color:#1a365d;">Select Color Palette</h3>
+      <button type="button" onclick="closePaletteModal()" style="background:transparent;color:#4a5568;font-size:18px;padding:2px 8px;box-shadow:none;">✕</button>
+    </div>
+    <div class="palette-grid">
+      <button type="button" class="palette-swatch" style="background:#1a365d;" onclick="selectUserPalette('NAVY')">NAVY</button>
+      <button type="button" class="palette-swatch" style="background:#0f766e;" onclick="selectUserPalette('TEAL')">TEAL</button>
+      <button type="button" class="palette-swatch" style="background:#2f855a;" onclick="selectUserPalette('FOREST')">FOREST</button>
+      <button type="button" class="palette-swatch" style="background:#553c9a;" onclick="selectUserPalette('ROYAL')">ROYAL</button>
+      <button type="button" class="palette-swatch" style="background:#9b2c2c;" onclick="selectUserPalette('CRIMSON')">CRIMSON</button>
+      <button type="button" class="palette-swatch" style="background:#2d3748;" onclick="selectUserPalette('SLATE')">SLATE</button>
+    </div>
+  </div>
+</div>
+<script id="v16PaletteAndSessionScript">
+  const PALETTES = {
+    NAVY:    { primary: "#1a365d", accent: "#2b6cb0", soft: "#90cdf4" },
+    TEAL:    { primary: "#0f766e", accent: "#0d9488", soft: "#99f6e4" },
+    FOREST:  { primary: "#22543d", accent: "#2f855a", soft: "#9ae6b4" },
+    ROYAL:   { primary: "#44337a", accent: "#6b46c1", soft: "#d6bcfa" },
+    CRIMSON: { primary: "#742a2a", accent: "#c53030", soft: "#feb2b2" },
+    SLATE:   { primary: "#2d3748", accent: "#4a5568", soft: "#cbd5e0" }
+  };
+  function applyPaletteForUser(username) {
+    const norm = (username || "").trim().toUpperCase();
+    let key = "NAVY";
+    try {
+      key = (localStorage.getItem("weaving_palette_" + norm) || "NAVY").toUpperCase();
+    } catch (e) {}
+    const pal = PALETTES[key] || PALETTES.NAVY;
+    document.documentElement.style.setProperty("--theme-primary", pal.primary);
+    document.documentElement.style.setProperty("--theme-accent", pal.accent);
+    document.documentElement.style.setProperty("--theme-soft", pal.soft);
+  }
+  function openPaletteModal() {
+    const el = document.getElementById("paletteModalOverlay");
+    if (el) el.style.display = "flex";
+  }
+  function closePaletteModal() {
+    const el = document.getElementById("paletteModalOverlay");
+    if (el) el.style.display = "none";
+  }
+  function selectUserPalette(key) {
+    const u = (currentLoggedInUser || (document.getElementById("loginUsername") && document.getElementById("loginUsername").value) || "GMP WEAVING").trim().toUpperCase();
+    try { localStorage.setItem("weaving_palette_" + u, key); } catch (e) {}
+    applyPaletteForUser(u);
+    closePaletteModal();
+  }
+  // Restore MOHANRAJ S session when returning from user_management.html
+  (function restoreAdminSessionOnReturn() {
+    let savedUser = "";
+    try {
+      savedUser = (sessionStorage.getItem("weaving_active_user") || localStorage.getItem("weaving_active_user") || "").trim().toUpperCase();
+    } catch (e) {}
+    if (savedUser === ADMIN_USER_ID) {
+      window.addEventListener("load", function() {
+        setTimeout(function() {
+          currentLoggedInUser = ADMIN_USER_ID;
+          const overlay = document.getElementById("loginOverlay");
+          if (overlay) overlay.style.display = "none";
+          applyAccountBranding(ADMIN_USER_ID);
+          applyPaletteForUser(ADMIN_USER_ID);
+          applyFeaturePermissionsForUser(ADMIN_USER_ID);
+          createDesignGrid();
+          updateFabricAndCalcs();
+        }, 50);
+      });
     }
   })();
 </script>
