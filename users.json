@@ -28,7 +28,7 @@
       "logo": "https://png.pngtree.com/png-clipart/20230330/original/pngtree-yarn-line-icon-png-image_9010001.png",
       "defaultPage": "GSM",
       "permissions": {
-        "calculation": true,
+        "calculation": false,
         "draft_to_design": false,
         "design_to_draft": false,
         "peg_plan_view": false,
@@ -75,5 +75,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T04:17:45.058Z"
+  "updatedAt": "2026-12-30T04:32:18.140Z"
 }
