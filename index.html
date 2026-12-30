@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" content="#1a365d">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Weaving App">
@@ -5968,6 +5969,9 @@
                         }
                     ]
                 };
+                const baseHref = new URL(".", window.location.href).href;
+                manifestData.start_url = baseHref;
+                manifestData.icons = manifestData.icons.map(ic => ({ ...ic, src: new URL(ic.src, baseHref).href }));
                 const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
                 const manifestUrl = URL.createObjectURL(blob);
                 const linkEl = document.createElement("link");
