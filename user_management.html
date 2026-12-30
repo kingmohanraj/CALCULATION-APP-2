@@ -4,6 +4,7 @@
   <link rel="icon" href="data:,">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>USER MANAGEMENT &amp; OPTION ALLOCATION</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -31,7 +32,6 @@
     button.green { background: #2f855a; }
     button.red { background: #c53030; }
     .msg { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #2f855a; min-height: 20px; text-align: center; }
-  
     @media (max-width: 600px) {
       body { padding: 8px !important; }
       .wrap { padding: 14px 12px !important; border-radius: 10px !important; }
@@ -43,7 +43,6 @@
       input, select { font-size: 16px !important; }
       button { width: 100% !important; min-height: 42px !important; }
     }
-
   </style>
 </head>
 <body>
@@ -144,7 +143,6 @@
       </div>
     </div>
 
-    
     <div id="ghSyncPanel" class="section" style="border-left: 4px solid #805ad5;">
       <h3 style="margin:0 0 10px 0; font-size:14px; color:#553c9a;">GITHUB AUTO-SYNC (SHARED FOR ALL USERS)</h3>
       <div class="row">
@@ -170,7 +168,6 @@
   </div>
 
   <script>
-    const KEYS = ["calculation","draft_to_design","design_to_draft","peg_plan_view","draft_plan_view","fabric_view","gsm_glm_page","formula_print_page","frames_extend","save_open_json"];
     function switchTab(tab) {
       const cPanel = document.getElementById("createPanel");
       const ePanel = document.getElementById("editPanel");
@@ -215,7 +212,8 @@
       const u = document.getElementById("editUserSelect").value;
       document.getElementById("editUserLogo").value = localStorage.getItem("weaving_logo_" + u) || "";
       document.getElementById("editUserPwd").value = "";
-      document.getElementById("editUserDefaultPage").value = localStorage.getItem("weaving_default_page_" + u) || (u === "GMP WEAVING" ? "GSM" : "DRAFT"); if (document.getElementById("editUserPalette")) document.getElementById("editUserPalette").value = localStorage.getItem("weaving_palette_" + u) || "NAVY";
+      document.getElementById("editUserDefaultPage").value = localStorage.getItem("weaving_default_page_" + u) || (u === "GMP WEAVING" ? "GSM" : "DRAFT");
+      if (document.getElementById("editUserPalette")) document.getElementById("editUserPalette").value = localStorage.getItem("weaving_palette_" + u) || "NAVY";
       let perms = {};
       try { perms = JSON.parse(localStorage.getItem("weaving_perms_" + u) || "{}"); } catch (e) {}
       document.querySelectorAll("#editUserPerms input[type='checkbox']").forEach(cb => {
@@ -228,13 +226,15 @@
       const p = (document.getElementById("newUserPwd").value || "").trim();
       const logo = (document.getElementById("newUserLogo").value || "").trim();
       const defPage = document.getElementById("newUserDefaultPage").value || "DRAFT";
+      const palC = (document.getElementById("newUserPalette") && document.getElementById("newUserPalette").value) || "NAVY";
       const msg = document.getElementById("statusMsg");
       if (!u || !p) { msg.style.color = "#c53030"; msg.textContent = "USER NAME AND PASSWORD ARE REQUIRED"; return; }
       const users = orderUsers([...getUsers(), u]);
       localStorage.setItem("weaving_users_list", JSON.stringify(users));
       localStorage.setItem("weaving_pwd_" + u, p);
       if (logo) localStorage.setItem("weaving_logo_" + u, logo);
-      localStorage.setItem("weaving_default_page_" + u, defPage); if (document.getElementById("editUserPalette")) localStorage.setItem("weaving_palette_" + u, document.getElementById("editUserPalette").value || "NAVY"); const palC = (document.getElementById("newUserPalette") && document.getElementById("newUserPalette").value) || "NAVY"; localStorage.setItem("weaving_palette_" + u, palC);
+      localStorage.setItem("weaving_default_page_" + u, defPage);
+      localStorage.setItem("weaving_palette_" + u, palC);
       const perms = {};
       document.querySelectorAll("#newUserPerms input[type='checkbox']").forEach(cb => { perms[cb.getAttribute("data-k")] = !!cb.checked; });
       localStorage.setItem("weaving_perms_" + u, JSON.stringify(perms));
@@ -248,11 +248,13 @@
       const logo = (document.getElementById("editUserLogo").value || "").trim();
       const pwd = (document.getElementById("editUserPwd").value || "").trim();
       const defPage = document.getElementById("editUserDefaultPage").value || "DRAFT";
+      const palC = (document.getElementById("editUserPalette") && document.getElementById("editUserPalette").value) || "NAVY";
       const msg = document.getElementById("statusMsg");
       if (logo) localStorage.setItem("weaving_logo_" + u, logo);
       else localStorage.removeItem("weaving_logo_" + u);
       if (pwd) localStorage.setItem("weaving_pwd_" + u, pwd);
       localStorage.setItem("weaving_default_page_" + u, defPage);
+      localStorage.setItem("weaving_palette_" + u, palC);
       if (u !== "MOHANRAJ S") {
         const perms = {};
         document.querySelectorAll("#editUserPerms input[type='checkbox']").forEach(cb => { perms[cb.getAttribute("data-k")] = !!cb.checked; });
@@ -399,7 +401,6 @@
         st.textContent = `PUSH ERROR: ${err && err.message ? err.message : "NETWORK/CORS ERROR"}`;
       }
     }
-    
     (function syncBackLinkFromQuery() {
       try {
         const params = new URLSearchParams(window.location.search || "");
@@ -410,7 +411,6 @@
         }
       } catch (e) {}
     })();
-
     loadGhConfigUi();
     refreshUsers();
   </script>
