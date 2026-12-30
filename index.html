@@ -4939,9 +4939,9 @@
                 ? (fabricTotalEnds - selvedgeEnds) / reedDenominator
                 : 0;
 
-            // 2. WARP WEIGHT & WARP GSM (Separate calculation for each count when "+" is used)
-            let warpGsm = 0;
+            // 2. WARP WEIGHT (Aligned with GSM/GLM Page: Yarn Wt + Crimp + 1.5% Waste + Pickup - 0.5% Elongation)
             let warpWeight = 0;
+            let sizedWarpWeight = 0;
             let warpBreakdownItems = [];
             if (warpCountParts.length > 0 && fabricTotalEnds > 0) {
                 const nW = warpCountParts.length;
@@ -4952,23 +4952,26 @@
                         : (epi / nW);
                     const shareRatio = (epi > 0) ? (epi_i / epi) : (1 / nW);
                     const ends_i = fabricTotalEnds * shareRatio;
-                    const baseWt_i = (cntW > 0) ? ((ends_i * 0.591) / cntW) / 1000 : 0;
-                    const wt_i = baseWt_i * (1 + crimpFactor);
-                    const gsm_i = (cntW > 0) ? ((epi_i / cntW) * 24.6) * (1 + crimpFactor) : 0;
+                    const yarnWt_i = (cntW > 0) ? ((ends_i * 0.591) / cntW) / 1000 : 0;
+                    const crimpWt_i = yarnWt_i * crimpFactor;
+                    const wt_i = yarnWt_i + crimpWt_i;
+                    const waste_i = wt_i * 0.015;
+                    const pickup_i = wt_i * sizePickupPct;
+                    const elong_i = wt_i * 0.005;
+                    const sized_i = (wt_i + waste_i + pickup_i) - elong_i;
                     warpWeight += wt_i;
-                    warpGsm += gsm_i;
+                    sizedWarpWeight += sized_i;
                     warpBreakdownItems.push({
                         count: cntW,
                         epi: epi_i,
                         ends: Math.round(ends_i),
                         weight: wt_i,
-                        gsm: gsm_i
+                        sizedWeight: sized_i
                     });
                 }
             }
 
-            // 3. WEFT WEIGHT & WEFT GSM (Separate calculation for each count & pick share when "+" is used)
-            let weftGsm = 0;
+            // 3. WEFT WEIGHT (Aligned with GSM/GLM Page)
             let weftWeight = 0;
             let weftBreakdownItems = [];
             if (weftCountParts.length > 0 && ppi > 0) {
@@ -4981,24 +4984,21 @@
                     const wt_j = (reedSpace > 0 && cntF > 0)
                         ? (((reedSpace * ppi_j) * 0.591) / cntF) / 1000
                         : 0;
-                    const gsm_j = (cntF > 0) ? (ppi_j / cntF) * 24.6 : 0;
                     weftWeight += wt_j;
-                    weftGsm += gsm_j;
                     weftBreakdownItems.push({
                         count: cntF,
                         ppi: ppi_j,
-                        weight: wt_j,
-                        gsm: gsm_j
+                        weight: wt_j
                     });
                 }
             }
 
-            // 4. Adjusted Warp GSM (with SIZE PICKUP %), Total GSM & GLM
-            const adjustedWarpGsm = warpGsm + (warpGsm * sizePickupPct);
-            const totalGsm = adjustedWarpGsm + weftGsm;
-            const glm = ((adjustedWarpGsm + weftGsm) > 0 && fabricWidth > 0)
-                ? (((adjustedWarpGsm + weftGsm) / 39.37) * fabricWidth)
-                : 0;
+            // 4. GLM & TOTAL GSM (Aligned with GSM/GLM Page in grams/m and g/m^2)
+            const glmKg = sizedWarpWeight + weftWeight;
+            const glm = glmKg * 1000;
+            const totalGsm = (glm > 0 && fabricWidth > 0) ? ((glm / fabricWidth) * 39.37) : 0;
+            const warpGsm = (fabricWidth > 0) ? ((sizedWarpWeight * 1000 / fabricWidth) * 39.37) : 0;
+            const weftGsm = (fabricWidth > 0) ? ((weftWeight * 1000 / fabricWidth) * 39.37) : 0;
 
             // 5. COVER FACTOR
             const coverTable = {
