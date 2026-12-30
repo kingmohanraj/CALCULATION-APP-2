@@ -3668,7 +3668,10 @@
 
             const pegTbl = document.getElementById("converterPegInputTable");
             let pHtml = ["<tr><th>P</th>" + Array.from({ length: convShaftsCount }, (_, s) => `<th>S${s + 1}</th>`).join("") + "</tr>"];
-            for (let r = 0; r < rowsCount; r++) {
+            const convPickOrder = rowsCount > 1
+                ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i)
+                : [0];
+            for (const r of convPickOrder) {
                 let cells = [`<th>${r + 1}</th>`];
                 for (let s = 0; s < convShaftsCount; s++) {
                     const isX = convPegMatrix[r][s] === "X";
@@ -3859,8 +3862,12 @@
         function syncPegTextToMatrix() {
             const txt = document.getElementById("converterPegText").value || "";
             const lines = txt.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter(l => l.trim() !== "");
-            for (let r = 0; r < rowsCount; r++) {
-                const parts = r < lines.length ? lines[r].trim().split(/[\t,\s]+/) : [];
+            const syncPickOrder = rowsCount > 1
+                ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i)
+                : [0];
+            for (let idx = 0; idx < syncPickOrder.length; idx++) {
+                const r = syncPickOrder[idx];
+                const parts = idx < lines.length ? lines[idx].trim().split(/[\t,\s]+/) : [];
                 for (let s = 0; s < convShaftsCount; s++) {
                     const tok = parts[s] || "";
                     convPegMatrix[r][s] = normalizeTokenToX(tok);
@@ -4189,7 +4196,10 @@
                 htmlParts.push(warpColorRow);
             }
 
-            for (let r = 1; r <= rowsCount; r++) {
+            const designPickOrder = rowsCount > 1
+                ? Array.from({ length: rowsCount }, (_, i) => rowsCount - i)
+                : [1];
+            for (const r of designPickOrder) {
                 let rowHTML = `<tr><th style="cursor:pointer;" onclick="selectEntirePickRow(${r - 1})">${r}</th>`;
                 for (let c = 1; c <= colsCount; c++) {
                     let isX = savedDesignPattern[r-1][c-1] === "X";
@@ -4715,7 +4725,10 @@
             const origPegTable = document.getElementById("originalPegTable");
             if (origPegTable) {
                 let oHtml = ["<tr><th>Pick</th>" + Array.from({ length: baseShaftCount }, (_, i) => `<th>S${i + 1}</th>`).join("") + "</tr>"];
-                for (let r = 0; r < rowsCount; r++) {
+                const origOrder = rowsCount > 1
+                    ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i)
+                    : [0];
+                for (const r of origOrder) {
                     let rowCells = [`<tr><th>${r + 1}</th>`];
                     for (let s = 0; s < baseShaftCount; s++) {
                         const val = basePegMatrix[r][s];
@@ -4783,7 +4796,10 @@
 
             let pegTable = document.getElementById("pegTable");
             let pegHtml = ["<tr><th>Pick</th>" + genShaftEntries.map(e => `<th>${e.label}</th>`).join('') + "</tr>"];
-            for (let r = 0; r < rowsCount; r++) {
+            const genOrder = rowsCount > 1
+                ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i)
+                : [0];
+            for (const r of genOrder) {
                 let rowCells = [`<tr><th>${r+1}</th>`];
                 for (let s = 0; s < currentShaftsCalculated; s++) {
                     let val = currentPegMatrix[r][s];
@@ -5363,7 +5379,10 @@
                             pegHeaderCells.push(`<th>S${s + 1}</th>`);
                         }
                         pegRowsHtml.push("<tr>" + pegHeaderCells.join("") + "</tr>");
-                        for (let r = 0; r < rowsCount; r++) {
+                        const pOrderGt = rowsCount > 1
+                            ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i)
+                            : [0];
+                        for (const r of pOrderGt) {
                             let cells = [`<th class="print-label-col">Pick ${r + 1}</th>`];
                             for (let s = pStart; s < pEnd; s++) {
                                 const v = currentPegMatrix[r][s] || "";
@@ -5385,15 +5404,20 @@
                             : maxPicksPerPageCol);
 
                     const singleColBlocks = [];
-                    for (let rStart = 0; rStart < rowsCount; rStart += pickGroupSize) {
-                        const rEnd = Math.min(rowsCount, rStart + pickGroupSize);
+                    const pickOrder = rowsCount > 1
+                        ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i)
+                        : [0];
+                    for (let idx = 0; idx < pickOrder.length; idx += pickGroupSize) {
+                        const slicePicks = pickOrder.slice(idx, idx + pickGroupSize);
+                        const firstP = slicePicks[0] + 1;
+                        const lastP = slicePicks[slicePicks.length - 1] + 1;
                         let pegRowsHtml = [];
-                        let pegHeaderCells = [`<th class="print-label-col">P (${rStart + 1}-${rEnd})</th>`];
+                        let pegHeaderCells = [`<th class="print-label-col">P (${firstP}-${lastP})</th>`];
                         for (let s = 0; s < shaftCountSafe; s++) {
                             pegHeaderCells.push(`<th>S${s + 1}</th>`);
                         }
                         pegRowsHtml.push("<tr>" + pegHeaderCells.join("") + "</tr>");
-                        for (let r = rStart; r < rEnd; r++) {
+                        for (const r of slicePicks) {
                             let cells = [`<th class="print-label-col">Pick ${r + 1}</th>`];
                             for (let s = 0; s < shaftCountSafe; s++) {
                                 const v = (currentPegMatrix[r] && currentPegMatrix[r][s]) || "";
