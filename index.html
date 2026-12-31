@@ -151,8 +151,15 @@
             .print-grid-table th { background: #ebf8ff !important; color: #2c5282 !important; }
             .print-grid-table td.p-x { background: #1a202c !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .print-grid-table td.p-draw { background: #e6fffa !important; color: #0f766e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .print-fabric-box { display: flex; flex-direction: column; align-items: stretch; width: 100%; gap: 12px; margin-top: 8px; page-break-inside: avoid; }
-            .print-fabric-img { width: 100%; max-width: 100%; height: auto; border: 2px solid #1a202c; object-fit: contain; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-bottom-bundle { page-break-inside: avoid !important; break-inside: avoid !important; width: 100%; }
+            .print-fabric-page-break { page-break-before: always !important; break-before: page !important; }
+            .print-fabric-box { display: flex; flex-direction: column; align-items: stretch; width: 100%; gap: 8px; margin-top: 6px; page-break-inside: avoid; }
+            .print-fabric-row { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 8px !important; width: 100% !important; }
+            .print-fabric-main { width: 100% !important; min-width: 0 !important; }
+            .print-remark-box { width: 100% !important; border: 1.5px solid #4a5568 !important; border-radius: 6px !important; padding: 8px 12px !important; background: #ffffff !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; min-height: 56px; }
+            .print-remark-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #1a365d; border-bottom: 1.5px solid #1a365d; padding-bottom: 3px; margin-bottom: 6px; }
+            .print-remark-content { font-size: 10.5px; line-height: 1.4; color: #1a202c; white-space: pre-wrap; word-break: break-word; flex: 1 1 auto; }
+            .print-fabric-img { width: 100%; max-width: 100%; height: var(--fabric-print-height, auto); max-height: var(--fabric-print-max-h, 5in); border: 2px solid #1a202c; object-fit: fill; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .print-fabric-meta { font-size: 12px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 16px; background: #f7fafc !important; padding: 8px 14px; border: 1px solid #cbd5e0; border-radius: 6px; }
             .print-fabric-meta p { margin: 0; }
             .print-footer {
@@ -475,6 +482,14 @@
                 page-break-before: auto;
                 break-before: auto;
                 width: 100%;
+            }
+            .print-peg-page-break.peg-overflow-break {
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+            .print-bottom-bundle.peg-compact-first-page {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
             }
             .print-peg-pair-row {
                 display: flex !important;
@@ -2419,7 +2434,11 @@
                 <div id="drawingRepeatSummaryBox" class="repeat-summary-box" style="background:#ffffff; border-color:#cbd5e0;">
                     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                         <div class="repeat-summary-title" style="color:#1a365d; margin:0;">Drawing Order Repeat Set</div>
-                        <div style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:#1a365d;">
+                        <div style="display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:11.5px; font-weight:800; color:#1a365d;">
+                            <label id="groupByColourLabel" style="display:none; align-items:center; gap:5px; background:#ebf8ff; border:1px solid #90cdf4; padding:3px 8px; border-radius:5px; cursor:pointer; margin:0;">
+                                <input type="checkbox" id="groupByColourCheck" autocomplete="off" onchange="updateFabricAndCalcs()" style="width:14px; height:14px; cursor:pointer;">
+                                <span>GROUP BY COLOUR</span>
+                            </label>
                             <label for="x1FoldLimitInput" style="margin:0;">X1 LINE LIMIT:</label>
                             <input type="number" id="x1FoldLimitInput" class="number-input" style="width:62px; padding:3px 6px; font-size:12px;" value="5" min="1" step="1" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,''); updateFabricAndCalcs();" onchange="updateFabricAndCalcs()" placeholder="5">
                         </div>
@@ -2472,14 +2491,41 @@
                             <div>
                                 <label class="config-text">Warp (பாவு) Color 1:</label><br/>
                                 <input type="color" id="warpColor" value="#ffffff" onchange="drawFabric()" style="margin-top:5px; width:45px; height:30px; border:1px solid #cbd5e0; cursor:pointer;">
+                                <input type="text" id="warpCount1Label" class="text-input" style="display:block; width:108px; margin-top:5px; padding:4px 6px; font-size:11.5px;" value="" placeholder="COUNT 1" autocomplete="off" oninput="calculateDraftAndPegPlan()">
                             </div>
                             <div id="warpColor2Box" style="display:none;">
                                 <label class="config-text">Warp (பாவு) Color 2:</label><br/>
                                 <input type="color" id="warpColor2" value="#3182ce" onchange="drawFabric()" style="margin-top:5px; width:45px; height:30px; border:1px solid #cbd5e0; cursor:pointer;">
+                                <input type="text" id="warpCount2Label" class="text-input" style="display:block; width:108px; margin-top:5px; padding:4px 6px; font-size:11.5px;" value="" placeholder="COUNT 2" autocomplete="off" oninput="calculateDraftAndPegPlan()">
                             </div>
                             <div>
-                                <label class="config-text">Weft (ஊடை) Color:</label><br/>
+                                <label class="config-text">Weft (ஊடை) Color 1:</label><br/>
                                 <input type="color" id="weftColor" value="#000000" onchange="drawFabric()" style="margin-top:5px; width:45px; height:30px; border:1px solid #cbd5e0; cursor:pointer;">
+                            </div>
+                            <div id="weftColor2Box" style="display:none;">
+                                <label class="config-text">Weft (ஊடை) Color 2:</label><br/>
+                                <input type="color" id="weftColor2" value="#c53030" onchange="drawFabric()" style="margin-top:5px; width:45px; height:30px; border:1px solid #cbd5e0; cursor:pointer;">
+                            </div>
+                        </div>
+                        <div id="weftRepeatBox" style="margin: 10px 0; background: #fef9c3; border: 1px solid #eab308; border-radius: 6px; padding: 10px 12px; max-width: 310px;">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+                                <span style="font-size:13px; font-weight:800; color:#0f172a; letter-spacing:0.4px;">WEFT REPEATE</span>
+                                <div style="display:inline-flex; align-items:center; gap:6px;">
+                                    <label for="weftRepeatSizeInput" style="font-size:11px; font-weight:800; color:#0f172a; margin:0;">COUNTS:</label>
+                                    <input type="number" id="weftRepeatSizeInput" class="number-input" style="width:54px; padding:3px 5px; font-size:12px; border-radius:6px;" value="2" min="2" max="12" step="1" autocomplete="off" oninput="rebuildExtraWeftRows(); drawFabric();">
+                                    <input type="checkbox" id="doubleWeftCheck" autocomplete="off" onchange="toggleDoubleWeft()" style="width:18px; height:18px; cursor:pointer; accent-color:#0f172a;">
+                                </div>
+                            </div>
+                            <div id="doubleWeftInputsBox" style="display:flex; flex-direction:column; gap:7px;">
+                                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                                    <input type="text" id="weftCount1Label" class="text-input" style="width:128px; padding:5px 7px; font-size:12px; border-radius:7px;" value="" placeholder="COUNT 1" autocomplete="off">
+                                    <input type="number" id="weftCount1Picks" class="number-input" style="width:70px; padding:5px 6px; border-radius:7px;" value="" placeholder="Picks" min="1" step="1" oninput="drawFabric()">
+                                </div>
+                                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                                    <input type="text" id="weftCount2Label" class="text-input" style="width:128px; padding:5px 7px; font-size:12px; border-radius:7px;" value="" placeholder="COUNT 2" autocomplete="off">
+                                    <input type="number" id="weftCount2Picks" class="number-input" style="width:70px; padding:5px 6px; border-radius:7px;" value="" placeholder="Picks" min="1" step="1" oninput="drawFabric()">
+                                </div>
+                                <div id="extraWeftRowsContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
                             </div>
                         </div>
                         
@@ -2489,6 +2535,21 @@
                             <li>Preview Weft Count (<span id="inchSpecLabel2">4"</span> x PPI): <strong><span id="totalPicksText">0</span></strong> Picks</li>
                             <li>Total Fabric Ends: <strong><span id="metaFabricEndsText">0</span></strong> Ends</li>
                         </ul>
+
+                        <div style="margin-top:10px; background:#f8fafc; border:1px solid #cbd5e0; border-radius:8px; padding:10px;">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:5px;">
+                                <label for="printRemarkInput" class="config-text" style="color:#1a365d; margin:0;">REMARK (TEXT / PASTE IMAGE):</label>
+                                <div style="display:inline-flex; gap:6px; flex-wrap:wrap;">
+                                    <button type="button" class="btn-mini" onclick="triggerRemarkImageUpload()">🖼️ Upload Image</button>
+                                    <button type="button" class="btn-mini" style="background:#c53030;" onclick="clearRemarkImage()">🗑️ Remove Image</button>
+                                </div>
+                            </div>
+                            <textarea id="printRemarkInput" class="converter-textarea" style="min-height:54px;" placeholder="Enter remark..."></textarea>
+                            <div id="remarkPasteBox" tabindex="0" onpaste="handleRemarkPaste(event)" style="margin-top:7px; border:1.5px dashed #90cdf4; background:#ffffff; border-radius:6px; padding:8px; min-height:46px; outline:none; cursor:text; font-size:11.5px; color:#4a5568; font-weight:700;">
+                                <div id="remarkPasteHint">Click here &amp; press Ctrl+V to paste screenshot / image (also saved in .JSON)</div>
+                                <img id="remarkImagePreview" src="" alt="Remark Image" style="display:none; max-width:100%; max-height:190px; border-radius:4px; border:1px solid #cbd5e0; margin-top:4px; object-fit:contain;">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -4128,6 +4189,10 @@
             if (wc2Box) {
                 wc2Box.style.display = isTwoColor ? "block" : "none";
             }
+            const grpLbl = document.getElementById("groupByColourLabel");
+            const grpChk = document.getElementById("groupByColourCheck");
+            if (grpLbl) grpLbl.style.display = isTwoColor ? "inline-flex" : "none";
+            if (!isTwoColor && grpChk) grpChk.checked = false;
             if (isTwoColor) {
                 const allOne = warpColColorChoice.slice(0, colsCount).every(v => v === 1);
                 if (allOne) {
@@ -4591,6 +4656,52 @@
             return { items: foldedItems, totalRepeatEnds };
         }
 
+        function toggleDoubleWeft() {
+            const isDoubleWeft = !!(document.getElementById("doubleWeftCheck") && document.getElementById("doubleWeftCheck").checked);
+            const wc2Box = document.getElementById("weftColor2Box");
+            const dwInputs = document.getElementById("doubleWeftInputsBox");
+            if (wc2Box) wc2Box.style.display = isDoubleWeft ? "block" : "none";
+            if (dwInputs) dwInputs.style.display = "flex";
+            drawFabric();
+        }
+
+        function buildGroupByColourSameBoxHtml(drawArr, colorArr) {
+            if (!drawArr || !drawArr.length) {
+                return `<table class="repeat-set-table"><tr><th>COLOUR</th><th>FRAMES(SHAFT)</th><th>REPEAT</th><th>ENDS</th></tr><tr><td>-</td><td>-</td><td>-</td><td>0</td></tr><tr class="repeat-set-total-row"><td colspan="3">TOTAL ENDS PER REPEAT</td><td>0</td></tr></table>`;
+            }
+            const runs = [];
+            let i = 0;
+            while (i < drawArr.length) {
+                const colNo = (colorArr[i] === 2) ? 2 : 1;
+                let j = i;
+                while (j < drawArr.length && (((colorArr[j] === 2) ? 2 : 1) === colNo)) {
+                    j++;
+                }
+                const slice = drawArr.slice(i, j);
+                const repInfo = computeDrawingRepeatSummary(slice, slice.length);
+                repInfo.items.forEach(it => {
+                    runs.push({ colorNo: colNo, seq: it.seq, count: it.count, ends: it.ends });
+                });
+                i = j;
+            }
+            const maxCols = Math.max(1, ...runs.map(it => it.seq.length));
+            const totalEnds = runs.reduce((acc, it) => acc + it.ends, 0);
+            let html = `<tr><th>COLOUR</th><th colspan="${maxCols}">FRAMES(SHAFT)</th><th colspan="2">REPEAT</th><th>ENDS</th></tr>`;
+            runs.forEach(it => {
+                const wc1Lbl = (document.getElementById("warpCount1Label") && document.getElementById("warpCount1Label").value.trim()) || "COUNT 1";
+                const wc2Lbl = (document.getElementById("warpCount2Label") && document.getElementById("warpCount2Label").value.trim()) || "COUNT 2";
+                const cLabel = it.colorNo === 2 ? wc2Lbl : wc1Lbl;
+                let cells = [`<td>${cLabel}</td>`];
+                for (let c = 0; c < maxCols; c++) {
+                    cells.push(`<td>${c < it.seq.length ? it.seq[c] : ""}</td>`);
+                }
+                cells.push(`<td>X</td><td>${it.count}</td><td>${it.ends}</td>`);
+                html += `<tr>${cells.join("")}</tr>`;
+            });
+            html += `<tr class="repeat-set-total-row"><td colspan="${maxCols + 3}">TOTAL ENDS PER REPEAT</td><td>${totalEnds} ENDS</td></tr>`;
+            return `<table class="repeat-set-table">${html}</table>`;
+        }
+
         function buildRepeatSetTableHtml(repInfo) {
             const items = (repInfo && repInfo.items) ? repInfo.items : [];
             if (!items.length) {
@@ -4850,9 +4961,20 @@
             );
             drawingTable.innerHTML = drawHeader + "<tr><th>Shaft No.</th>" + drawCells.join("") + "</tr>";
 
-            const repInfo = computeDrawingRepeatSummary(displayDrawingOrder, displayDrawingOrder.length);
+            const isTwoColorActive = !!(document.getElementById("twoColorWarpCheck") && document.getElementById("twoColorWarpCheck").checked);
+            const grpByColActive = !!(isTwoColorActive && document.getElementById("groupByColourCheck") && document.getElementById("groupByColourCheck").checked);
+            const grpLbl = document.getElementById("groupByColourLabel");
+            if (grpLbl) grpLbl.style.display = isTwoColorActive ? "inline-flex" : "none";
+
+            let repHtmlOut = "";
+            if (grpByColActive) {
+                repHtmlOut = buildGroupByColourSameBoxHtml(displayDrawingOrder, warpColColorChoice);
+            } else {
+                const repInfo = computeDrawingRepeatSummary(displayDrawingOrder, displayDrawingOrder.length);
+                repHtmlOut = buildRepeatSetTableHtml(repInfo);
+            }
             const repWrapEl = document.getElementById("drawingRepeatTableWrap");
-            if (repWrapEl) repWrapEl.innerHTML = buildRepeatSetTableHtml(repInfo);
+            if (repWrapEl) repWrapEl.innerHTML = repHtmlOut;
 
             const dZoomWrap = document.getElementById("designBoardZoomControls");
             if (dZoomWrap) dZoomWrap.style.display = (colsCount > 24 || rowsCount > 24) ? "inline-flex" : "none";
@@ -5078,6 +5200,72 @@
             };
         }
 
+        function rebuildExtraWeftRows() {
+            const sizeInp = document.getElementById("weftRepeatSizeInput");
+            const wrap = document.getElementById("extraWeftRowsContainer");
+            if (!sizeInp || !wrap) return;
+            const totalCounts = Math.max(2, Math.min(12, parseInt(sizeInp.value, 10) || 2));
+            const existing = {};
+            wrap.querySelectorAll("[data-weft-idx]").forEach(row => {
+                const idx = row.getAttribute("data-weft-idx");
+                const lbl = row.querySelector(".extra-weft-label");
+                const pck = row.querySelector(".extra-weft-picks");
+                const clr = row.querySelector(".extra-weft-color");
+                existing[idx] = {
+                    label: lbl ? lbl.value : "",
+                    picks: pck ? pck.value : "",
+                    color: clr ? clr.value : "#0f766e"
+                };
+            });
+            let rowsHtml = [];
+            for (let i = 3; i <= totalCounts; i++) {
+                const prev = existing[String(i)] || { label: "", picks: "", color: "#0f766e" };
+                rowsHtml.push(`
+                    <div data-weft-idx="${i}" style="display:flex; align-items:center; justify-content:space-between; gap:5px;">
+                        <input type="text" class="text-input extra-weft-label" style="width:108px; padding:4px 6px; font-size:11.5px; border-radius:7px;" value="${prev.label.replace(/"/g, '&quot;')}" placeholder="COUNT ${i}" autocomplete="off" oninput="drawFabric()">
+                        <input type="number" class="number-input extra-weft-picks" style="width:62px; padding:4px 5px; border-radius:7px;" value="${prev.picks}" placeholder="Picks" min="1" step="1" oninput="drawFabric()">
+                        <input type="color" class="extra-weft-color" value="${prev.color}" onchange="drawFabric()" style="width:30px; height:26px; border:1px solid #cbd5e0; cursor:pointer; padding:0;">
+                    </div>
+                `);
+            }
+            wrap.innerHTML = rowsHtml.join("");
+        }
+
+        function getWeftRepeatSegments() {
+            const dwChk = document.getElementById("doubleWeftCheck");
+            const c1Lbl = (document.getElementById("weftCount1Label") && document.getElementById("weftCount1Label").value.trim()) || "COUNT 1";
+            const c2Lbl = (document.getElementById("weftCount2Label") && document.getElementById("weftCount2Label").value.trim()) || "COUNT 2";
+            const c1PicksRaw = document.getElementById("weftCount1Picks") ? document.getElementById("weftCount1Picks").value : "";
+            const c2PicksRaw = document.getElementById("weftCount2Picks") ? document.getElementById("weftCount2Picks").value : "";
+            const c1Picks = Math.max(1, parseInt(c1PicksRaw, 10) || 1);
+            const c2Picks = Math.max(1, parseInt(c2PicksRaw, 10) || 1);
+            const wc1 = document.getElementById("weftColor") ? document.getElementById("weftColor").value : "#000000";
+            const wc2 = document.getElementById("weftColor2") ? document.getElementById("weftColor2").value : "#c53030";
+
+            const segs = [
+                { label: c1Lbl, picksRaw: c1PicksRaw, picks: c1Picks, color: wc1 },
+                { label: c2Lbl, picksRaw: c2PicksRaw, picks: c2Picks, color: wc2 }
+            ];
+            const wrap = document.getElementById("extraWeftRowsContainer");
+            if (wrap) {
+                wrap.querySelectorAll("[data-weft-idx]").forEach(row => {
+                    const idx = row.getAttribute("data-weft-idx");
+                    const lbl = row.querySelector(".extra-weft-label");
+                    const pck = row.querySelector(".extra-weft-picks");
+                    const clr = row.querySelector(".extra-weft-color");
+                    const pRaw = pck ? pck.value : "";
+                    const pNum = Math.max(1, parseInt(pRaw, 10) || 1);
+                    segs.push({
+                        label: (lbl && lbl.value.trim()) || ("COUNT " + idx),
+                        picksRaw: pRaw,
+                        picks: pNum,
+                        color: (clr && clr.value) || "#0f766e"
+                    });
+                });
+            }
+            return { enabled: !!(dwChk && dwChk.checked), segments: segs };
+        }
+
         function drawFabric() {
             const specs = getCalculatedSpecs();
 
@@ -5141,6 +5329,7 @@
             document.getElementById("totalEndsText").innerText = specs.epi > 0 ? Math.round(specs.epi * scaleInches) : 0;
             document.getElementById("totalPicksText").innerText = specs.ppi > 0 ? Math.round(specs.ppi * scaleInches) : 0;
 
+
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             const warpColor1 = document.getElementById("warpColor").value;
@@ -5176,7 +5365,21 @@
                         ctx.fillStyle = "rgba(0,0,0,0.12)";
                         ctx.fillRect(posX + (warpWidth * 0.72), posY, warpWidth * 0.28, weftHeight);
                     } else {
-                        ctx.fillStyle = weftColor;
+                        let activeWeftColor = weftColor;
+                        const weftCfg = getWeftRepeatSegments();
+                        if (weftCfg.enabled && weftCfg.segments.length > 0) {
+                            const cycle = weftCfg.segments.reduce((acc, s) => acc + s.picks, 0) || 1;
+                            let pickPos = y % cycle;
+                            activeWeftColor = weftCfg.segments[0].color;
+                            for (let si = 0; si < weftCfg.segments.length; si++) {
+                                if (pickPos < weftCfg.segments[si].picks) {
+                                    activeWeftColor = weftCfg.segments[si].color;
+                                    break;
+                                }
+                                pickPos -= weftCfg.segments[si].picks;
+                            }
+                        }
+                        ctx.fillStyle = activeWeftColor;
                         ctx.fillRect(posX, posY, warpWidth, weftHeight);
                         ctx.fillStyle = "rgba(0,0,0,0.12)";
                         ctx.fillRect(posX, posY + (weftHeight * 0.72), warpWidth, weftHeight * 0.28);
@@ -5328,7 +5531,21 @@
                             ctx.fillStyle = "rgba(0,0,0,0.12)";
                             ctx.fillRect(posX + (warpWidth * 0.72), posY, warpWidth * 0.28, weftHeight);
                         } else {
-                            ctx.fillStyle = weftColor;
+                            let pWeftColor = weftColor;
+                            const weftCfgP = getWeftRepeatSegments();
+                            if (weftCfgP.enabled && weftCfgP.segments.length > 0) {
+                                const cycleP = weftCfgP.segments.reduce((acc, s) => acc + s.picks, 0) || 1;
+                                let pickPosP = y % cycleP;
+                                pWeftColor = weftCfgP.segments[0].color;
+                                for (let si = 0; si < weftCfgP.segments.length; si++) {
+                                    if (pickPosP < weftCfgP.segments[si].picks) {
+                                        pWeftColor = weftCfgP.segments[si].color;
+                                        break;
+                                    }
+                                    pickPosP -= weftCfgP.segments[si].picks;
+                                }
+                            }
+                            ctx.fillStyle = pWeftColor;
                             ctx.fillRect(posX, posY, warpWidth, weftHeight);
                             ctx.fillStyle = "rgba(0,0,0,0.12)";
                             ctx.fillRect(posX, posY + (weftHeight * 0.72), warpWidth, weftHeight * 0.28);
@@ -5440,8 +5657,14 @@
 
             let drawRepeatHtml = "";
             if (allowDraftView) {
-                const repInfo = computeDrawingRepeatSummary(currentDrawingOrder, currentDrawingOrder.length);
-                drawRepeatHtml = `<div class="print-repeat-box">${buildRepeatSetTableHtml(repInfo)}</div>`;
+                const isTwoColPdf = !!(document.getElementById("twoColorWarpCheck") && document.getElementById("twoColorWarpCheck").checked);
+                const grpPdf = !!(isTwoColPdf && document.getElementById("groupByColourCheck") && document.getElementById("groupByColourCheck").checked);
+                if (grpPdf) {
+                    drawRepeatHtml = `<div class="print-repeat-box">${buildGroupByColourSameBoxHtml(currentDrawingOrder, warpColColorChoice)}</div>`;
+                } else {
+                    const repInfo = computeDrawingRepeatSummary(currentDrawingOrder, currentDrawingOrder.length);
+                    drawRepeatHtml = `<div class="print-repeat-box">${buildRepeatSetTableHtml(repInfo)}</div>`;
+                }
             }
 
             const warpPrintDetail = specs.warpBreakdownItems.length > 1
@@ -5515,27 +5738,81 @@
                         <td><strong>${currentShaftsCalculated}</strong></td>
                     </tr>`;
 
+            const isPegOver15 = rowsCount > 15;
             const pegPrintHtml = allowPegView ? `
-                <div class="print-peg-page-break">
+                <div class="print-peg-page-break ${isPegOver15 ? "peg-overflow-break" : ""}">
                     <div class="print-section-title">Peg Plan</div>
                     ${maxShaftWarningHtml}
                     ${pegBlocksHtml.join("")}
                 </div>` : "";
 
+            const weftCfgPdf = getWeftRepeatSegments();
+            const dwCheckedPdf = weftCfgPdf.enabled;
+            const totalWeftPicksPdf = weftCfgPdf.segments.reduce((acc, s) => acc + (parseInt(s.picksRaw, 10) || 0), 0);
+            const weftSegRowsHtml = weftCfgPdf.segments.map(s => `
+                        <tr>
+                            <th style="background:#e8eef7 !important; color:#000000 !important; border:1px solid #000000 !important; padding:6px 12px !important; font-weight:600; font-size:12px;">${s.label}</th>
+                            <td style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; padding:6px 12px !important; text-align:center !important; font-size:12px;">${s.picksRaw || 0}</td>
+                            <td style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; padding:6px 12px !important; text-align:left !important; font-size:12px;">Picks</td>
+                        </tr>`).join("");
+            const weftRepeatPrintHtml = dwCheckedPdf ? `
+                <div class="print-repeat-box" style="min-width:220px;">
+                    <div class="print-section-title" style="margin-top:0;">WEFT REPEAT SET</div>
+                    <table class="repeat-set-table" style="border-collapse:collapse; border:2px solid #000000 !important;">
+                        ${weftSegRowsHtml}
+                        <tr>
+                            <td style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; border-top:2px solid #000000 !important; padding:6px 12px !important; text-align:center !important; font-weight:800; font-size:12.5px;">T.PICK</td>
+                            <td colspan="2" style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; border-top:2px solid #000000 !important; padding:6px 12px !important; text-align:center !important; font-size:12.5px;"><strong style="margin-right:10px;">${totalWeftPicksPdf}</strong><span style="font-size:10px; font-weight:600;">/REPEATE</span></td>
+                        </tr>
+                    </table>
+                </div>` : "";
+
             const drawPrintHtml = allowDraftView ? `
-                <div class="print-section-title">Drawing Order Repeat Set</div>
-                ${drawRepeatHtml}` : "";
+                <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:18px; margin-bottom:10px;">
+                    <div style="flex:1 1 auto;">
+                        <div class="print-section-title">Drawing Order Repeat Set</div>
+                        ${drawRepeatHtml}
+                    </div>
+                    ${weftRepeatPrintHtml}
+                </div>` : "";
 
             const fabricTickChecked = !!(document.getElementById("printFabricTickCheck") && document.getElementById("printFabricTickCheck").checked);
+            const remarkText = (document.getElementById("printRemarkInput") ? document.getElementById("printRemarkInput").value : "").trim();
+            const remarkImgSrc = (typeof currentRemarkImageDataUrl === "string" && currentRemarkImageDataUrl) ? currentRemarkImageDataUrl : "";
+            const remarkImgHtml = remarkImgSrc
+                ? `<div style="margin-top:6px;"><img src="${remarkImgSrc}" alt="Remark Attachment" style="max-width:100%; max-height:155px; object-fit:contain; border:1px solid #cbd5e0; border-radius:4px;"></div>`
+                : "";
+            const remarkPrintHtml = `
+                <div class="print-remark-box" style="margin-bottom:12px;">
+                    <div class="print-remark-title">REMARK</div>
+                    <div class="print-remark-content">${remarkText || (remarkImgSrc ? "" : "-")}${remarkImgHtml}</div>
+                </div>`;
+            const drawItemsCountForSize = (computeDrawingRepeatSummary(currentDrawingOrder, currentDrawingOrder.length).items || []).length;
+            let fabricPrintHeightIn = 5.0;
+            if (remarkImgSrc && drawItemsCountForSize >= 5) {
+                fabricPrintHeightIn = 2.6;
+            } else if (remarkImgSrc || drawItemsCountForSize >= 10) {
+                fabricPrintHeightIn = 3.1;
+            } else if (drawItemsCountForSize >= 6 || remarkText.length > 100) {
+                fabricPrintHeightIn = 3.8;
+            } else if (drawItemsCountForSize >= 3) {
+                fabricPrintHeightIn = 4.5;
+            }
+            const effectiveFabricHeightIn = !isPegOver15 ? 7.0 : fabricPrintHeightIn;
+            const fabricPrintSizeLabel = `${effectiveFabricHeightIn.toFixed(1)}" x 7"`;
             const fabricPrintHtml = (allowFabricView && fabricTickChecked) ? `
-                <div class="print-section-title">Fabric Appearance (7" x 7")</div>
-                <div class="print-fabric-box">
-                    ${fabricDataUrl ? `<img src="${fabricDataUrl}" alt="Fabric Appearance 7x7" class="print-fabric-img">` : ""}
-                    <div class="print-fabric-meta">
-                        <p><strong>View Size:</strong> 7" x 7"</p>
-                        <p><strong>EPI:</strong> ${specs.epi} | <strong>PPI:</strong> ${specs.ppi}</p>
-                        <p><strong>Width:</strong> ${specs.fabricWidth}" | <strong>Selvedge Ends (10 mm):</strong> ${specs.selvedgeEnds}</p>
-                        <p><strong>Total No. of Shafts:</strong> ${currentShaftsCalculated}</p>
+                <div class="${!isPegOver15 ? "print-fabric-page-break" : ""}">
+                    <div class="print-section-title">Fabric Appearance (${fabricPrintSizeLabel})</div>
+                    <div class="print-fabric-box">
+                        <div class="print-fabric-main">
+                            ${fabricDataUrl ? `<img src="${fabricDataUrl}" alt="Fabric Appearance ${fabricPrintSizeLabel}" class="print-fabric-img" style="height:${effectiveFabricHeightIn}in; max-height:${effectiveFabricHeightIn}in;">` : ""}
+                        </div>
+                        <div class="print-fabric-meta">
+                            <p><strong>View Size:</strong> ${fabricPrintSizeLabel}</p>
+                            <p><strong>EPI:</strong> ${specs.epi} | <strong>PPI:</strong> ${specs.ppi}</p>
+                            <p><strong>Width:</strong> ${specs.fabricWidth}" | <strong>Selvedge Ends (10 mm):</strong> ${specs.selvedgeEnds}</p>
+                            <p><strong>Total No. of Shafts:</strong> ${currentShaftsCalculated}</p>
+                        </div>
                     </div>
                 </div>` : "";
 
@@ -5575,9 +5852,19 @@
                 </table>
 
                 ${pegPrintHtml}
-                ${drawPrintHtml}
-                ${fabricPrintHtml}
+                <div class="print-bottom-bundle ${!isPegOver15 ? "peg-compact-first-page" : ""}">
+                    ${drawPrintHtml}
+                    ${remarkPrintHtml}
+                    ${fabricPrintHtml}
+                </div>
             `;
+
+            if (!isPegOver15) {
+                fabricPrintHeightIn = 7.0;
+            }
+            const adaptiveFabricMaxH = `${effectiveFabricHeightIn}in`;
+            printSheet.style.setProperty("--fabric-print-max-h", adaptiveFabricMaxH);
+            printSheet.style.setProperty("--fabric-print-height", adaptiveFabricMaxH);
 
             const origTitle = document.title;
             const cleanPdfSortNo = (specs.sortCode || "").replace(/[\/:*?"<>|]/g, "_").trim();
@@ -6453,7 +6740,9 @@ function val(id) {
         'qualityInput','sortCodeInput','designTypeVal','yarnTypeVal','sizePickupVal',
         'warpCountVal','weftCountVal','onLoomReedVal','endsPerDentVal','epiVal',
         'ppiVal','fabricWidthVal','extraEndsVal','crimpVal','sizeScale',
-        'warpColor','warpColor2','weftColor','x1FoldLimitInput'
+        'warpColor','warpColor2','weftColor','weftColor2','x1FoldLimitInput',
+        'warpCount1Label','warpCount2Label','weftCount1Label','weftCount2Label',
+        'weftCount1Picks','weftCount2Picks','printRemarkInput'
       ];
       const fields = {};
       fieldIds.forEach(id => {
@@ -6462,13 +6751,18 @@ function val(id) {
       });
       return {
         app: 'MOHANRAJ_WEAVING_DRAFT',
-        version: 'v9',
+        version: 'v10',
         savedAt: new Date().toISOString(),
         rowsCount,
         colsCount,
         twoColorWarp: !!(document.getElementById('twoColorWarpCheck') && document.getElementById('twoColorWarpCheck').checked),
+        groupByColour: !!(document.getElementById('groupByColourCheck') && document.getElementById('groupByColourCheck').checked),
+        doubleWeft: !!(document.getElementById('doubleWeftCheck') && document.getElementById('doubleWeftCheck').checked),
         warpColColorChoice: (warpColColorChoice || []).slice(0, colsCount),
         fields,
+        weftRepeatSize: parseInt((document.getElementById('weftRepeatSizeInput') && document.getElementById('weftRepeatSizeInput').value) || '2', 10) || 2,
+        extraWeftSegments: (typeof getWeftRepeatSegments === 'function') ? getWeftRepeatSegments().segments.slice(2) : [],
+        remarkImageDataUrl: (typeof currentRemarkImageDataUrl === 'string') ? currentRemarkImageDataUrl : '',
         pattern
       };
     }
@@ -6506,6 +6800,41 @@ function val(id) {
         twoChk.checked = !!data.twoColorWarp;
         const wc2Box = document.getElementById('warpColor2Box');
         if (wc2Box) wc2Box.style.display = twoChk.checked ? 'block' : 'none';
+        const grpLbl = document.getElementById('groupByColourLabel');
+        if (grpLbl) grpLbl.style.display = twoChk.checked ? 'inline-flex' : 'none';
+      }
+      const grpChk = document.getElementById('groupByColourCheck');
+      if (grpChk) {
+        grpChk.checked = !!(data.twoColorWarp && data.groupByColour);
+      }
+      const dwChk = document.getElementById('doubleWeftCheck');
+      if (dwChk) {
+        dwChk.checked = !!data.doubleWeft;
+        const wfc2Box = document.getElementById('weftColor2Box');
+        if (wfc2Box) wfc2Box.style.display = dwChk.checked ? 'block' : 'none';
+      }
+      const wSizeInp = document.getElementById('weftRepeatSizeInput');
+      if (wSizeInp) {
+        const savedSize = Math.max(2, Math.min(12, parseInt(data.weftRepeatSize, 10) || 2));
+        wSizeInp.value = savedSize;
+        if (typeof rebuildExtraWeftRows === 'function') rebuildExtraWeftRows();
+        const extraWrap = document.getElementById('extraWeftRowsContainer');
+        if (extraWrap && Array.isArray(data.extraWeftSegments)) {
+          const rows = extraWrap.querySelectorAll('[data-weft-idx]');
+          data.extraWeftSegments.forEach((seg, i) => {
+            const row = rows[i];
+            if (!row) return;
+            const lbl = row.querySelector('.extra-weft-label');
+            const pck = row.querySelector('.extra-weft-picks');
+            const clr = row.querySelector('.extra-weft-color');
+            if (lbl) lbl.value = seg.label || '';
+            if (pck) pck.value = seg.picksRaw || '';
+            if (clr && seg.color) clr.value = seg.color;
+          });
+        }
+      }
+      if (typeof setRemarkImageDataUrl === 'function') {
+        setRemarkImageDataUrl(data.remarkImageDataUrl || '');
       }
       if (typeof createDesignGrid === 'function') createDesignGrid();
       if (typeof updateFabricAndCalcs === 'function') updateFabricAndCalcs();
@@ -6737,5 +7066,73 @@ function val(id) {
   })();
 </script>
 
+
+<script id="remarkImagePasteScript">
+  let currentRemarkImageDataUrl = "";
+
+  function setRemarkImageDataUrl(dataUrl) {
+    currentRemarkImageDataUrl = (typeof dataUrl === "string") ? dataUrl : "";
+    const prev = document.getElementById("remarkImagePreview");
+    const hint = document.getElementById("remarkPasteHint");
+    if (prev) {
+      if (currentRemarkImageDataUrl) {
+        prev.src = currentRemarkImageDataUrl;
+        prev.style.display = "block";
+        if (hint) hint.style.display = "none";
+      } else {
+        prev.src = "";
+        prev.style.display = "none";
+        if (hint) hint.style.display = "block";
+      }
+    }
+  }
+
+  function clearRemarkImage() {
+    setRemarkImageDataUrl("");
+  }
+
+  function triggerRemarkImageUpload() {
+    const inp = document.createElement("input");
+    inp.type = "file";
+    inp.accept = "image/*";
+    inp.onchange = function() {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = function() {
+        setRemarkImageDataUrl(String(reader.result || ""));
+      };
+      reader.readAsDataURL(f);
+    };
+    inp.click();
+  }
+
+  function handleRemarkPaste(e) {
+    const cd = e.clipboardData || window.clipboardData;
+    if (!cd || !cd.items) return;
+    for (let i = 0; i < cd.items.length; i++) {
+      const item = cd.items[i];
+      if (item && item.type && item.type.indexOf("image/") === 0) {
+        e.preventDefault();
+        const file = item.getAsFile();
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function() {
+          setRemarkImageDataUrl(String(reader.result || ""));
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+    }
+  }
+
+  document.addEventListener("paste", function(e) {
+    const active = document.activeElement;
+    if (!active) return;
+    if (active.id === "remarkPasteBox" || active.id === "printRemarkInput" || (active.closest && active.closest("#remarkPasteBox"))) {
+      handleRemarkPaste(e);
+    }
+  });
+</script>
 </body>
 </html>
