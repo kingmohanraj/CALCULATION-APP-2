@@ -487,9 +487,62 @@
                 page-break-after: always !important;
                 break-after: page !important;
             }
+            .print-page-break-before {
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+            .print-side-by-side-wrap {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: flex-start !important;
+                justify-content: flex-start !important;
+                gap: 10px !important;
+                width: 100% !important;
+                margin-bottom: 8px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .print-side-right-col {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 8px !important;
+                flex: 1 1 auto !important;
+                min-width: 170px !important;
+            }
             .print-bottom-bundle.peg-compact-first-page {
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
+            }
+            .print-peg-triple-row {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: flex-start !important;
+                justify-content: flex-start !important;
+                gap: 8px !important;
+                width: 100% !important;
+                margin-bottom: 8px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .print-peg-triple-row .print-grid-table th,
+            .print-peg-triple-row .print-grid-table td {
+                width: 13px !important;
+                min-width: 13px !important;
+                max-width: 13px !important;
+                height: 11px !important;
+                min-height: 11px !important;
+                max-height: 11px !important;
+                font-size: 6.5px !important;
+                padding: 0 !important;
+            }
+            .print-peg-triple-row .print-grid-table th.print-label-col {
+                width: 36px !important;
+                min-width: 36px !important;
+                max-width: 36px !important;
+                font-size: 6.5px !important;
+                padding: 0 2px !important;
             }
             .print-peg-pair-row {
                 display: flex !important;
@@ -2468,6 +2521,21 @@
                     <label style="display:inline-flex; align-items:center; gap:6px; background:#ffffff; border:1px solid #90cdf4; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:12.5px; font-weight:700; color:#1a365d; margin-left:8px;">
                         <input type="checkbox" id="printFabricTickCheck" autocomplete="off" checked style="width:15px; height:15px; cursor:pointer;">
                         <span>Print Fabric View</span>
+                    </label>
+                    <label for="printFabricHeightSelect" style="display:inline-flex; align-items:center; gap:5px; background:#ebf8ff; border:1px solid #90cdf4; padding:4px 8px; border-radius:6px; font-size:12px; font-weight:800; color:#1a365d;">
+                        <span>Print H (W=7"):</span>
+                        <select id="printFabricHeightSelect" class="select-input" style="padding:3px 6px; font-size:12px;" autocomplete="off">
+                            <option value="auto" selected>AUTO</option>
+                            <option value="2.5">2.5"</option>
+                            <option value="3.0">3.0"</option>
+                            <option value="3.5">3.5"</option>
+                            <option value="4.0">4.0"</option>
+                            <option value="5.0">5.0"</option>
+                            <option value="6.0">6.0"</option>
+                            <option value="7.0">7.0"</option>
+                            <option value="8.0">8.0"</option>
+                            <option value="9.0">9.0"</option>
+                        </select>
                     </label>
                     <button type="button" id="printFabricOnlyBtn" class="print-fabric-only-btn" onclick="printSingleFabricPage()" title="Print Fabric View Only" aria-label="Print Fabric View Only">
                         <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px; height:16px; display:block;">
@@ -5496,17 +5564,19 @@
         }
 
         
-        function render7x7FabricPrintDataUrl(specs) {
+        function render7x7FabricPrintDataUrl(specs, heightIn = 7) {
             try {
+                const wIn = 7;
+                const hIn = Math.max(1.5, Math.min(9.5, parseFloat(heightIn) || 7));
+                const pxPerIn = 100;
                 const tempCanvas = document.createElement("canvas");
-                tempCanvas.width = 500;
-                tempCanvas.height = 500;
+                tempCanvas.width = Math.round(wIn * pxPerIn);
+                tempCanvas.height = Math.round(hIn * pxPerIn);
                 const ctx = tempCanvas.getContext("2d");
-                const scaleInches = 7;
                 const simEpi = specs.epi > 0 ? specs.epi : 24;
                 const simPpi = specs.ppi > 0 ? specs.ppi : 40;
-                const totalEnds = Math.max(1, Math.round(simEpi * scaleInches));
-                const totalPicks = Math.max(1, Math.round(simPpi * scaleInches));
+                const totalEnds = Math.max(1, Math.round(simEpi * wIn));
+                const totalPicks = Math.max(1, Math.round(simPpi * hIn));
 
                 const warpColor1 = document.getElementById("warpColor").value;
                 const warpColor2 = document.getElementById("warpColor2") ? document.getElementById("warpColor2").value : "#3182ce";
@@ -5580,13 +5650,36 @@
             const mainHeadingEl = document.querySelector(".branding-title h1");
             const mainHeading = mainHeadingEl ? mainHeadingEl.innerText.trim() : "WEAVING DRAFTING, PEG PLAN & FABRIC VIEW";
 
-            const fabricDataUrl = render7x7FabricPrintDataUrl(specs);
+            const isCase1 = (currentShaftsCalculated <= 12 && rowsCount >= 120);
+            const isCase2 = (currentShaftsCalculated <= 12 && rowsCount >= 61 && rowsCount < 120);
+            const isCase3 = (currentShaftsCalculated >= 2 && currentShaftsCalculated <= 16 && rowsCount >= 40 && rowsCount <= 60);
+            const isCase4 = (!isCase1 && !isCase2 && !isCase3);
+
+            function buildPegColTableHtml(slicePicks, shaftCountSafe, extraCls) {
+                const firstP = slicePicks[0] + 1;
+                const lastP = slicePicks[slicePicks.length - 1] + 1;
+                let pegRowsHtml = [];
+                let pegHeaderCells = [`<th class="print-label-col">P (${firstP}-${lastP})</th>`];
+                for (let s = 0; s < shaftCountSafe; s++) {
+                    pegHeaderCells.push(`<th>S${s + 1}</th>`);
+                }
+                pegRowsHtml.push("<tr>" + pegHeaderCells.join("") + "</tr>");
+                for (const r of slicePicks) {
+                    let cells = [`<th class="print-label-col">Pick ${r + 1}</th>`];
+                    for (let s = 0; s < shaftCountSafe; s++) {
+                        const v = (currentPegMatrix[r] && currentPegMatrix[r][s]) || "";
+                        cells.push(`<td class="${v === "X" ? "p-x" : ""}">${v}</td>`);
+                    }
+                    pegRowsHtml.push("<tr>" + cells.join("") + "</tr>");
+                }
+                return `<div class="print-peg-col-group ${extraCls || ""}"><table class="print-grid-table">${pegRowsHtml.join("")}</table></div>`;
+            }
 
             let pegBlocksHtml = [];
             let maxShaftWarningHtml = "";
             if (allowPegView) {
                 if (currentShaftsCalculated > 16) {
-                    maxShaftWarningHtml = `<div class="print-max-shaft-note">Max shaft  is 16 only</div>`;
+                    maxShaftWarningHtml = `<div class="print-max-shaft-note">Max shaft is 16 only</div>`;
                     const pegStep = 35;
                     for (let pStart = 0; pStart < Math.max(1, currentShaftsCalculated); pStart += pegStep) {
                         const pEnd = Math.min(currentShaftsCalculated, pStart + pegStep);
@@ -5596,13 +5689,11 @@
                             pegHeaderCells.push(`<th>S${s + 1}</th>`);
                         }
                         pegRowsHtml.push("<tr>" + pegHeaderCells.join("") + "</tr>");
-                        const pOrderGt = rowsCount > 1
-                            ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i)
-                            : [0];
+                        const pOrderGt = rowsCount > 1 ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i) : [0];
                         for (const r of pOrderGt) {
                             let cells = [`<th class="print-label-col">Pick ${r + 1}</th>`];
                             for (let s = pStart; s < pEnd; s++) {
-                                const v = currentPegMatrix[r][s] || "";
+                                const v = (currentPegMatrix[r] && currentPegMatrix[r][s]) || "";
                                 cells.push(`<td class="${v === "X" ? "p-x" : ""}">${v}</td>`);
                             }
                             pegRowsHtml.push("<tr>" + cells.join("") + "</tr>");
@@ -5610,48 +5701,27 @@
                         pegBlocksHtml.push(`<table class="print-grid-table">${pegRowsHtml.join("")}</table>`);
                     }
                 } else {
-                    // Auto-adjust down-wise picks per column and show ONLY 2 side-by-side columns per row
                     const shaftCountSafe = Math.max(1, currentShaftsCalculated);
-                    // Auto-adjust pick count per column block to fit comfortably on a page (max 40 picks/col)
-                    const maxPicksPerPageCol = 40;
-                    const pickGroupSize = rowsCount <= maxPicksPerPageCol
-                        ? rowsCount
-                        : (rowsCount <= maxPicksPerPageCol * 2
-                            ? Math.ceil(rowsCount / 2)
-                            : maxPicksPerPageCol);
-
-                    const singleColBlocks = [];
-                    const pickOrder = rowsCount > 1
-                        ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i)
-                        : [0];
-                    for (let idx = 0; idx < pickOrder.length; idx += pickGroupSize) {
-                        const slicePicks = pickOrder.slice(idx, idx + pickGroupSize);
-                        const firstP = slicePicks[0] + 1;
-                        const lastP = slicePicks[slicePicks.length - 1] + 1;
-                        let pegRowsHtml = [];
-                        let pegHeaderCells = [`<th class="print-label-col">P (${firstP}-${lastP})</th>`];
-                        for (let s = 0; s < shaftCountSafe; s++) {
-                            pegHeaderCells.push(`<th>S${s + 1}</th>`);
+                    const pickOrder = rowsCount > 1 ? Array.from({ length: rowsCount }, (_, i) => rowsCount - 1 - i) : [0];
+                    if (isCase1) {
+                        const colSize = 60;
+                        const cols = [];
+                        for (let idx = 0; idx < pickOrder.length; idx += colSize) {
+                            cols.push(buildPegColTableHtml(pickOrder.slice(idx, idx + colSize), shaftCountSafe, ""));
                         }
-                        pegRowsHtml.push("<tr>" + pegHeaderCells.join("") + "</tr>");
-                        for (const r of slicePicks) {
-                            let cells = [`<th class="print-label-col">Pick ${r + 1}</th>`];
-                            for (let s = 0; s < shaftCountSafe; s++) {
-                                const v = (currentPegMatrix[r] && currentPegMatrix[r][s]) || "";
-                                cells.push(`<td class="${v === "X" ? "p-x" : ""}">${v}</td>`);
-                            }
-                            pegRowsHtml.push("<tr>" + cells.join("") + "</tr>");
+                        for (let i = 0; i < cols.length; i += 3) {
+                            pegBlocksHtml.push(`<div class="print-peg-triple-row">${cols.slice(i, i + 3).join("")}</div>`);
                         }
-                        singleColBlocks.push(`<div class="print-peg-col-group"><table class="print-grid-table">${pegRowsHtml.join("")}</table></div>`);
+                    } else if (isCase2) {
+                        const colSize = Math.ceil(rowsCount / 2);
+                        const cols = [];
+                        for (let idx = 0; idx < pickOrder.length; idx += colSize) {
+                            cols.push(buildPegColTableHtml(pickOrder.slice(idx, idx + colSize), shaftCountSafe, ""));
+                        }
+                        pegBlocksHtml.push(`<div class="print-peg-pair-row">${cols.join("")}</div>`);
+                    } else {
+                        pegBlocksHtml.push(buildPegColTableHtml(pickOrder, shaftCountSafe, ""));
                     }
-
-                    // Pair into rows of ONLY 2 columns side-by-side
-                    const pairedRows = [];
-                    for (let i = 0; i < singleColBlocks.length; i += 2) {
-                        const pairSlice = singleColBlocks.slice(i, i + 2);
-                        pairedRows.push(`<div class="print-peg-pair-row">${pairSlice.join("")}</div>`);
-                    }
-                    pegBlocksHtml.push(pairedRows.join(""));
                 }
             }
 
@@ -5738,39 +5808,31 @@
                         <td><strong>${currentShaftsCalculated}</strong></td>
                     </tr>`;
 
-            const isPegOver15 = rowsCount > 15;
-            const pegPrintHtml = allowPegView ? `
-                <div class="print-peg-page-break ${isPegOver15 ? "peg-overflow-break" : ""}">
-                    <div class="print-section-title">Peg Plan</div>
-                    ${maxShaftWarningHtml}
-                    ${pegBlocksHtml.join("")}
-                </div>` : "";
-
             const weftCfgPdf = getWeftRepeatSegments();
             const dwCheckedPdf = weftCfgPdf.enabled;
             const totalWeftPicksPdf = weftCfgPdf.segments.reduce((acc, s) => acc + (parseInt(s.picksRaw, 10) || 0), 0);
             const weftSegRowsHtml = weftCfgPdf.segments.map(s => `
                         <tr>
-                            <th style="background:#e8eef7 !important; color:#000000 !important; border:1px solid #000000 !important; padding:6px 12px !important; font-weight:600; font-size:12px;">${s.label}</th>
-                            <td style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; padding:6px 12px !important; text-align:center !important; font-size:12px;">${s.picksRaw || 0}</td>
-                            <td style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; padding:6px 12px !important; text-align:left !important; font-size:12px;">Picks</td>
+                            <th style="background:#e8eef7 !important; color:#000000 !important; border:1px solid #000000 !important; padding:5px 10px !important; font-weight:600; font-size:11px;">${s.label}</th>
+                            <td style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; padding:5px 10px !important; text-align:center !important; font-size:11px;">${s.picksRaw || 0}</td>
+                            <td style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; padding:5px 10px !important; text-align:left !important; font-size:11px;">Picks</td>
                         </tr>`).join("");
             const weftRepeatPrintHtml = dwCheckedPdf ? `
-                <div class="print-repeat-box" style="min-width:220px;">
+                <div class="print-repeat-box" style="min-width:190px;">
                     <div class="print-section-title" style="margin-top:0;">WEFT REPEAT SET</div>
                     <table class="repeat-set-table" style="border-collapse:collapse; border:2px solid #000000 !important;">
                         ${weftSegRowsHtml}
                         <tr>
-                            <td style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; border-top:2px solid #000000 !important; padding:6px 12px !important; text-align:center !important; font-weight:800; font-size:12.5px;">T.PICK</td>
-                            <td colspan="2" style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; border-top:2px solid #000000 !important; padding:6px 12px !important; text-align:center !important; font-size:12.5px;"><strong style="margin-right:10px;">${totalWeftPicksPdf}</strong><span style="font-size:10px; font-weight:600;">/REPEATE</span></td>
+                            <td style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; border-top:2px solid #000000 !important; padding:5px 10px !important; text-align:center !important; font-weight:800; font-size:11.5px;">T.PICK</td>
+                            <td colspan="2" style="background:#ffffff !important; color:#000000 !important; border:1px solid #000000 !important; border-top:2px solid #000000 !important; padding:5px 10px !important; text-align:center !important; font-size:11.5px;"><strong style="margin-right:8px;">${totalWeftPicksPdf}</strong><span style="font-size:9.5px; font-weight:600;">/REPEATE</span></td>
                         </tr>
                     </table>
                 </div>` : "";
 
-            const drawPrintHtml = allowDraftView ? `
-                <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:18px; margin-bottom:10px;">
+            const drawWithWeftHtml = allowDraftView ? `
+                <div style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px;">
                     <div style="flex:1 1 auto;">
-                        <div class="print-section-title">Drawing Order Repeat Set</div>
+                        <div class="print-section-title" style="margin-top:0;">Drawing Order Repeat Set</div>
                         ${drawRepeatHtml}
                     </div>
                     ${weftRepeatPrintHtml}
@@ -5783,29 +5845,34 @@
                 ? `<div style="margin-top:6px;"><img src="${remarkImgSrc}" alt="Remark Attachment" style="max-width:100%; max-height:155px; object-fit:contain; border:1px solid #cbd5e0; border-radius:4px;"></div>`
                 : "";
             const remarkPrintHtml = `
-                <div class="print-remark-box" style="margin-bottom:12px;">
+                <div class="print-remark-box">
                     <div class="print-remark-title">REMARK</div>
                     <div class="print-remark-content">${remarkText || (remarkImgSrc ? "" : "-")}${remarkImgHtml}</div>
                 </div>`;
-            const drawItemsCountForSize = (computeDrawingRepeatSummary(currentDrawingOrder, currentDrawingOrder.length).items || []).length;
-            let fabricPrintHeightIn = 5.0;
-            if (remarkImgSrc && drawItemsCountForSize >= 5) {
-                fabricPrintHeightIn = 2.6;
-            } else if (remarkImgSrc || drawItemsCountForSize >= 10) {
-                fabricPrintHeightIn = 3.1;
-            } else if (drawItemsCountForSize >= 6 || remarkText.length > 100) {
-                fabricPrintHeightIn = 3.8;
-            } else if (drawItemsCountForSize >= 3) {
-                fabricPrintHeightIn = 4.5;
+
+            // Separate Print Fabric Height selector (Width is ALWAYS 7")
+            const printHSel = document.getElementById("printFabricHeightSelect");
+            const printHRaw = printHSel ? printHSel.value : "auto";
+            let effectiveFabricHeightIn = 5.0;
+            if (printHRaw !== "auto") {
+                effectiveFabricHeightIn = Math.max(1.5, Math.min(9.5, parseFloat(printHRaw) || 5.0));
+            } else {
+                const drawItemsCountForSize = (computeDrawingRepeatSummary(currentDrawingOrder, currentDrawingOrder.length).items || []).length;
+                if (isCase1) effectiveFabricHeightIn = 7.0;
+                else if (isCase2 || isCase3) effectiveFabricHeightIn = 5.5;
+                else if (remarkImgSrc || drawItemsCountForSize >= 8) effectiveFabricHeightIn = 3.2;
+                else effectiveFabricHeightIn = 4.2;
             }
-            const effectiveFabricHeightIn = !isPegOver15 ? 7.0 : fabricPrintHeightIn;
+            const fabricDataUrl = render7x7FabricPrintDataUrl(specs, effectiveFabricHeightIn);
             const fabricPrintSizeLabel = `${effectiveFabricHeightIn.toFixed(1)}" x 7"`;
+            const pushFabricNextPage = true;
+
             const fabricPrintHtml = (allowFabricView && fabricTickChecked) ? `
-                <div class="${!isPegOver15 ? "print-fabric-page-break" : ""}">
+                <div class="${pushFabricNextPage ? "print-fabric-page-break" : ""}">
                     <div class="print-section-title">Fabric Appearance (${fabricPrintSizeLabel})</div>
                     <div class="print-fabric-box">
-                        <div class="print-fabric-main">
-                            ${fabricDataUrl ? `<img src="${fabricDataUrl}" alt="Fabric Appearance ${fabricPrintSizeLabel}" class="print-fabric-img" style="height:${effectiveFabricHeightIn}in; max-height:${effectiveFabricHeightIn}in;">` : ""}
+                        <div class="print-fabric-main" style="text-align:center;">
+                            ${fabricDataUrl ? `<img src="${fabricDataUrl}" alt="Fabric Appearance ${fabricPrintSizeLabel}" class="print-fabric-img" style="width:7in; max-width:100%; height:${effectiveFabricHeightIn}in; max-height:${effectiveFabricHeightIn}in; object-fit:contain; display:block; margin:0 auto;">` : ""}
                         </div>
                         <div class="print-fabric-meta">
                             <p><strong>View Size:</strong> ${fabricPrintSizeLabel}</p>
@@ -5815,6 +5882,67 @@
                         </div>
                     </div>
                 </div>` : "";
+
+            let bodySectionsHtml = "";
+            if (isCase1) {
+                bodySectionsHtml = `
+                    <div class="print-peg-page-break peg-overflow-break">
+                        <div class="print-section-title">Peg Plan (3 Columns)</div>
+                        ${maxShaftWarningHtml}
+                        ${pegBlocksHtml.join("")}
+                    </div>
+                    <div class="print-bottom-bundle">
+                        ${drawWithWeftHtml}
+                        <div style="margin-top:8px;">${remarkPrintHtml}</div>
+                    </div>
+                    ${fabricPrintHtml}`;
+            } else if (isCase2) {
+                bodySectionsHtml = `
+                    <div class="print-side-by-side-wrap">
+                        <div style="flex:0 0 auto;">
+                            <div class="print-section-title" style="margin-top:0;">Peg Plan (2 Columns)</div>
+                            ${maxShaftWarningHtml}
+                            ${pegBlocksHtml.join("")}
+                        </div>
+                        <div class="print-side-right-col">
+                            ${drawWithWeftHtml}
+                        </div>
+                    </div>
+                    <div class="print-page-break-before">
+                        ${remarkPrintHtml}
+                        ${fabricPrintHtml}
+                    </div>`;
+            } else if (isCase3) {
+                bodySectionsHtml = `
+                    <div class="print-side-by-side-wrap">
+                        <div style="flex:0 0 auto;">
+                            <div class="print-section-title" style="margin-top:0;">Peg Plan</div>
+                            ${maxShaftWarningHtml}
+                            ${pegBlocksHtml.join("")}
+                        </div>
+                        <div class="print-side-right-col">
+                            ${drawWithWeftHtml}
+                            ${remarkPrintHtml}
+                        </div>
+                    </div>
+                    ${fabricPrintHtml}`;
+            } else {
+                bodySectionsHtml = `
+                    <div class="print-side-by-side-wrap">
+                        ${allowPegView ? `<div style="flex:0 0 auto;">
+                            <div class="print-section-title" style="margin-top:0;">Peg Plan</div>
+                            ${maxShaftWarningHtml}
+                            ${pegBlocksHtml.join("")}
+                        </div>` : ""}
+                        <div class="print-side-right-col">
+                            ${remarkPrintHtml}
+                        </div>
+                    </div>
+                    <div class="print-bottom-bundle peg-compact-first-page">
+                        ${drawWithWeftHtml}
+                    </div>
+                    ${fabricPrintHtml}`;
+            }
 
             const sortLabelText = (specs.sortCode || "-").replace(/"/g, '\"');
 
@@ -5846,22 +5974,12 @@
                         <p style="margin:3px 0 0 0; font-size:11px; font-weight:bold; color:#0f766e; text-transform:uppercase; letter-spacing:1px;">CREATED BY MOHAN RAJ S PPC</p>
                     </div>
                 </div>
-
                 <table class="print-specs-table">
                     ${specsRowsPrintHtml}
                 </table>
-
-                ${pegPrintHtml}
-                <div class="print-bottom-bundle ${!isPegOver15 ? "peg-compact-first-page" : ""}">
-                    ${drawPrintHtml}
-                    ${remarkPrintHtml}
-                    ${fabricPrintHtml}
-                </div>
+                ${bodySectionsHtml}
             `;
 
-            if (!isPegOver15) {
-                fabricPrintHeightIn = 7.0;
-            }
             const adaptiveFabricMaxH = `${effectiveFabricHeightIn}in`;
             printSheet.style.setProperty("--fabric-print-max-h", adaptiveFabricMaxH);
             printSheet.style.setProperty("--fabric-print-height", adaptiveFabricMaxH);
@@ -6739,7 +6857,7 @@ function val(id) {
       const fieldIds = [
         'qualityInput','sortCodeInput','designTypeVal','yarnTypeVal','sizePickupVal',
         'warpCountVal','weftCountVal','onLoomReedVal','endsPerDentVal','epiVal',
-        'ppiVal','fabricWidthVal','extraEndsVal','crimpVal','sizeScale',
+        'ppiVal','fabricWidthVal','extraEndsVal','crimpVal','sizeScale','printFabricHeightSelect',
         'warpColor','warpColor2','weftColor','weftColor2','x1FoldLimitInput',
         'warpCount1Label','warpCount2Label','weftCount1Label','weftCount2Label',
         'weftCount1Picks','weftCount2Picks','printRemarkInput'
