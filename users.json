@@ -45,12 +45,12 @@
       "logo": "https://images.scalebranding.com/m-h-monogram-logo-black-chevron-01M666KA1NF02K8FW7VDEWJFFQ-thumbnail.png",
       "defaultPage": "GSM",
       "permissions": {
-        "calculation": true,
-        "draft_to_design": true,
-        "design_to_draft": true,
-        "peg_plan_view": true,
-        "draft_plan_view": true,
-        "fabric_view": true,
+        "calculation": false,
+        "draft_to_design": false,
+        "design_to_draft": false,
+        "peg_plan_view": false,
+        "draft_plan_view": false,
+        "fabric_view": false,
         "gsm_glm_page": true,
         "formula_print_page": false,
         "frames_extend": false,
@@ -75,5 +75,5 @@
       }
     }
   },
-  "updatedAt": "2027-01-01T04:03:05.499Z"
+  "updatedAt": "2027-01-01T04:06:01.261Z"
 }
